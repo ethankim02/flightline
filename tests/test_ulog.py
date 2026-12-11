@@ -104,7 +104,12 @@ def test_attitude_error_from_setpoint_quaternion():
     topics["vehicle_attitude"] = pd.DataFrame({"roll": np.full(n, 0.1), "pitch": np.zeros(n)}, index=idx)
     half = 0.05  # setpoint: roll of 0.1 rad as a quaternion
     topics["vehicle_attitude_setpoint"] = pd.DataFrame(
-        {"q_d[0]": np.full(n, np.cos(half)), "q_d[1]": np.full(n, np.sin(half)), "q_d[2]": 0.0, "q_d[3]": 0.0},
+        {
+            "q_d[0]": np.full(n, np.cos(half)),
+            "q_d[1]": np.full(n, np.sin(half)),
+            "q_d[2]": 0.0,
+            "q_d[3]": 0.0,
+        },
         index=idx,
     )
     df = topics_to_frame(topics)

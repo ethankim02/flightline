@@ -65,7 +65,7 @@ DSHOT_TIMER_VALUES = {-5, -4, -3, -2}  # PWM_MAIN_TIMx: DShot150/300/600/1200
 
 
 def output_protocol(params: dict | None) -> str | None:
-    """"dshot", "pwm" or None (unknown) from the log's parameters.
+    """Output protocol from the log's parameters: "dshot", "pwm" or None if unknown.
 
     PX4 v1.14+ sets the protocol per timer group (PWM_MAIN_TIMx / PWM_AUX_TIMx,
     negative values for DShot); older firmware has DSHOT_CONFIG.
@@ -163,7 +163,9 @@ def topics_to_frame(topics: dict[str, pd.DataFrame], params: dict | None = None)
     if sp is not None and "roll_body" not in sp and "q_d[0]" in sp:
         # newer firmware only logs the setpoint quaternion
         sp = sp.copy()
-        sp["roll_body"], sp["pitch_body"] = _quat_to_euler(sp["q_d[0]"], sp["q_d[1]"], sp["q_d[2]"], sp["q_d[3]"])
+        sp["roll_body"], sp["pitch_body"] = _quat_to_euler(
+            sp["q_d[0]"], sp["q_d[1]"], sp["q_d[2]"], sp["q_d[3]"]
+        )
     if (
         att is not None
         and sp is not None
