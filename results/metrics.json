@@ -1,0 +1,1259 @@
+{
+  "aggregate": {
+    "seeds": [
+      7,
+      11,
+      23
+    ],
+    "detection": {
+      "Fixed limits": {
+        "event_recall": {
+          "mean": 0.787673531655225,
+          "min": 0.6956521739130435,
+          "max": 0.9473684210526315
+        },
+        "healthy_false_alarm_rate": {
+          "mean": 0.016544834307992203,
+          "min": 0.006578947368421052,
+          "max": 0.022222222222222223
+        },
+        "median_delay_s": {
+          "mean": 24.278384181677055,
+          "min": 14.466835442656532,
+          "max": 34.66903869528477
+        },
+        "caught_before_failure": {
+          "mean": 0.5329059829059829,
+          "min": 0.4,
+          "max": 0.6153846153846154
+        },
+        "median_lead_s": {
+          "mean": 15.333333333333334,
+          "min": 11.0,
+          "max": 18.5
+        },
+        "isolation_accuracy": {
+          "mean": 0.9629629629629629,
+          "min": 0.9444444444444444,
+          "max": 1.0
+        },
+        "false_alarms_per_100h": {
+          "mean": 12.015366901287143,
+          "min": 4.8611533086224705,
+          "max": 16.002387657841012
+        },
+        "by_event": {
+          "battery_brownout": {
+            "n": 5,
+            "recall": 1.0,
+            "median_delay_s": 0.0
+          },
+          "esc_desync": {
+            "n": 6,
+            "recall": 1.0,
+            "median_delay_s": 2.958053599144506
+          },
+          "gps_jam": {
+            "n": 11,
+            "recall": 0.9090909090909091,
+            "median_delay_s": 31.67834304909377
+          },
+          "gps_spoof": {
+            "n": 17,
+            "recall": 1.0,
+            "median_delay_s": 60.919822652929184
+          },
+          "motor_failure": {
+            "n": 8,
+            "recall": 1.0,
+            "median_delay_s": 3.29769599515771
+          },
+          "prop_damage": {
+            "n": 20,
+            "recall": 0.3,
+            "median_delay_s": 49.6862065191697
+          }
+        }
+      },
+      "Isolation Forest": {
+        "event_recall": {
+          "mean": 0.09189931350114416,
+          "min": 0.04,
+          "max": 0.13043478260869565
+        },
+        "healthy_false_alarm_rate": {
+          "mean": 0.04619534948482317,
+          "min": 0.027777777777777776,
+          "max": 0.08223684210526316
+        },
+        "median_delay_s": {
+          "mean": 7.250277100392855,
+          "min": 7.189523218486272,
+          "max": 7.348664105314924
+        },
+        "caught_before_failure": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "median_lead_s": {
+          "mean": NaN,
+          "min": NaN,
+          "max": NaN
+        },
+        "isolation_accuracy": {
+          "mean": NaN,
+          "min": NaN,
+          "max": NaN
+        },
+        "false_alarms_per_100h": {
+          "mean": 33.86077591940077,
+          "min": 20.243412983197263,
+          "max": 60.76441635778089
+        },
+        "by_event": {
+          "battery_brownout": {
+            "n": 5,
+            "recall": 0.0,
+            "median_delay_s": NaN
+          },
+          "esc_desync": {
+            "n": 6,
+            "recall": 0.0,
+            "median_delay_s": NaN
+          },
+          "gps_jam": {
+            "n": 11,
+            "recall": 0.0,
+            "median_delay_s": NaN
+          },
+          "gps_spoof": {
+            "n": 17,
+            "recall": 0.0,
+            "median_delay_s": NaN
+          },
+          "motor_failure": {
+            "n": 8,
+            "recall": 0.75,
+            "median_delay_s": 7.212643977377368
+          },
+          "prop_damage": {
+            "n": 20,
+            "recall": 0.0,
+            "median_delay_s": NaN
+          }
+        }
+      },
+      "Autoencoder": {
+        "event_recall": {
+          "mean": 0.9382456140350878,
+          "min": 0.8947368421052632,
+          "max": 1.0
+        },
+        "healthy_false_alarm_rate": {
+          "mean": 0.0385790866054024,
+          "min": 0.013157894736842105,
+          "max": 0.05396825396825397
+        },
+        "median_delay_s": {
+          "mean": 3.8807380934922073,
+          "min": 1.9009905438704209,
+          "max": 7.278162170435394
+        },
+        "caught_before_failure": {
+          "mean": 0.8542735042735042,
+          "min": 0.8,
+          "max": 0.9166666666666666
+        },
+        "median_lead_s": {
+          "mean": 6.166666666666667,
+          "min": 3.0,
+          "max": 12.0
+        },
+        "isolation_accuracy": {
+          "mean": NaN,
+          "min": NaN,
+          "max": NaN
+        },
+        "false_alarms_per_100h": {
+          "mean": 28.003740264198967,
+          "min": 9.722306617244941,
+          "max": 38.862941454756744
+        },
+        "by_event": {
+          "battery_brownout": {
+            "n": 5,
+            "recall": 0.2,
+            "median_delay_s": 0.0
+          },
+          "esc_desync": {
+            "n": 6,
+            "recall": 1.0,
+            "median_delay_s": 1.708053599144506
+          },
+          "gps_jam": {
+            "n": 11,
+            "recall": 1.0,
+            "median_delay_s": 8.678343049093769
+          },
+          "gps_spoof": {
+            "n": 17,
+            "recall": 1.0,
+            "median_delay_s": 52.34529414812721
+          },
+          "motor_failure": {
+            "n": 8,
+            "recall": 1.0,
+            "median_delay_s": 0.29769599515771006
+          },
+          "prop_damage": {
+            "n": 20,
+            "recall": 1.0,
+            "median_delay_s": 1.9066149379616775
+          }
+        }
+      },
+      "NBM + CUSUM": {
+        "event_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "healthy_false_alarm_rate": {
+          "mean": 0.027532372598162075,
+          "min": 0.024305555555555556,
+          "max": 0.03289473684210526
+        },
+        "median_delay_s": {
+          "mean": 1.822051411404696,
+          "min": 1.741462711150973,
+          "max": 1.9747345457935523
+        },
+        "caught_before_failure": {
+          "mean": 0.8542735042735042,
+          "min": 0.8,
+          "max": 0.9166666666666666
+        },
+        "median_lead_s": {
+          "mean": 18.5,
+          "min": 3.0,
+          "max": 43.0
+        },
+        "isolation_accuracy": {
+          "mean": 0.9557894736842104,
+          "min": 0.92,
+          "max": 1.0
+        },
+        "false_alarms_per_100h": {
+          "mean": 20.10239864698085,
+          "min": 17.712986360297606,
+          "max": 24.305766543112355
+        },
+        "by_event": {
+          "battery_brownout": {
+            "n": 5,
+            "recall": 1.0,
+            "median_delay_s": 0.0
+          },
+          "esc_desync": {
+            "n": 6,
+            "recall": 1.0,
+            "median_delay_s": 1.708053599144506
+          },
+          "gps_jam": {
+            "n": 11,
+            "recall": 1.0,
+            "median_delay_s": 4.616278650864359
+          },
+          "gps_spoof": {
+            "n": 17,
+            "recall": 1.0,
+            "median_delay_s": 30.115905558944448
+          },
+          "motor_failure": {
+            "n": 8,
+            "recall": 1.0,
+            "median_delay_s": 0.29769599515771006
+          },
+          "prop_damage": {
+            "n": 20,
+            "recall": 1.0,
+            "median_delay_s": 1.6928848010491038
+          }
+        }
+      }
+    },
+    "prognostics": {
+      "condition_based": {
+        "failures_total": 13,
+        "prevented": 12,
+        "cost_per_100_flights": 2189.814814814815,
+        "false_removals": 5,
+        "median_lead_flights": 9.0
+      },
+      "fixed_interval": {
+        "failures_total": 13,
+        "prevented": 8,
+        "cost_per_100_flights": 14861.11111111111
+      },
+      "run_to_failure": {
+        "failures_total": 13,
+        "prevented": 0,
+        "cost_per_100_flights": 18055.55555555556
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 7,
+      "split": {
+        "train": [
+          "FL-03",
+          "FL-12",
+          "FL-27",
+          "FL-22",
+          "FL-11",
+          "FL-05",
+          "FL-29",
+          "FL-17",
+          "FL-24",
+          "FL-07",
+          "FL-19",
+          "FL-26",
+          "FL-04",
+          "FL-30",
+          "FL-09"
+        ],
+        "calib": [
+          "FL-01",
+          "FL-20",
+          "FL-13",
+          "FL-21",
+          "FL-14",
+          "FL-08"
+        ],
+        "test": [
+          "FL-06",
+          "FL-18",
+          "FL-15",
+          "FL-23",
+          "FL-10",
+          "FL-28",
+          "FL-25",
+          "FL-02",
+          "FL-16"
+        ]
+      },
+      "detection": {
+        "Fixed limits": {
+          "healthy_flights": 288,
+          "healthy_false_alarm_rate": 0.020833333333333332,
+          "healthy_false_alarm_ci": [
+            0.006944444444444444,
+            0.03819444444444445
+          ],
+          "false_alarms_per_100h": 15.182559737397948,
+          "events": 23,
+          "event_recall": 0.6956521739130435,
+          "event_recall_ci": [
+            0.5217391304347826,
+            0.8695652173913043
+          ],
+          "median_delay_s": 14.466835442656532,
+          "failure_events": 12,
+          "caught_before_failure": 0.5833333333333334,
+          "median_lead_s": 18.5,
+          "isolation_accuracy": 1.0,
+          "degraded_flight_alarm_rate": 0.1836734693877551,
+          "by_event": {
+            "battery_brownout": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 2.702553219769271,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 31.67834304909377,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 65.59558705739462,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 3.29769599515771,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 9,
+              "recall": 0.2222222222222222,
+              "median_delay_s": 115.46425825226947,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.024053547066632
+        },
+        "Isolation Forest": {
+          "healthy_flights": 288,
+          "healthy_false_alarm_rate": 0.027777777777777776,
+          "healthy_false_alarm_ci": [
+            0.010416666666666666,
+            0.04861111111111111
+          ],
+          "false_alarms_per_100h": 20.243412983197263,
+          "events": 23,
+          "event_recall": 0.13043478260869565,
+          "event_recall_ci": [
+            0.0,
+            0.30434782608695654
+          ],
+          "median_delay_s": 7.189523218486272,
+          "failure_events": 12,
+          "caught_before_failure": 0.0,
+          "median_lead_s": NaN,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.7959183673469388,
+          "by_event": {
+            "battery_brownout": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 5,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "motor_failure": {
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 7.189523218486272,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 9,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 0.6550408868878681
+        },
+        "Autoencoder": {
+          "healthy_flights": 288,
+          "healthy_false_alarm_rate": 0.04861111111111111,
+          "healthy_false_alarm_ci": [
+            0.027690972222222224,
+            0.0763888888888889
+          ],
+          "false_alarms_per_100h": 35.42597272059521,
+          "events": 23,
+          "event_recall": 1.0,
+          "event_recall_ci": [
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 1.9009905438704209,
+          "failure_events": 12,
+          "caught_before_failure": 0.9166666666666666,
+          "median_lead_s": 3.0,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.8367346938775511,
+          "by_event": {
+            "battery_brownout": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.7025532197692712,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 8.678343049093769,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 52.34529414812721,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 0.29769599515771006,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 9,
+              "recall": 1.0,
+              "median_delay_s": 1.7499569772695622,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.3380489243487632
+        },
+        "NBM + CUSUM": {
+          "healthy_flights": 288,
+          "healthy_false_alarm_rate": 0.024305555555555556,
+          "healthy_false_alarm_ci": [
+            0.006944444444444444,
+            0.04175347222222214
+          ],
+          "false_alarms_per_100h": 17.712986360297606,
+          "events": 23,
+          "event_recall": 1.0,
+          "event_recall_ci": [
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 1.7499569772695622,
+          "failure_events": 12,
+          "caught_before_failure": 0.9166666666666666,
+          "median_lead_s": 3.0,
+          "isolation_accuracy": 1.0,
+          "degraded_flight_alarm_rate": 0.9591836734693877,
+          "by_event": {
+            "battery_brownout": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 3.5,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.9525532197692712,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 4.678343049093769,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 40.84529414812721,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 0.29769599515771006,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 9,
+              "recall": 1.0,
+              "median_delay_s": 1.6928848010491038,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.3881893074175966
+        }
+      },
+      "prognostics": {
+        "condition_based": {
+          "failures_total": 5,
+          "prevented": 5,
+          "median_lead_flights": 9.0,
+          "false_removals": 0,
+          "cost_per_100_flights": 694.4444444444445
+        },
+        "fixed_interval": {
+          "failures_total": 5,
+          "prevented": 4,
+          "false_removals": null,
+          "interval": 15,
+          "cost_per_100_flights": 13666.666666666666
+        },
+        "run_to_failure": {
+          "failures_total": 5,
+          "prevented": 0,
+          "false_removals": 0,
+          "cost_per_100_flights": 20833.333333333332
+        },
+        "alert_level": {
+          "motor1": 0.2985365960917405,
+          "motor2": 0.2985365960917405,
+          "motor3": 0.2985365960917405,
+          "motor4": 0.2985365960917405,
+          "battery": 12.76757589259723
+        },
+        "alert_multiplier": {
+          "motor": 2.5,
+          "battery": 1.0
+        }
+      },
+      "runtime_s": 222.89962482452393
+    },
+    {
+      "seed": 11,
+      "split": {
+        "train": [
+          "FL-03",
+          "FL-12",
+          "FL-27",
+          "FL-22",
+          "FL-11",
+          "FL-05",
+          "FL-29",
+          "FL-17",
+          "FL-24",
+          "FL-07",
+          "FL-19",
+          "FL-26",
+          "FL-04",
+          "FL-30",
+          "FL-09"
+        ],
+        "calib": [
+          "FL-01",
+          "FL-20",
+          "FL-13",
+          "FL-21",
+          "FL-14",
+          "FL-08"
+        ],
+        "test": [
+          "FL-06",
+          "FL-18",
+          "FL-15",
+          "FL-23",
+          "FL-10",
+          "FL-28",
+          "FL-25",
+          "FL-02",
+          "FL-16"
+        ]
+      },
+      "detection": {
+        "Fixed limits": {
+          "healthy_flights": 304,
+          "healthy_false_alarm_rate": 0.006578947368421052,
+          "healthy_false_alarm_ci": [
+            0.0,
+            0.01644736842105263
+          ],
+          "false_alarms_per_100h": 4.8611533086224705,
+          "events": 25,
+          "event_recall": 0.72,
+          "event_recall_ci": [
+            0.56,
+            0.88
+          ],
+          "median_delay_s": 34.66903869528477,
+          "failure_events": 13,
+          "caught_before_failure": 0.6153846153846154,
+          "median_lead_s": 16.5,
+          "isolation_accuracy": 0.9444444444444444,
+          "degraded_flight_alarm_rate": 0.16129032258064516,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 2.958053599144506,
+              "caught_before_failure": 0.5
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 32.10785948423592,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 8,
+              "recall": 1.0,
+              "median_delay_s": 60.919822652929184,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 3.2546318982331286,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 0.14285714285714285,
+              "median_delay_s": 49.6862065191697,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.0336917222597022
+        },
+        "Isolation Forest": {
+          "healthy_flights": 304,
+          "healthy_false_alarm_rate": 0.08223684210526316,
+          "healthy_false_alarm_ci": [
+            0.05263157894736842,
+            0.11513157894736842
+          ],
+          "false_alarms_per_100h": 60.76441635778089,
+          "events": 25,
+          "event_recall": 0.04,
+          "event_recall_ci": [
+            0.0,
+            0.12
+          ],
+          "median_delay_s": 7.348664105314924,
+          "failure_events": 13,
+          "caught_before_failure": 0.0,
+          "median_lead_s": NaN,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.8064516129032258,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 8,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 7.348664105314924,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 0.6447352457949553
+        },
+        "Autoencoder": {
+          "healthy_flights": 304,
+          "healthy_false_alarm_rate": 0.013157894736842105,
+          "healthy_false_alarm_ci": [
+            0.003289473684210526,
+            0.02631578947368421
+          ],
+          "false_alarms_per_100h": 9.722306617244941,
+          "events": 25,
+          "event_recall": 0.92,
+          "event_recall_ci": [
+            0.8,
+            1.0
+          ],
+          "median_delay_s": 2.4630615661708077,
+          "failure_events": 13,
+          "caught_before_failure": 0.8461538461538461,
+          "median_lead_s": 12.0,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.8709677419354839,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.708053599144506,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 9.951912028760091,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 8,
+              "recall": 1.0,
+              "median_delay_s": 57.42404580302403,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.2546318982331286,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 1.0,
+              "median_delay_s": 2.0382840398483495,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.6718664856620435
+        },
+        "NBM + CUSUM": {
+          "healthy_flights": 304,
+          "healthy_false_alarm_rate": 0.03289473684210526,
+          "healthy_false_alarm_ci": [
+            0.013157894736842105,
+            0.05271381578947361
+          ],
+          "false_alarms_per_100h": 24.305766543112355,
+          "events": 25,
+          "event_recall": 1.0,
+          "event_recall_ci": [
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 1.741462711150973,
+          "failure_events": 13,
+          "caught_before_failure": 0.8461538461538461,
+          "median_lead_s": 43.0,
+          "isolation_accuracy": 0.92,
+          "degraded_flight_alarm_rate": 0.9354838709677419,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.708053599144506,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 4.616278650864359,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 8,
+              "recall": 1.0,
+              "median_delay_s": 30.115905558944448,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.2546318982331286,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 1.0,
+              "median_delay_s": 1.6862065191697013,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.541879171230741
+        }
+      },
+      "prognostics": {
+        "condition_based": {
+          "failures_total": 4,
+          "prevented": 3,
+          "median_lead_flights": 15.0,
+          "false_removals": 2,
+          "cost_per_100_flights": 4861.111111111111
+        },
+        "fixed_interval": {
+          "failures_total": 4,
+          "prevented": 2,
+          "false_removals": null,
+          "interval": 25,
+          "cost_per_100_flights": 13083.333333333334
+        },
+        "run_to_failure": {
+          "failures_total": 4,
+          "prevented": 0,
+          "false_removals": 0,
+          "cost_per_100_flights": 16666.666666666668
+        },
+        "alert_level": {
+          "motor1": 0.18027651418458732,
+          "motor2": 0.18027651418458732,
+          "motor3": 0.18027651418458732,
+          "motor4": 0.18027651418458732,
+          "battery": 9.052179480503213
+        },
+        "alert_multiplier": {
+          "motor": 1.5,
+          "battery": 1.5
+        }
+      },
+      "runtime_s": 714.9730968475342
+    },
+    {
+      "seed": 23,
+      "split": {
+        "train": [
+          "FL-03",
+          "FL-12",
+          "FL-27",
+          "FL-22",
+          "FL-11",
+          "FL-05",
+          "FL-29",
+          "FL-17",
+          "FL-24",
+          "FL-07",
+          "FL-19",
+          "FL-26",
+          "FL-04",
+          "FL-30",
+          "FL-09"
+        ],
+        "calib": [
+          "FL-01",
+          "FL-20",
+          "FL-13",
+          "FL-21",
+          "FL-14",
+          "FL-08"
+        ],
+        "test": [
+          "FL-06",
+          "FL-18",
+          "FL-15",
+          "FL-23",
+          "FL-10",
+          "FL-28",
+          "FL-25",
+          "FL-02",
+          "FL-16"
+        ]
+      },
+      "detection": {
+        "Fixed limits": {
+          "healthy_flights": 315,
+          "healthy_false_alarm_rate": 0.022222222222222223,
+          "healthy_false_alarm_ci": [
+            0.009523809523809525,
+            0.0380952380952381
+          ],
+          "false_alarms_per_100h": 16.002387657841012,
+          "events": 19,
+          "event_recall": 0.9473684210526315,
+          "event_recall_ci": [
+            0.8421052631578947,
+            1.0
+          ],
+          "median_delay_s": 23.699278407089864,
+          "failure_events": 10,
+          "caught_before_failure": 0.4,
+          "median_lead_s": 11.0,
+          "isolation_accuracy": 0.9444444444444444,
+          "degraded_flight_alarm_rate": 0.11538461538461539,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 3.2160262452556196,
+              "caught_before_failure": 0.0
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 28.027274931798388,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 36.23548247551179,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 3.4626439773773683,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 5.073158502751255,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.0233631918554258
+        },
+        "Isolation Forest": {
+          "healthy_flights": 315,
+          "healthy_false_alarm_rate": 0.02857142857142857,
+          "healthy_false_alarm_ci": [
+            0.012698412698412698,
+            0.047619047619047616
+          ],
+          "false_alarms_per_100h": 20.57449841722416,
+          "events": 19,
+          "event_recall": 0.10526315789473684,
+          "event_recall_ci": [
+            0.0,
+            0.2631578947368421
+          ],
+          "median_delay_s": 7.212643977377368,
+          "failure_events": 10,
+          "caught_before_failure": 0.0,
+          "median_lead_s": NaN,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.5769230769230769,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 7.212643977377368,
+              "caught_before_failure": 0.0
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 0.6543133895896979
+        },
+        "Autoencoder": {
+          "healthy_flights": 315,
+          "healthy_false_alarm_rate": 0.05396825396825397,
+          "healthy_false_alarm_ci": [
+            0.031746031746031744,
+            0.08253968253968254
+          ],
+          "false_alarms_per_100h": 38.862941454756744,
+          "events": 19,
+          "event_recall": 0.8947368421052632,
+          "event_recall_ci": [
+            0.7368421052631579,
+            1.0
+          ],
+          "median_delay_s": 7.278162170435394,
+          "failure_events": 10,
+          "caught_before_failure": 0.8,
+          "median_lead_s": 3.5,
+          "isolation_accuracy": NaN,
+          "degraded_flight_alarm_rate": 0.7692307692307693,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.7160262452556196,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 8.120394643744334,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 36.98027929877609,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.4626439773773683,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 1.9066149379616775,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.4872017378812767
+        },
+        "NBM + CUSUM": {
+          "healthy_flights": 315,
+          "healthy_false_alarm_rate": 0.025396825396825397,
+          "healthy_false_alarm_ci": [
+            0.009523809523809525,
+            0.044444444444444446
+          ],
+          "false_alarms_per_100h": 18.288443037532588,
+          "events": 19,
+          "event_recall": 1.0,
+          "event_recall_ci": [
+            1.0,
+            1.0
+          ],
+          "median_delay_s": 1.9747345457935523,
+          "failure_events": 10,
+          "caught_before_failure": 0.8,
+          "median_lead_s": 9.5,
+          "isolation_accuracy": 0.9473684210526315,
+          "degraded_flight_alarm_rate": 0.9615384615384616,
+          "by_event": {
+            "battery_brownout": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.0,
+              "caught_before_failure": 0.0
+            },
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.7160262452556196,
+              "caught_before_failure": 1.0
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 4.278162170435394,
+              "caught_before_failure": NaN
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 25.605524906146947,
+              "caught_before_failure": 1.0
+            },
+            "motor_failure": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 0.4626439773773683,
+              "caught_before_failure": 1.0
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 1.7739465242724037,
+              "caught_before_failure": NaN
+            }
+          },
+          "threshold": 1.5024986445790516
+        }
+      },
+      "prognostics": {
+        "condition_based": {
+          "failures_total": 4,
+          "prevented": 4,
+          "median_lead_flights": 4.5,
+          "false_removals": 3,
+          "cost_per_100_flights": 1013.8888888888889
+        },
+        "fixed_interval": {
+          "failures_total": 4,
+          "prevented": 2,
+          "false_removals": null,
+          "interval": 15,
+          "cost_per_100_flights": 17833.333333333332
+        },
+        "run_to_failure": {
+          "failures_total": 4,
+          "prevented": 0,
+          "false_removals": 0,
+          "cost_per_100_flights": 16666.666666666668
+        },
+        "alert_level": {
+          "motor1": 0.2076810903696015,
+          "motor2": 0.2076810903696015,
+          "motor3": 0.2076810903696015,
+          "motor4": 0.2076810903696015,
+          "battery": 11.269398169445447
+        },
+        "alert_multiplier": {
+          "motor": 1.5,
+          "battery": 1.0
+        }
+      },
+      "runtime_s": 178.3699860572815
+    }
+  ]
+}

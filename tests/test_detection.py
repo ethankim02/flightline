@@ -1,0 +1,85 @@
+import numpy as np
+import pandas as pd
+
+from flightline.detectors.base import alarm_episodes, alarm_mask
+from flightline.detectors.nbm import cusum_by_flight
+from flightline.detectors.threshold import ThresholdDetector
+from flightline.evaluate import calibrate_threshold, evaluate_detections, persistent_score, summarise
+
+
+def test_cusum_accumulates_small_shift_and_resets_per_flight():
+    rng = np.random.default_rng(0)
+    z = np.concatenate([rng.normal(0, 1, 200), rng.normal(1.0, 1, 200), rng.normal(0, 1, 50)])
+    fid = np.array(["a"] * 400 + ["b"] * 50)
+    s = cusum_by_flight(z, fid, k=0.5)
+    assert s[150:200].max() < 10
+    assert s[399] > 50  # a 1-sigma shift that no single sample would flag
+    assert s[400] < 5  # new flight starts from zero
+
+
+def test_persistence_debounces_single_spikes():
+    fid = pd.Series(["a"] * 20)
+    score = np.zeros(20)
+    score[5] = 10  # one spike
+    score[10:15] = 10  # sustained
+    m = alarm_mask(score, fid, threshold=1.0, persist_s=2.0)
+    assert not m[5:10].any()
+    assert m[13] and m[14]
+    ep = alarm_episodes(m, fid, pd.Series(np.arange(20) * 0.5))
+    assert len(ep) == 1
+
+
+def test_threshold_calibration_hits_budget():
+    rng = np.random.default_rng(1)
+    fids = np.repeat([f"f{i}" for i in range(200)], 50)
+    score = rng.normal(0, 1, len(fids))
+    fid = pd.Series(fids)
+    thr = calibrate_threshold(score, fid, set(fids), target_fa=0.05)
+    per_flight = pd.Series(score).groupby(fids).max()
+    assert (per_flight > thr).mean() <= 0.05
+
+
+def _toy(event_onset=100.0, failure=160.0):
+    t = np.arange(0, 200, 0.5)
+    feat = pd.DataFrame({"flight_id": ["ev"] * len(t) + ["ok"] * len(t), "t_s": np.concatenate([t, t])})
+    flights = pd.DataFrame(
+        {
+            "flight_id": ["ev", "ok"],
+            "airframe_id": ["A", "A"],
+            "condition": ["event", "healthy"],
+            "event": ["gps_spoof", "none"],
+            "event_onset_s": [event_onset, np.nan],
+            "failure_s": [failure, np.nan],
+        }
+    )
+    return feat, flights
+
+
+def test_event_metrics_delay_lead_and_early_alarms():
+    feat, flights = _toy()
+    p = np.zeros(len(feat))
+    p[(feat.flight_id == "ev") & (feat.t_s >= 130)] = 5  # alarm 30 s after onset
+    p[(feat.flight_id == "ev") & (feat.t_s.between(20, 22))] = 5  # alarm before onset = false alarm
+    out = evaluate_detections(p, feat, flights, threshold=1.0)
+    ev = out.set_index("flight_id").loc["ev"]
+    assert ev.detected and ev.delay_s == 30 and ev.lead_s == 30
+    assert ev.false_alarm  # pre-onset alarm is not credited as detection
+    s = summarise(out, n_boot=50)
+    assert s["event_recall"] == 1.0 and s["healthy_false_alarm_rate"] == 0.0
+    assert s["caught_before_failure"] == 1.0
+
+
+def test_threshold_detector_flags_low_cell_voltage(small_features):
+    feat, _ = small_features
+    det = ThresholdDetector()
+    f = feat.head(100).copy()
+    f.loc[f.index[50:], "battery_v"] = 6 * 3.2
+    sc = det.score(f)
+    assert sc[60] > 1 and sc[10] < 1
+    assert det.explain(f).iloc[60] == "battery"
+
+
+def test_persistent_score_is_rolling_min():
+    fid = pd.Series(["a"] * 6)
+    s = persistent_score(np.array([0, 5, 5, 5, 5, 0.0]), fid, persist_s=1.5)
+    assert np.isnan(s[0]) and s[3] == 5 and s[5] == 0
