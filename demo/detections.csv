@@ -1,801 +1,1001 @@
-flight_id,airframe_id,condition,event,duration_h,false_alarm,detected,alarm_t,delay_s,lead_s,failure_s,component_pred,component_true,detector
-FL-02-001,FL-02,healthy,none,0.11847222222222223,False,False,,,,,,,Fixed limits
-FL-02-002,FL-02,healthy,none,0.16375,False,False,,,,,,,Fixed limits
-FL-02-003,FL-02,healthy,none,0.14708333333333334,False,False,,,,,,,Fixed limits
-FL-02-004,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Fixed limits
-FL-02-005,FL-02,healthy,none,0.15777777777777777,False,False,,,,,,,Fixed limits
-FL-02-006,FL-02,healthy,none,0.09986111111111111,False,False,,,,,,,Fixed limits
-FL-02-007,FL-02,healthy,none,0.10680555555555556,False,False,,,,,,,Fixed limits
-FL-02-008,FL-02,healthy,none,0.13833333333333334,False,False,,,,,,,Fixed limits
-FL-02-009,FL-02,healthy,none,0.1376388888888889,False,False,,,,,,,Fixed limits
-FL-02-010,FL-02,healthy,none,0.12,False,False,,,,,,,Fixed limits
-FL-02-011,FL-02,healthy,none,0.14375,False,False,,,,,,,Fixed limits
-FL-02-012,FL-02,healthy,none,0.14958333333333335,False,False,,,,,,,Fixed limits
-FL-02-013,FL-02,healthy,none,0.11097222222222222,False,False,,,,,,,Fixed limits
-FL-02-014,FL-02,healthy,none,0.11763888888888889,False,False,,,,,,,Fixed limits
-FL-02-015,FL-02,healthy,none,0.08611111111111111,False,False,,,,,,,Fixed limits
-FL-02-016,FL-02,healthy,none,0.14069444444444446,False,False,,,,,,,Fixed limits
-FL-02-017,FL-02,healthy,none,0.12361111111111112,False,False,,,,,,,Fixed limits
-FL-02-018,FL-02,healthy,none,0.12736111111111112,False,False,,,,,,,Fixed limits
-FL-02-019,FL-02,healthy,none,0.11652777777777777,False,False,,,,,,,Fixed limits
-FL-02-020,FL-02,healthy,none,0.1584722222222222,False,False,,,,,,,Fixed limits
-FL-02-021,FL-02,healthy,none,0.2061111111111111,False,False,,,,,,,Fixed limits
-FL-02-022,FL-02,healthy,none,0.1875,False,False,,,,,,,Fixed limits
-FL-02-023,FL-02,healthy,none,0.11277777777777778,False,False,,,,,,,Fixed limits
-FL-02-024,FL-02,healthy,none,0.1288888888888889,False,False,,,,,,,Fixed limits
-FL-02-025,FL-02,healthy,none,0.14347222222222222,False,False,,,,,,,Fixed limits
-FL-02-026,FL-02,healthy,none,0.13416666666666666,False,False,,,,,,,Fixed limits
-FL-02-027,FL-02,healthy,none,0.1363888888888889,False,False,,,,,,,Fixed limits
-FL-02-028,FL-02,healthy,none,0.1726388888888889,False,False,,,,,,,Fixed limits
-FL-02-029,FL-02,healthy,none,0.14152777777777778,False,False,,,,,,,Fixed limits
-FL-02-030,FL-02,healthy,none,0.15722222222222224,False,False,,,,,,,Fixed limits
-FL-02-031,FL-02,healthy,none,0.13444444444444445,False,False,,,,,,,Fixed limits
-FL-02-032,FL-02,healthy,none,0.18861111111111112,False,False,,,,,,,Fixed limits
-FL-02-033,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Fixed limits
-FL-02-034,FL-02,healthy,none,0.11694444444444445,False,False,,,,,,,Fixed limits
-FL-02-035,FL-02,healthy,none,0.11944444444444445,False,False,,,,,,,Fixed limits
-FL-02-036,FL-02,healthy,none,0.08958333333333333,False,False,,,,,,,Fixed limits
-FL-02-037,FL-02,healthy,none,0.09847222222222222,False,False,,,,,,,Fixed limits
-FL-02-038,FL-02,healthy,none,0.1486111111111111,False,False,,,,,,,Fixed limits
-FL-02-039,FL-02,healthy,none,0.10152777777777777,False,False,,,,,,,Fixed limits
-FL-02-040,FL-02,healthy,none,0.10819444444444444,False,False,,,,,,,Fixed limits
-FL-06-001,FL-06,healthy,none,0.16027777777777777,False,False,,,,,,,Fixed limits
-FL-06-002,FL-06,healthy,none,0.18208333333333335,False,False,,,,,,,Fixed limits
-FL-06-003,FL-06,healthy,none,0.14930555555555555,False,False,,,,,,,Fixed limits
-FL-06-004,FL-06,healthy,none,0.12944444444444445,False,False,,,,,,,Fixed limits
-FL-06-005,FL-06,healthy,none,0.11083333333333334,False,False,,,,,,,Fixed limits
-FL-06-006,FL-06,healthy,none,0.11875,False,False,,,,,,,Fixed limits
-FL-06-007,FL-06,healthy,none,0.12069444444444444,False,False,,,,,,,Fixed limits
-FL-06-008,FL-06,healthy,none,0.2075,False,False,,,,,,,Fixed limits
-FL-06-009,FL-06,healthy,none,0.12430555555555556,False,False,,,,,,,Fixed limits
-FL-06-010,FL-06,healthy,none,0.14972222222222223,False,False,,,,,,,Fixed limits
-FL-06-011,FL-06,healthy,none,0.14722222222222223,False,False,,,,,,,Fixed limits
-FL-06-012,FL-06,healthy,none,0.14916666666666667,False,False,,,,,,,Fixed limits
-FL-06-013,FL-06,healthy,none,0.10208333333333333,False,False,,,,,,,Fixed limits
-FL-06-014,FL-06,healthy,none,0.10180555555555555,False,False,,,,,,,Fixed limits
-FL-06-015,FL-06,event,gps_jam,0.17833333333333334,False,True,421.0,37.85940659187054,,,gps,gps,Fixed limits
-FL-06-016,FL-06,healthy,none,0.14152777777777778,False,False,,,,,,,Fixed limits
-FL-06-017,FL-06,event,gps_spoof,0.14763888888888888,False,True,508.0,72.84529414812721,18.5,526.5,gps,gps,Fixed limits
-FL-06-018,FL-06,healthy,none,0.16541666666666666,False,False,,,,,,,Fixed limits
-FL-06-019,FL-06,healthy,none,0.13777777777777778,False,False,,,,,,,Fixed limits
-FL-06-020,FL-06,healthy,none,0.17916666666666667,False,False,,,,,,,Fixed limits
-FL-06-021,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Fixed limits
-FL-06-022,FL-06,healthy,none,0.11152777777777778,False,False,,,,,,,Fixed limits
-FL-06-023,FL-06,event,gps_spoof,0.06833333333333333,False,True,220.5,32.94251742314589,20.5,241.0,gps,gps,Fixed limits
-FL-06-024,FL-06,healthy,none,0.13527777777777777,False,False,,,,,,,Fixed limits
-FL-06-025,FL-06,event,gps_spoof,0.13708333333333333,False,True,431.0,67.83290595985716,57.5,488.5,gps,gps,Fixed limits
-FL-06-026,FL-06,healthy,none,0.16805555555555557,False,False,,,,,,,Fixed limits
-FL-06-027,FL-06,healthy,none,0.15097222222222223,False,False,,,,,,,Fixed limits
-FL-06-028,FL-06,healthy,none,0.12333333333333334,False,False,,,,,,,Fixed limits
-FL-06-029,FL-06,healthy,none,0.15458333333333332,False,False,,,,,,,Fixed limits
-FL-06-030,FL-06,healthy,none,0.1761111111111111,False,False,,,,,,,Fixed limits
-FL-06-031,FL-06,healthy,none,0.1225,False,False,,,,,,,Fixed limits
-FL-06-032,FL-06,healthy,none,0.15388888888888888,False,False,,,,,,,Fixed limits
-FL-06-033,FL-06,healthy,none,0.20819444444444443,False,False,,,,,,,Fixed limits
-FL-06-034,FL-06,healthy,none,0.11291666666666667,False,False,,,,,,,Fixed limits
-FL-06-035,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Fixed limits
-FL-06-036,FL-06,healthy,none,0.15305555555555556,False,False,,,,,,,Fixed limits
-FL-06-037,FL-06,healthy,none,0.13375,True,False,,,,,,,Fixed limits
-FL-06-038,FL-06,healthy,none,0.11013888888888888,False,False,,,,,,,Fixed limits
-FL-06-039,FL-06,healthy,none,0.17805555555555555,False,False,,,,,,,Fixed limits
-FL-06-040,FL-06,healthy,none,0.15902777777777777,False,False,,,,,,,Fixed limits
-FL-10-001,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Fixed limits
-FL-10-002,FL-10,healthy,none,0.1425,False,False,,,,,,,Fixed limits
-FL-10-003,FL-10,healthy,none,0.13069444444444445,False,False,,,,,,,Fixed limits
-FL-10-004,FL-10,healthy,none,0.16305555555555556,False,False,,,,,,,Fixed limits
-FL-10-005,FL-10,healthy,none,0.14458333333333334,False,False,,,,,,,Fixed limits
-FL-10-006,FL-10,healthy,none,0.11847222222222223,False,False,,,,,,,Fixed limits
-FL-10-007,FL-10,healthy,none,0.1926388888888889,False,False,,,,,,,Fixed limits
-FL-10-008,FL-10,healthy,none,0.17152777777777778,False,False,,,,,,,Fixed limits
-FL-10-009,FL-10,event,prop_damage,0.13902777777777778,False,False,,,,,,propulsion,Fixed limits
-FL-10-010,FL-10,healthy,none,0.14222222222222222,False,False,,,,,,,Fixed limits
-FL-10-011,FL-10,healthy,none,0.15833333333333333,False,False,,,,,,,Fixed limits
-FL-10-012,FL-10,healthy,none,0.14680555555555555,False,False,,,,,,,Fixed limits
-FL-10-013,FL-10,healthy,none,0.15694444444444444,False,False,,,,,,,Fixed limits
-FL-10-014,FL-10,healthy,none,0.11680555555555555,False,False,,,,,,,Fixed limits
-FL-10-015,FL-10,healthy,none,0.1386111111111111,False,False,,,,,,,Fixed limits
-FL-10-016,FL-10,healthy,none,0.18847222222222224,False,False,,,,,,,Fixed limits
-FL-10-017,FL-10,healthy,none,0.13111111111111112,False,False,,,,,,,Fixed limits
-FL-10-018,FL-10,healthy,none,0.16847222222222222,False,False,,,,,,,Fixed limits
-FL-10-019,FL-10,healthy,none,0.11638888888888889,False,False,,,,,,,Fixed limits
-FL-10-020,FL-10,healthy,none,0.12555555555555556,False,False,,,,,,,Fixed limits
-FL-10-021,FL-10,healthy,none,0.10277777777777777,False,False,,,,,,,Fixed limits
-FL-10-022,FL-10,healthy,none,0.12041666666666667,False,False,,,,,,,Fixed limits
-FL-10-023,FL-10,healthy,none,0.18902777777777777,False,False,,,,,,,Fixed limits
-FL-10-024,FL-10,healthy,none,0.13555555555555557,False,False,,,,,,,Fixed limits
-FL-10-025,FL-10,healthy,none,0.13972222222222222,False,False,,,,,,,Fixed limits
-FL-10-026,FL-10,healthy,none,0.12625,False,False,,,,,,,Fixed limits
-FL-10-027,FL-10,event,prop_damage,0.12569444444444444,False,False,,,,,,propulsion,Fixed limits
-FL-10-028,FL-10,healthy,none,0.11138888888888888,False,False,,,,,,,Fixed limits
-FL-10-029,FL-10,healthy,none,0.11972222222222222,False,False,,,,,,,Fixed limits
-FL-10-030,FL-10,healthy,none,0.11180555555555556,False,False,,,,,,,Fixed limits
-FL-10-031,FL-10,healthy,none,0.1351388888888889,False,False,,,,,,,Fixed limits
-FL-10-032,FL-10,healthy,none,0.18569444444444444,False,False,,,,,,,Fixed limits
-FL-10-033,FL-10,healthy,none,0.11402777777777778,False,False,,,,,,,Fixed limits
-FL-10-034,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Fixed limits
-FL-10-035,FL-10,event,gps_jam,0.1348611111111111,False,True,302.0,25.497279506317,,,gps,gps,Fixed limits
-FL-10-036,FL-10,healthy,none,0.22680555555555557,False,False,,,,,,,Fixed limits
-FL-10-037,FL-10,healthy,none,0.11555555555555555,False,False,,,,,,,Fixed limits
-FL-10-038,FL-10,healthy,none,0.13166666666666665,False,False,,,,,,,Fixed limits
-FL-10-039,FL-10,healthy,none,0.10777777777777778,False,False,,,,,,,Fixed limits
-FL-10-040,FL-10,healthy,none,0.1338888888888889,False,False,,,,,,,Fixed limits
-FL-15-001,FL-15,healthy,none,0.11930555555555555,False,False,,,,,,,Fixed limits
-FL-15-002,FL-15,healthy,none,0.17333333333333334,False,False,,,,,,,Fixed limits
-FL-15-003,FL-15,healthy,none,0.1351388888888889,False,False,,,,,,,Fixed limits
-FL-15-004,FL-15,healthy,none,0.12166666666666667,False,False,,,,,,,Fixed limits
-FL-15-005,FL-15,healthy,none,0.13277777777777777,False,False,,,,,,,Fixed limits
-FL-15-006,FL-15,healthy,none,0.10097222222222223,False,False,,,,,,,Fixed limits
-FL-15-007,FL-15,healthy,none,0.13805555555555554,False,False,,,,,,,Fixed limits
-FL-15-008,FL-15,healthy,none,0.1338888888888889,False,False,,,,,,,Fixed limits
-FL-15-009,FL-15,event,prop_damage,0.12555555555555556,False,False,,,,,,propulsion,Fixed limits
-FL-15-010,FL-15,healthy,none,0.11166666666666666,False,False,,,,,,,Fixed limits
-FL-15-011,FL-15,degraded,none,0.13319444444444445,False,False,,,,,,,Fixed limits
-FL-15-012,FL-15,degraded,none,0.15375,False,False,,,,,,,Fixed limits
-FL-15-013,FL-15,degraded,none,0.16152777777777777,False,False,,,,,,,Fixed limits
-FL-15-014,FL-15,degraded,none,0.1634722222222222,False,False,,,,,,,Fixed limits
-FL-15-015,FL-15,degraded,none,0.14347222222222222,False,False,,,,,,,Fixed limits
-FL-15-016,FL-15,degraded,none,0.10916666666666666,False,False,,,,,,,Fixed limits
-FL-15-017,FL-15,degraded,none,0.1438888888888889,False,False,,,,,,,Fixed limits
-FL-15-018,FL-15,degraded,none,0.15569444444444444,False,False,,,,,,,Fixed limits
-FL-15-019,FL-15,degraded,none,0.12125,False,False,,,,,,,Fixed limits
-FL-15-020,FL-15,degraded,none,0.14472222222222222,False,False,,,,,,,Fixed limits
-FL-15-021,FL-15,degraded,none,0.13694444444444445,True,False,,,,,,,Fixed limits
-FL-15-022,FL-15,degraded,none,0.13319444444444445,True,False,,,,,,,Fixed limits
-FL-15-023,FL-15,event,motor_failure,0.05236111111111111,True,True,183.5,3.189523218486272,0.0,183.5,propulsion,propulsion,Fixed limits
-FL-15-024,FL-15,healthy,none,0.11069444444444444,False,False,,,,,,,Fixed limits
-FL-15-025,FL-15,healthy,none,0.11125,False,False,,,,,,,Fixed limits
-FL-15-026,FL-15,healthy,none,0.11041666666666666,False,False,,,,,,,Fixed limits
-FL-15-027,FL-15,healthy,none,0.09555555555555556,True,False,,,,,,,Fixed limits
-FL-15-028,FL-15,healthy,none,0.12125,False,False,,,,,,,Fixed limits
-FL-15-029,FL-15,healthy,none,0.1411111111111111,False,False,,,,,,,Fixed limits
-FL-15-030,FL-15,healthy,none,0.18888888888888888,False,False,,,,,,,Fixed limits
-FL-15-031,FL-15,healthy,none,0.10791666666666666,False,False,,,,,,,Fixed limits
-FL-15-032,FL-15,healthy,none,0.11375,False,False,,,,,,,Fixed limits
-FL-15-033,FL-15,healthy,none,0.15013888888888888,False,False,,,,,,,Fixed limits
-FL-15-034,FL-15,healthy,none,0.15541666666666668,False,False,,,,,,,Fixed limits
-FL-15-035,FL-15,healthy,none,0.1673611111111111,False,False,,,,,,,Fixed limits
-FL-15-036,FL-15,healthy,none,0.1523611111111111,False,False,,,,,,,Fixed limits
-FL-15-037,FL-15,healthy,none,0.12763888888888889,False,False,,,,,,,Fixed limits
-FL-15-038,FL-15,healthy,none,0.13958333333333334,False,False,,,,,,,Fixed limits
-FL-15-039,FL-15,healthy,none,0.12291666666666666,False,False,,,,,,,Fixed limits
-FL-15-040,FL-15,healthy,none,0.12777777777777777,True,False,,,,,,,Fixed limits
-FL-28-001,FL-28,healthy,none,0.09986111111111111,False,False,,,,,,,Fixed limits
-FL-28-002,FL-28,healthy,none,0.14597222222222223,False,False,,,,,,,Fixed limits
-FL-28-003,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,Fixed limits
-FL-28-004,FL-28,healthy,none,0.11819444444444445,False,False,,,,,,,Fixed limits
-FL-28-005,FL-28,healthy,none,0.11319444444444444,False,False,,,,,,,Fixed limits
-FL-28-006,FL-28,healthy,none,0.165,False,False,,,,,,,Fixed limits
-FL-28-007,FL-28,healthy,none,0.10222222222222223,False,False,,,,,,,Fixed limits
-FL-28-008,FL-28,healthy,none,0.12944444444444445,False,False,,,,,,,Fixed limits
-FL-28-009,FL-28,degraded,none,0.12222222222222222,True,False,,,,,,,Fixed limits
-FL-28-010,FL-28,degraded,none,0.14444444444444443,False,False,,,,,,,Fixed limits
-FL-28-011,FL-28,degraded,none,0.13541666666666666,True,False,,,,,,,Fixed limits
-FL-28-012,FL-28,degraded,none,0.12,True,False,,,,,,,Fixed limits
-FL-28-013,FL-28,event,battery_brownout,0.049305555555555554,True,True,172.5,0.0,0.0,172.5,battery,battery,Fixed limits
-FL-28-014,FL-28,healthy,none,0.16375,False,False,,,,,,,Fixed limits
-FL-28-015,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Fixed limits
-FL-28-016,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Fixed limits
-FL-28-017,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Fixed limits
-FL-28-018,FL-28,healthy,none,0.13875,False,False,,,,,,,Fixed limits
-FL-28-019,FL-28,healthy,none,0.1686111111111111,False,False,,,,,,,Fixed limits
-FL-28-020,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,Fixed limits
-FL-28-021,FL-28,healthy,none,0.14625,False,False,,,,,,,Fixed limits
-FL-28-022,FL-28,healthy,none,0.13444444444444445,False,False,,,,,,,Fixed limits
-FL-28-023,FL-28,healthy,none,0.10333333333333333,False,False,,,,,,,Fixed limits
-FL-28-024,FL-28,event,esc_desync,0.044583333333333336,False,True,155.0,2.5041158956681215,0.5,155.5,propulsion,propulsion,Fixed limits
-FL-28-025,FL-28,healthy,none,0.09625,False,False,,,,,,,Fixed limits
-FL-28-026,FL-28,healthy,none,0.12097222222222222,False,False,,,,,,,Fixed limits
-FL-28-027,FL-28,healthy,none,0.11166666666666666,False,False,,,,,,,Fixed limits
-FL-28-028,FL-28,healthy,none,0.15333333333333332,False,False,,,,,,,Fixed limits
-FL-28-029,FL-28,healthy,none,0.14916666666666667,False,False,,,,,,,Fixed limits
-FL-28-030,FL-28,healthy,none,0.10180555555555555,False,False,,,,,,,Fixed limits
-FL-28-031,FL-28,healthy,none,0.1523611111111111,False,False,,,,,,,Fixed limits
-FL-28-032,FL-28,healthy,none,0.15194444444444444,False,False,,,,,,,Fixed limits
-FL-28-033,FL-28,healthy,none,0.10722222222222222,False,False,,,,,,,Fixed limits
-FL-28-034,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Fixed limits
-FL-28-035,FL-28,healthy,none,0.12625,False,False,,,,,,,Fixed limits
-FL-28-036,FL-28,healthy,none,0.09166666666666666,False,False,,,,,,,Fixed limits
-FL-28-037,FL-28,healthy,none,0.1111111111111111,False,False,,,,,,,Fixed limits
-FL-28-038,FL-28,healthy,none,0.13819444444444445,False,False,,,,,,,Fixed limits
-FL-28-039,FL-28,healthy,none,0.1701388888888889,False,False,,,,,,,Fixed limits
-FL-28-040,FL-28,healthy,none,0.10888888888888888,False,False,,,,,,,Fixed limits
-FL-02-001,FL-02,healthy,none,0.11847222222222223,False,False,,,,,,,Isolation Forest
-FL-02-002,FL-02,healthy,none,0.16375,False,False,,,,,,,Isolation Forest
-FL-02-003,FL-02,healthy,none,0.14708333333333334,False,False,,,,,,,Isolation Forest
-FL-02-004,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Isolation Forest
-FL-02-005,FL-02,healthy,none,0.15777777777777777,False,False,,,,,,,Isolation Forest
-FL-02-006,FL-02,healthy,none,0.09986111111111111,False,False,,,,,,,Isolation Forest
-FL-02-007,FL-02,healthy,none,0.10680555555555556,False,False,,,,,,,Isolation Forest
-FL-02-008,FL-02,healthy,none,0.13833333333333334,False,False,,,,,,,Isolation Forest
-FL-02-009,FL-02,healthy,none,0.1376388888888889,False,False,,,,,,,Isolation Forest
-FL-02-010,FL-02,healthy,none,0.12,False,False,,,,,,,Isolation Forest
-FL-02-011,FL-02,healthy,none,0.14375,True,False,,,,,,,Isolation Forest
-FL-02-012,FL-02,healthy,none,0.14958333333333335,False,False,,,,,,,Isolation Forest
-FL-02-013,FL-02,healthy,none,0.11097222222222222,False,False,,,,,,,Isolation Forest
-FL-02-014,FL-02,healthy,none,0.11763888888888889,False,False,,,,,,,Isolation Forest
-FL-02-015,FL-02,healthy,none,0.08611111111111111,False,False,,,,,,,Isolation Forest
-FL-02-016,FL-02,healthy,none,0.14069444444444446,False,False,,,,,,,Isolation Forest
-FL-02-017,FL-02,healthy,none,0.12361111111111112,False,False,,,,,,,Isolation Forest
-FL-02-018,FL-02,healthy,none,0.12736111111111112,False,False,,,,,,,Isolation Forest
-FL-02-019,FL-02,healthy,none,0.11652777777777777,False,False,,,,,,,Isolation Forest
-FL-02-020,FL-02,healthy,none,0.1584722222222222,False,False,,,,,,,Isolation Forest
-FL-02-021,FL-02,healthy,none,0.2061111111111111,True,False,,,,,,,Isolation Forest
-FL-02-022,FL-02,healthy,none,0.1875,True,False,,,,,,,Isolation Forest
-FL-02-023,FL-02,healthy,none,0.11277777777777778,False,False,,,,,,,Isolation Forest
-FL-02-024,FL-02,healthy,none,0.1288888888888889,False,False,,,,,,,Isolation Forest
-FL-02-025,FL-02,healthy,none,0.14347222222222222,False,False,,,,,,,Isolation Forest
-FL-02-026,FL-02,healthy,none,0.13416666666666666,False,False,,,,,,,Isolation Forest
-FL-02-027,FL-02,healthy,none,0.1363888888888889,False,False,,,,,,,Isolation Forest
-FL-02-028,FL-02,healthy,none,0.1726388888888889,False,False,,,,,,,Isolation Forest
-FL-02-029,FL-02,healthy,none,0.14152777777777778,False,False,,,,,,,Isolation Forest
-FL-02-030,FL-02,healthy,none,0.15722222222222224,True,False,,,,,,,Isolation Forest
-FL-02-031,FL-02,healthy,none,0.13444444444444445,False,False,,,,,,,Isolation Forest
-FL-02-032,FL-02,healthy,none,0.18861111111111112,False,False,,,,,,,Isolation Forest
-FL-02-033,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Isolation Forest
-FL-02-034,FL-02,healthy,none,0.11694444444444445,False,False,,,,,,,Isolation Forest
-FL-02-035,FL-02,healthy,none,0.11944444444444445,False,False,,,,,,,Isolation Forest
-FL-02-036,FL-02,healthy,none,0.08958333333333333,False,False,,,,,,,Isolation Forest
-FL-02-037,FL-02,healthy,none,0.09847222222222222,False,False,,,,,,,Isolation Forest
-FL-02-038,FL-02,healthy,none,0.1486111111111111,False,False,,,,,,,Isolation Forest
-FL-02-039,FL-02,healthy,none,0.10152777777777777,False,False,,,,,,,Isolation Forest
-FL-02-040,FL-02,healthy,none,0.10819444444444444,False,False,,,,,,,Isolation Forest
-FL-06-001,FL-06,healthy,none,0.16027777777777777,False,False,,,,,,,Isolation Forest
-FL-06-002,FL-06,healthy,none,0.18208333333333335,False,False,,,,,,,Isolation Forest
-FL-06-003,FL-06,healthy,none,0.14930555555555555,False,False,,,,,,,Isolation Forest
-FL-06-004,FL-06,healthy,none,0.12944444444444445,False,False,,,,,,,Isolation Forest
-FL-06-005,FL-06,healthy,none,0.11083333333333334,False,False,,,,,,,Isolation Forest
-FL-06-006,FL-06,healthy,none,0.11875,False,False,,,,,,,Isolation Forest
-FL-06-007,FL-06,healthy,none,0.12069444444444444,False,False,,,,,,,Isolation Forest
-FL-06-008,FL-06,healthy,none,0.2075,False,False,,,,,,,Isolation Forest
-FL-06-009,FL-06,healthy,none,0.12430555555555556,False,False,,,,,,,Isolation Forest
-FL-06-010,FL-06,healthy,none,0.14972222222222223,True,False,,,,,,,Isolation Forest
-FL-06-011,FL-06,healthy,none,0.14722222222222223,True,False,,,,,,,Isolation Forest
-FL-06-012,FL-06,healthy,none,0.14916666666666667,False,False,,,,,,,Isolation Forest
-FL-06-013,FL-06,healthy,none,0.10208333333333333,False,False,,,,,,,Isolation Forest
-FL-06-014,FL-06,healthy,none,0.10180555555555555,False,False,,,,,,,Isolation Forest
-FL-06-015,FL-06,event,gps_jam,0.17833333333333334,False,False,,,,,,gps,Isolation Forest
-FL-06-016,FL-06,healthy,none,0.14152777777777778,False,False,,,,,,,Isolation Forest
-FL-06-017,FL-06,event,gps_spoof,0.14763888888888888,False,False,,,,526.5,,gps,Isolation Forest
-FL-06-018,FL-06,healthy,none,0.16541666666666666,False,False,,,,,,,Isolation Forest
-FL-06-019,FL-06,healthy,none,0.13777777777777778,True,False,,,,,,,Isolation Forest
-FL-06-020,FL-06,healthy,none,0.17916666666666667,False,False,,,,,,,Isolation Forest
-FL-06-021,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Isolation Forest
-FL-06-022,FL-06,healthy,none,0.11152777777777778,False,False,,,,,,,Isolation Forest
-FL-06-023,FL-06,event,gps_spoof,0.06833333333333333,False,False,,,,241.0,,gps,Isolation Forest
-FL-06-024,FL-06,healthy,none,0.13527777777777777,False,False,,,,,,,Isolation Forest
-FL-06-025,FL-06,event,gps_spoof,0.13708333333333333,True,False,,,,488.5,,gps,Isolation Forest
-FL-06-026,FL-06,healthy,none,0.16805555555555557,False,False,,,,,,,Isolation Forest
-FL-06-027,FL-06,healthy,none,0.15097222222222223,False,False,,,,,,,Isolation Forest
-FL-06-028,FL-06,healthy,none,0.12333333333333334,False,False,,,,,,,Isolation Forest
-FL-06-029,FL-06,healthy,none,0.15458333333333332,False,False,,,,,,,Isolation Forest
-FL-06-030,FL-06,healthy,none,0.1761111111111111,False,False,,,,,,,Isolation Forest
-FL-06-031,FL-06,healthy,none,0.1225,False,False,,,,,,,Isolation Forest
-FL-06-032,FL-06,healthy,none,0.15388888888888888,False,False,,,,,,,Isolation Forest
-FL-06-033,FL-06,healthy,none,0.20819444444444443,False,False,,,,,,,Isolation Forest
-FL-06-034,FL-06,healthy,none,0.11291666666666667,False,False,,,,,,,Isolation Forest
-FL-06-035,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Isolation Forest
-FL-06-036,FL-06,healthy,none,0.15305555555555556,False,False,,,,,,,Isolation Forest
-FL-06-037,FL-06,healthy,none,0.13375,False,False,,,,,,,Isolation Forest
-FL-06-038,FL-06,healthy,none,0.11013888888888888,False,False,,,,,,,Isolation Forest
-FL-06-039,FL-06,healthy,none,0.17805555555555555,False,False,,,,,,,Isolation Forest
-FL-06-040,FL-06,healthy,none,0.15902777777777777,False,False,,,,,,,Isolation Forest
-FL-10-001,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Isolation Forest
-FL-10-002,FL-10,healthy,none,0.1425,False,False,,,,,,,Isolation Forest
-FL-10-003,FL-10,healthy,none,0.13069444444444445,False,False,,,,,,,Isolation Forest
-FL-10-004,FL-10,healthy,none,0.16305555555555556,False,False,,,,,,,Isolation Forest
-FL-10-005,FL-10,healthy,none,0.14458333333333334,False,False,,,,,,,Isolation Forest
-FL-10-006,FL-10,healthy,none,0.11847222222222223,False,False,,,,,,,Isolation Forest
-FL-10-007,FL-10,healthy,none,0.1926388888888889,False,False,,,,,,,Isolation Forest
-FL-10-008,FL-10,healthy,none,0.17152777777777778,False,False,,,,,,,Isolation Forest
-FL-10-009,FL-10,event,prop_damage,0.13902777777777778,False,False,,,,,,propulsion,Isolation Forest
-FL-10-010,FL-10,healthy,none,0.14222222222222222,False,False,,,,,,,Isolation Forest
-FL-10-011,FL-10,healthy,none,0.15833333333333333,False,False,,,,,,,Isolation Forest
-FL-10-012,FL-10,healthy,none,0.14680555555555555,False,False,,,,,,,Isolation Forest
-FL-10-013,FL-10,healthy,none,0.15694444444444444,False,False,,,,,,,Isolation Forest
-FL-10-014,FL-10,healthy,none,0.11680555555555555,False,False,,,,,,,Isolation Forest
-FL-10-015,FL-10,healthy,none,0.1386111111111111,False,False,,,,,,,Isolation Forest
-FL-10-016,FL-10,healthy,none,0.18847222222222224,False,False,,,,,,,Isolation Forest
-FL-10-017,FL-10,healthy,none,0.13111111111111112,False,False,,,,,,,Isolation Forest
-FL-10-018,FL-10,healthy,none,0.16847222222222222,False,False,,,,,,,Isolation Forest
-FL-10-019,FL-10,healthy,none,0.11638888888888889,False,False,,,,,,,Isolation Forest
-FL-10-020,FL-10,healthy,none,0.12555555555555556,False,False,,,,,,,Isolation Forest
-FL-10-021,FL-10,healthy,none,0.10277777777777777,False,False,,,,,,,Isolation Forest
-FL-10-022,FL-10,healthy,none,0.12041666666666667,False,False,,,,,,,Isolation Forest
-FL-10-023,FL-10,healthy,none,0.18902777777777777,False,False,,,,,,,Isolation Forest
-FL-10-024,FL-10,healthy,none,0.13555555555555557,False,False,,,,,,,Isolation Forest
-FL-10-025,FL-10,healthy,none,0.13972222222222222,False,False,,,,,,,Isolation Forest
-FL-10-026,FL-10,healthy,none,0.12625,False,False,,,,,,,Isolation Forest
-FL-10-027,FL-10,event,prop_damage,0.12569444444444444,False,False,,,,,,propulsion,Isolation Forest
-FL-10-028,FL-10,healthy,none,0.11138888888888888,False,False,,,,,,,Isolation Forest
-FL-10-029,FL-10,healthy,none,0.11972222222222222,False,False,,,,,,,Isolation Forest
-FL-10-030,FL-10,healthy,none,0.11180555555555556,False,False,,,,,,,Isolation Forest
-FL-10-031,FL-10,healthy,none,0.1351388888888889,False,False,,,,,,,Isolation Forest
-FL-10-032,FL-10,healthy,none,0.18569444444444444,False,False,,,,,,,Isolation Forest
-FL-10-033,FL-10,healthy,none,0.11402777777777778,False,False,,,,,,,Isolation Forest
-FL-10-034,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Isolation Forest
-FL-10-035,FL-10,event,gps_jam,0.1348611111111111,False,False,,,,,,gps,Isolation Forest
-FL-10-036,FL-10,healthy,none,0.22680555555555557,False,False,,,,,,,Isolation Forest
-FL-10-037,FL-10,healthy,none,0.11555555555555555,False,False,,,,,,,Isolation Forest
-FL-10-038,FL-10,healthy,none,0.13166666666666665,False,False,,,,,,,Isolation Forest
-FL-10-039,FL-10,healthy,none,0.10777777777777778,False,False,,,,,,,Isolation Forest
-FL-10-040,FL-10,healthy,none,0.1338888888888889,False,False,,,,,,,Isolation Forest
-FL-15-001,FL-15,healthy,none,0.11930555555555555,False,False,,,,,,,Isolation Forest
-FL-15-002,FL-15,healthy,none,0.17333333333333334,False,False,,,,,,,Isolation Forest
-FL-15-003,FL-15,healthy,none,0.1351388888888889,False,False,,,,,,,Isolation Forest
-FL-15-004,FL-15,healthy,none,0.12166666666666667,False,False,,,,,,,Isolation Forest
-FL-15-005,FL-15,healthy,none,0.13277777777777777,False,False,,,,,,,Isolation Forest
-FL-15-006,FL-15,healthy,none,0.10097222222222223,False,False,,,,,,,Isolation Forest
-FL-15-007,FL-15,healthy,none,0.13805555555555554,False,False,,,,,,,Isolation Forest
-FL-15-008,FL-15,healthy,none,0.1338888888888889,False,False,,,,,,,Isolation Forest
-FL-15-009,FL-15,event,prop_damage,0.12555555555555556,False,False,,,,,,propulsion,Isolation Forest
-FL-15-010,FL-15,healthy,none,0.11166666666666666,False,False,,,,,,,Isolation Forest
-FL-15-011,FL-15,degraded,none,0.13319444444444445,False,False,,,,,,,Isolation Forest
-FL-15-012,FL-15,degraded,none,0.15375,True,False,,,,,,,Isolation Forest
-FL-15-013,FL-15,degraded,none,0.16152777777777777,False,False,,,,,,,Isolation Forest
-FL-15-014,FL-15,degraded,none,0.1634722222222222,True,False,,,,,,,Isolation Forest
-FL-15-015,FL-15,degraded,none,0.14347222222222222,True,False,,,,,,,Isolation Forest
-FL-15-016,FL-15,degraded,none,0.10916666666666666,True,False,,,,,,,Isolation Forest
-FL-15-017,FL-15,degraded,none,0.1438888888888889,True,False,,,,,,,Isolation Forest
-FL-15-018,FL-15,degraded,none,0.15569444444444444,True,False,,,,,,,Isolation Forest
-FL-15-019,FL-15,degraded,none,0.12125,True,False,,,,,,,Isolation Forest
-FL-15-020,FL-15,degraded,none,0.14472222222222222,True,False,,,,,,,Isolation Forest
-FL-15-021,FL-15,degraded,none,0.13694444444444445,True,False,,,,,,,Isolation Forest
-FL-15-022,FL-15,degraded,none,0.13319444444444445,True,False,,,,,,,Isolation Forest
-FL-15-023,FL-15,event,motor_failure,0.05236111111111111,True,True,187.5,7.189523218486272,-4.0,183.5,,propulsion,Isolation Forest
-FL-15-024,FL-15,healthy,none,0.11069444444444444,False,False,,,,,,,Isolation Forest
-FL-15-025,FL-15,healthy,none,0.11125,False,False,,,,,,,Isolation Forest
-FL-15-026,FL-15,healthy,none,0.11041666666666666,False,False,,,,,,,Isolation Forest
-FL-15-027,FL-15,healthy,none,0.09555555555555556,False,False,,,,,,,Isolation Forest
-FL-15-028,FL-15,healthy,none,0.12125,False,False,,,,,,,Isolation Forest
-FL-15-029,FL-15,healthy,none,0.1411111111111111,False,False,,,,,,,Isolation Forest
-FL-15-030,FL-15,healthy,none,0.18888888888888888,False,False,,,,,,,Isolation Forest
-FL-15-031,FL-15,healthy,none,0.10791666666666666,False,False,,,,,,,Isolation Forest
-FL-15-032,FL-15,healthy,none,0.11375,False,False,,,,,,,Isolation Forest
-FL-15-033,FL-15,healthy,none,0.15013888888888888,False,False,,,,,,,Isolation Forest
-FL-15-034,FL-15,healthy,none,0.15541666666666668,False,False,,,,,,,Isolation Forest
-FL-15-035,FL-15,healthy,none,0.1673611111111111,False,False,,,,,,,Isolation Forest
-FL-15-036,FL-15,healthy,none,0.1523611111111111,False,False,,,,,,,Isolation Forest
-FL-15-037,FL-15,healthy,none,0.12763888888888889,False,False,,,,,,,Isolation Forest
-FL-15-038,FL-15,healthy,none,0.13958333333333334,False,False,,,,,,,Isolation Forest
-FL-15-039,FL-15,healthy,none,0.12291666666666666,False,False,,,,,,,Isolation Forest
-FL-15-040,FL-15,healthy,none,0.12777777777777777,False,False,,,,,,,Isolation Forest
-FL-28-001,FL-28,healthy,none,0.09986111111111111,False,False,,,,,,,Isolation Forest
-FL-28-002,FL-28,healthy,none,0.14597222222222223,False,False,,,,,,,Isolation Forest
-FL-28-003,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,Isolation Forest
-FL-28-004,FL-28,healthy,none,0.11819444444444445,False,False,,,,,,,Isolation Forest
-FL-28-005,FL-28,healthy,none,0.11319444444444444,False,False,,,,,,,Isolation Forest
-FL-28-006,FL-28,healthy,none,0.165,False,False,,,,,,,Isolation Forest
-FL-28-007,FL-28,healthy,none,0.10222222222222223,False,False,,,,,,,Isolation Forest
-FL-28-008,FL-28,healthy,none,0.12944444444444445,False,False,,,,,,,Isolation Forest
-FL-28-009,FL-28,degraded,none,0.12222222222222222,False,False,,,,,,,Isolation Forest
-FL-28-010,FL-28,degraded,none,0.14444444444444443,False,False,,,,,,,Isolation Forest
-FL-28-011,FL-28,degraded,none,0.13541666666666666,False,False,,,,,,,Isolation Forest
-FL-28-012,FL-28,degraded,none,0.12,False,False,,,,,,,Isolation Forest
-FL-28-013,FL-28,event,battery_brownout,0.049305555555555554,False,False,,,,172.5,,battery,Isolation Forest
-FL-28-014,FL-28,healthy,none,0.16375,False,False,,,,,,,Isolation Forest
-FL-28-015,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Isolation Forest
-FL-28-016,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Isolation Forest
-FL-28-017,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Isolation Forest
-FL-28-018,FL-28,healthy,none,0.13875,False,False,,,,,,,Isolation Forest
-FL-28-019,FL-28,healthy,none,0.1686111111111111,False,False,,,,,,,Isolation Forest
-FL-28-020,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,Isolation Forest
-FL-28-021,FL-28,healthy,none,0.14625,False,False,,,,,,,Isolation Forest
-FL-28-022,FL-28,healthy,none,0.13444444444444445,False,False,,,,,,,Isolation Forest
-FL-28-023,FL-28,healthy,none,0.10333333333333333,False,False,,,,,,,Isolation Forest
-FL-28-024,FL-28,event,esc_desync,0.044583333333333336,False,False,,,,155.5,,propulsion,Isolation Forest
-FL-28-025,FL-28,healthy,none,0.09625,False,False,,,,,,,Isolation Forest
-FL-28-026,FL-28,healthy,none,0.12097222222222222,False,False,,,,,,,Isolation Forest
-FL-28-027,FL-28,healthy,none,0.11166666666666666,False,False,,,,,,,Isolation Forest
-FL-28-028,FL-28,healthy,none,0.15333333333333332,False,False,,,,,,,Isolation Forest
-FL-28-029,FL-28,healthy,none,0.14916666666666667,False,False,,,,,,,Isolation Forest
-FL-28-030,FL-28,healthy,none,0.10180555555555555,False,False,,,,,,,Isolation Forest
-FL-28-031,FL-28,healthy,none,0.1523611111111111,False,False,,,,,,,Isolation Forest
-FL-28-032,FL-28,healthy,none,0.15194444444444444,False,False,,,,,,,Isolation Forest
-FL-28-033,FL-28,healthy,none,0.10722222222222222,False,False,,,,,,,Isolation Forest
-FL-28-034,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Isolation Forest
-FL-28-035,FL-28,healthy,none,0.12625,False,False,,,,,,,Isolation Forest
-FL-28-036,FL-28,healthy,none,0.09166666666666666,False,False,,,,,,,Isolation Forest
-FL-28-037,FL-28,healthy,none,0.1111111111111111,False,False,,,,,,,Isolation Forest
-FL-28-038,FL-28,healthy,none,0.13819444444444445,False,False,,,,,,,Isolation Forest
-FL-28-039,FL-28,healthy,none,0.1701388888888889,False,False,,,,,,,Isolation Forest
-FL-28-040,FL-28,healthy,none,0.10888888888888888,False,False,,,,,,,Isolation Forest
-FL-02-001,FL-02,healthy,none,0.11847222222222223,False,False,,,,,,,Autoencoder
-FL-02-002,FL-02,healthy,none,0.16375,False,False,,,,,,,Autoencoder
-FL-02-003,FL-02,healthy,none,0.14708333333333334,False,False,,,,,,,Autoencoder
-FL-02-004,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Autoencoder
-FL-02-005,FL-02,healthy,none,0.15777777777777777,False,False,,,,,,,Autoencoder
-FL-02-006,FL-02,healthy,none,0.09986111111111111,False,False,,,,,,,Autoencoder
-FL-02-007,FL-02,healthy,none,0.10680555555555556,False,False,,,,,,,Autoencoder
-FL-02-008,FL-02,healthy,none,0.13833333333333334,False,False,,,,,,,Autoencoder
-FL-02-009,FL-02,healthy,none,0.1376388888888889,False,False,,,,,,,Autoencoder
-FL-02-010,FL-02,healthy,none,0.12,False,False,,,,,,,Autoencoder
-FL-02-011,FL-02,healthy,none,0.14375,False,False,,,,,,,Autoencoder
-FL-02-012,FL-02,healthy,none,0.14958333333333335,False,False,,,,,,,Autoencoder
-FL-02-013,FL-02,healthy,none,0.11097222222222222,False,False,,,,,,,Autoencoder
-FL-02-014,FL-02,healthy,none,0.11763888888888889,False,False,,,,,,,Autoencoder
-FL-02-015,FL-02,healthy,none,0.08611111111111111,False,False,,,,,,,Autoencoder
-FL-02-016,FL-02,healthy,none,0.14069444444444446,False,False,,,,,,,Autoencoder
-FL-02-017,FL-02,healthy,none,0.12361111111111112,False,False,,,,,,,Autoencoder
-FL-02-018,FL-02,healthy,none,0.12736111111111112,False,False,,,,,,,Autoencoder
-FL-02-019,FL-02,healthy,none,0.11652777777777777,False,False,,,,,,,Autoencoder
-FL-02-020,FL-02,healthy,none,0.1584722222222222,False,False,,,,,,,Autoencoder
-FL-02-021,FL-02,healthy,none,0.2061111111111111,False,False,,,,,,,Autoencoder
-FL-02-022,FL-02,healthy,none,0.1875,False,False,,,,,,,Autoencoder
-FL-02-023,FL-02,healthy,none,0.11277777777777778,False,False,,,,,,,Autoencoder
-FL-02-024,FL-02,healthy,none,0.1288888888888889,False,False,,,,,,,Autoencoder
-FL-02-025,FL-02,healthy,none,0.14347222222222222,False,False,,,,,,,Autoencoder
-FL-02-026,FL-02,healthy,none,0.13416666666666666,True,False,,,,,,,Autoencoder
-FL-02-027,FL-02,healthy,none,0.1363888888888889,False,False,,,,,,,Autoencoder
-FL-02-028,FL-02,healthy,none,0.1726388888888889,False,False,,,,,,,Autoencoder
-FL-02-029,FL-02,healthy,none,0.14152777777777778,False,False,,,,,,,Autoencoder
-FL-02-030,FL-02,healthy,none,0.15722222222222224,False,False,,,,,,,Autoencoder
-FL-02-031,FL-02,healthy,none,0.13444444444444445,False,False,,,,,,,Autoencoder
-FL-02-032,FL-02,healthy,none,0.18861111111111112,False,False,,,,,,,Autoencoder
-FL-02-033,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,Autoencoder
-FL-02-034,FL-02,healthy,none,0.11694444444444445,False,False,,,,,,,Autoencoder
-FL-02-035,FL-02,healthy,none,0.11944444444444445,False,False,,,,,,,Autoencoder
-FL-02-036,FL-02,healthy,none,0.08958333333333333,False,False,,,,,,,Autoencoder
-FL-02-037,FL-02,healthy,none,0.09847222222222222,False,False,,,,,,,Autoencoder
-FL-02-038,FL-02,healthy,none,0.1486111111111111,False,False,,,,,,,Autoencoder
-FL-02-039,FL-02,healthy,none,0.10152777777777777,False,False,,,,,,,Autoencoder
-FL-02-040,FL-02,healthy,none,0.10819444444444444,False,False,,,,,,,Autoencoder
-FL-06-001,FL-06,healthy,none,0.16027777777777777,False,False,,,,,,,Autoencoder
-FL-06-002,FL-06,healthy,none,0.18208333333333335,False,False,,,,,,,Autoencoder
-FL-06-003,FL-06,healthy,none,0.14930555555555555,False,False,,,,,,,Autoencoder
-FL-06-004,FL-06,healthy,none,0.12944444444444445,False,False,,,,,,,Autoencoder
-FL-06-005,FL-06,healthy,none,0.11083333333333334,False,False,,,,,,,Autoencoder
-FL-06-006,FL-06,healthy,none,0.11875,False,False,,,,,,,Autoencoder
-FL-06-007,FL-06,healthy,none,0.12069444444444444,False,False,,,,,,,Autoencoder
-FL-06-008,FL-06,healthy,none,0.2075,False,False,,,,,,,Autoencoder
-FL-06-009,FL-06,healthy,none,0.12430555555555556,False,False,,,,,,,Autoencoder
-FL-06-010,FL-06,healthy,none,0.14972222222222223,False,False,,,,,,,Autoencoder
-FL-06-011,FL-06,healthy,none,0.14722222222222223,False,False,,,,,,,Autoencoder
-FL-06-012,FL-06,healthy,none,0.14916666666666667,False,False,,,,,,,Autoencoder
-FL-06-013,FL-06,healthy,none,0.10208333333333333,True,False,,,,,,,Autoencoder
-FL-06-014,FL-06,healthy,none,0.10180555555555555,False,False,,,,,,,Autoencoder
-FL-06-015,FL-06,event,gps_jam,0.17833333333333334,False,True,393.5,10.359406591870538,,,,gps,Autoencoder
-FL-06-016,FL-06,healthy,none,0.14152777777777778,False,False,,,,,,,Autoencoder
-FL-06-017,FL-06,event,gps_spoof,0.14763888888888888,False,True,487.5,52.34529414812721,39.0,526.5,,gps,Autoencoder
-FL-06-018,FL-06,healthy,none,0.16541666666666666,False,False,,,,,,,Autoencoder
-FL-06-019,FL-06,healthy,none,0.13777777777777778,False,False,,,,,,,Autoencoder
-FL-06-020,FL-06,healthy,none,0.17916666666666667,False,False,,,,,,,Autoencoder
-FL-06-021,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Autoencoder
-FL-06-022,FL-06,healthy,none,0.11152777777777778,False,False,,,,,,,Autoencoder
-FL-06-023,FL-06,event,gps_spoof,0.06833333333333333,False,True,227.5,39.94251742314589,13.5,241.0,,gps,Autoencoder
-FL-06-024,FL-06,healthy,none,0.13527777777777777,True,False,,,,,,,Autoencoder
-FL-06-025,FL-06,event,gps_spoof,0.13708333333333333,False,True,435.0,71.83290595985716,53.5,488.5,,gps,Autoencoder
-FL-06-026,FL-06,healthy,none,0.16805555555555557,False,False,,,,,,,Autoencoder
-FL-06-027,FL-06,healthy,none,0.15097222222222223,False,False,,,,,,,Autoencoder
-FL-06-028,FL-06,healthy,none,0.12333333333333334,False,False,,,,,,,Autoencoder
-FL-06-029,FL-06,healthy,none,0.15458333333333332,False,False,,,,,,,Autoencoder
-FL-06-030,FL-06,healthy,none,0.1761111111111111,True,False,,,,,,,Autoencoder
-FL-06-031,FL-06,healthy,none,0.1225,False,False,,,,,,,Autoencoder
-FL-06-032,FL-06,healthy,none,0.15388888888888888,False,False,,,,,,,Autoencoder
-FL-06-033,FL-06,healthy,none,0.20819444444444443,False,False,,,,,,,Autoencoder
-FL-06-034,FL-06,healthy,none,0.11291666666666667,False,False,,,,,,,Autoencoder
-FL-06-035,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,Autoencoder
-FL-06-036,FL-06,healthy,none,0.15305555555555556,False,False,,,,,,,Autoencoder
-FL-06-037,FL-06,healthy,none,0.13375,False,False,,,,,,,Autoencoder
-FL-06-038,FL-06,healthy,none,0.11013888888888888,False,False,,,,,,,Autoencoder
-FL-06-039,FL-06,healthy,none,0.17805555555555555,False,False,,,,,,,Autoencoder
-FL-06-040,FL-06,healthy,none,0.15902777777777777,False,False,,,,,,,Autoencoder
-FL-10-001,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Autoencoder
-FL-10-002,FL-10,healthy,none,0.1425,False,False,,,,,,,Autoencoder
-FL-10-003,FL-10,healthy,none,0.13069444444444445,False,False,,,,,,,Autoencoder
-FL-10-004,FL-10,healthy,none,0.16305555555555556,False,False,,,,,,,Autoencoder
-FL-10-005,FL-10,healthy,none,0.14458333333333334,False,False,,,,,,,Autoencoder
-FL-10-006,FL-10,healthy,none,0.11847222222222223,False,False,,,,,,,Autoencoder
-FL-10-007,FL-10,healthy,none,0.1926388888888889,False,False,,,,,,,Autoencoder
-FL-10-008,FL-10,healthy,none,0.17152777777777778,False,False,,,,,,,Autoencoder
-FL-10-009,FL-10,event,prop_damage,0.13902777777777778,False,True,334.5,1.6515248062141268,,,,propulsion,Autoencoder
-FL-10-010,FL-10,healthy,none,0.14222222222222222,False,False,,,,,,,Autoencoder
-FL-10-011,FL-10,healthy,none,0.15833333333333333,False,False,,,,,,,Autoencoder
-FL-10-012,FL-10,healthy,none,0.14680555555555555,False,False,,,,,,,Autoencoder
-FL-10-013,FL-10,healthy,none,0.15694444444444444,False,False,,,,,,,Autoencoder
-FL-10-014,FL-10,healthy,none,0.11680555555555555,False,False,,,,,,,Autoencoder
-FL-10-015,FL-10,healthy,none,0.1386111111111111,False,False,,,,,,,Autoencoder
-FL-10-016,FL-10,healthy,none,0.18847222222222224,True,False,,,,,,,Autoencoder
-FL-10-017,FL-10,healthy,none,0.13111111111111112,False,False,,,,,,,Autoencoder
-FL-10-018,FL-10,healthy,none,0.16847222222222222,False,False,,,,,,,Autoencoder
-FL-10-019,FL-10,healthy,none,0.11638888888888889,False,False,,,,,,,Autoencoder
-FL-10-020,FL-10,healthy,none,0.12555555555555556,False,False,,,,,,,Autoencoder
-FL-10-021,FL-10,healthy,none,0.10277777777777777,False,False,,,,,,,Autoencoder
-FL-10-022,FL-10,healthy,none,0.12041666666666667,False,False,,,,,,,Autoencoder
-FL-10-023,FL-10,healthy,none,0.18902777777777777,False,False,,,,,,,Autoencoder
-FL-10-024,FL-10,healthy,none,0.13555555555555557,False,False,,,,,,,Autoencoder
-FL-10-025,FL-10,healthy,none,0.13972222222222222,False,False,,,,,,,Autoencoder
-FL-10-026,FL-10,healthy,none,0.12625,True,False,,,,,,,Autoencoder
-FL-10-027,FL-10,event,prop_damage,0.12569444444444444,False,True,163.0,1.7499569772695622,,,,propulsion,Autoencoder
-FL-10-028,FL-10,healthy,none,0.11138888888888888,False,False,,,,,,,Autoencoder
-FL-10-029,FL-10,healthy,none,0.11972222222222222,False,False,,,,,,,Autoencoder
-FL-10-030,FL-10,healthy,none,0.11180555555555556,True,False,,,,,,,Autoencoder
-FL-10-031,FL-10,healthy,none,0.1351388888888889,False,False,,,,,,,Autoencoder
-FL-10-032,FL-10,healthy,none,0.18569444444444444,True,False,,,,,,,Autoencoder
-FL-10-033,FL-10,healthy,none,0.11402777777777778,False,False,,,,,,,Autoencoder
-FL-10-034,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,Autoencoder
-FL-10-035,FL-10,event,gps_jam,0.1348611111111111,False,True,283.5,6.997279506317,,,,gps,Autoencoder
-FL-10-036,FL-10,healthy,none,0.22680555555555557,False,False,,,,,,,Autoencoder
-FL-10-037,FL-10,healthy,none,0.11555555555555555,False,False,,,,,,,Autoencoder
-FL-10-038,FL-10,healthy,none,0.13166666666666665,False,False,,,,,,,Autoencoder
-FL-10-039,FL-10,healthy,none,0.10777777777777778,False,False,,,,,,,Autoencoder
-FL-10-040,FL-10,healthy,none,0.1338888888888889,False,False,,,,,,,Autoencoder
-FL-15-001,FL-15,healthy,none,0.11930555555555555,False,False,,,,,,,Autoencoder
-FL-15-002,FL-15,healthy,none,0.17333333333333334,False,False,,,,,,,Autoencoder
-FL-15-003,FL-15,healthy,none,0.1351388888888889,False,False,,,,,,,Autoencoder
-FL-15-004,FL-15,healthy,none,0.12166666666666667,False,False,,,,,,,Autoencoder
-FL-15-005,FL-15,healthy,none,0.13277777777777777,False,False,,,,,,,Autoencoder
-FL-15-006,FL-15,healthy,none,0.10097222222222223,False,False,,,,,,,Autoencoder
-FL-15-007,FL-15,healthy,none,0.13805555555555554,False,False,,,,,,,Autoencoder
-FL-15-008,FL-15,healthy,none,0.1338888888888889,False,False,,,,,,,Autoencoder
-FL-15-009,FL-15,event,prop_damage,0.12555555555555556,False,True,190.5,1.5469231420773042,,,,propulsion,Autoencoder
-FL-15-010,FL-15,healthy,none,0.11166666666666666,False,False,,,,,,,Autoencoder
-FL-15-011,FL-15,degraded,none,0.13319444444444445,False,False,,,,,,,Autoencoder
-FL-15-012,FL-15,degraded,none,0.15375,False,False,,,,,,,Autoencoder
-FL-15-013,FL-15,degraded,none,0.16152777777777777,True,False,,,,,,,Autoencoder
-FL-15-014,FL-15,degraded,none,0.1634722222222222,True,False,,,,,,,Autoencoder
-FL-15-015,FL-15,degraded,none,0.14347222222222222,True,False,,,,,,,Autoencoder
-FL-15-016,FL-15,degraded,none,0.10916666666666666,True,False,,,,,,,Autoencoder
-FL-15-017,FL-15,degraded,none,0.1438888888888889,True,False,,,,,,,Autoencoder
-FL-15-018,FL-15,degraded,none,0.15569444444444444,True,False,,,,,,,Autoencoder
-FL-15-019,FL-15,degraded,none,0.12125,True,False,,,,,,,Autoencoder
-FL-15-020,FL-15,degraded,none,0.14472222222222222,True,False,,,,,,,Autoencoder
-FL-15-021,FL-15,degraded,none,0.13694444444444445,True,False,,,,,,,Autoencoder
-FL-15-022,FL-15,degraded,none,0.13319444444444445,True,False,,,,,,,Autoencoder
-FL-15-023,FL-15,event,motor_failure,0.05236111111111111,True,True,180.5,0.18952321848627207,3.0,183.5,,propulsion,Autoencoder
-FL-15-024,FL-15,healthy,none,0.11069444444444444,False,False,,,,,,,Autoencoder
-FL-15-025,FL-15,healthy,none,0.11125,False,False,,,,,,,Autoencoder
-FL-15-026,FL-15,healthy,none,0.11041666666666666,False,False,,,,,,,Autoencoder
-FL-15-027,FL-15,healthy,none,0.09555555555555556,False,False,,,,,,,Autoencoder
-FL-15-028,FL-15,healthy,none,0.12125,False,False,,,,,,,Autoencoder
-FL-15-029,FL-15,healthy,none,0.1411111111111111,False,False,,,,,,,Autoencoder
-FL-15-030,FL-15,healthy,none,0.18888888888888888,False,False,,,,,,,Autoencoder
-FL-15-031,FL-15,healthy,none,0.10791666666666666,False,False,,,,,,,Autoencoder
-FL-15-032,FL-15,healthy,none,0.11375,False,False,,,,,,,Autoencoder
-FL-15-033,FL-15,healthy,none,0.15013888888888888,False,False,,,,,,,Autoencoder
-FL-15-034,FL-15,healthy,none,0.15541666666666668,False,False,,,,,,,Autoencoder
-FL-15-035,FL-15,healthy,none,0.1673611111111111,False,False,,,,,,,Autoencoder
-FL-15-036,FL-15,healthy,none,0.1523611111111111,False,False,,,,,,,Autoencoder
-FL-15-037,FL-15,healthy,none,0.12763888888888889,False,False,,,,,,,Autoencoder
-FL-15-038,FL-15,healthy,none,0.13958333333333334,False,False,,,,,,,Autoencoder
-FL-15-039,FL-15,healthy,none,0.12291666666666666,False,False,,,,,,,Autoencoder
-FL-15-040,FL-15,healthy,none,0.12777777777777777,False,False,,,,,,,Autoencoder
-FL-28-001,FL-28,healthy,none,0.09986111111111111,False,False,,,,,,,Autoencoder
-FL-28-002,FL-28,healthy,none,0.14597222222222223,False,False,,,,,,,Autoencoder
-FL-28-003,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,Autoencoder
-FL-28-004,FL-28,healthy,none,0.11819444444444445,False,False,,,,,,,Autoencoder
-FL-28-005,FL-28,healthy,none,0.11319444444444444,False,False,,,,,,,Autoencoder
-FL-28-006,FL-28,healthy,none,0.165,False,False,,,,,,,Autoencoder
-FL-28-007,FL-28,healthy,none,0.10222222222222223,False,False,,,,,,,Autoencoder
-FL-28-008,FL-28,healthy,none,0.12944444444444445,False,False,,,,,,,Autoencoder
-FL-28-009,FL-28,degraded,none,0.12222222222222222,False,False,,,,,,,Autoencoder
-FL-28-010,FL-28,degraded,none,0.14444444444444443,False,False,,,,,,,Autoencoder
-FL-28-011,FL-28,degraded,none,0.13541666666666666,False,False,,,,,,,Autoencoder
-FL-28-012,FL-28,degraded,none,0.12,True,False,,,,,,,Autoencoder
-FL-28-013,FL-28,event,battery_brownout,0.049305555555555554,True,True,172.5,0.0,0.0,172.5,,battery,Autoencoder
-FL-28-014,FL-28,healthy,none,0.16375,False,False,,,,,,,Autoencoder
-FL-28-015,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Autoencoder
-FL-28-016,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Autoencoder
-FL-28-017,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,Autoencoder
-FL-28-018,FL-28,healthy,none,0.13875,False,False,,,,,,,Autoencoder
-FL-28-019,FL-28,healthy,none,0.1686111111111111,False,False,,,,,,,Autoencoder
-FL-28-020,FL-28,healthy,none,0.11152777777777778,True,False,,,,,,,Autoencoder
-FL-28-021,FL-28,healthy,none,0.14625,False,False,,,,,,,Autoencoder
-FL-28-022,FL-28,healthy,none,0.13444444444444445,True,False,,,,,,,Autoencoder
-FL-28-023,FL-28,healthy,none,0.10333333333333333,False,False,,,,,,,Autoencoder
-FL-28-024,FL-28,event,esc_desync,0.044583333333333336,False,True,154.0,1.5041158956681215,1.5,155.5,,propulsion,Autoencoder
-FL-28-025,FL-28,healthy,none,0.09625,False,False,,,,,,,Autoencoder
-FL-28-026,FL-28,healthy,none,0.12097222222222222,False,False,,,,,,,Autoencoder
-FL-28-027,FL-28,healthy,none,0.11166666666666666,False,False,,,,,,,Autoencoder
-FL-28-028,FL-28,healthy,none,0.15333333333333332,False,False,,,,,,,Autoencoder
-FL-28-029,FL-28,healthy,none,0.14916666666666667,False,False,,,,,,,Autoencoder
-FL-28-030,FL-28,healthy,none,0.10180555555555555,False,False,,,,,,,Autoencoder
-FL-28-031,FL-28,healthy,none,0.1523611111111111,False,False,,,,,,,Autoencoder
-FL-28-032,FL-28,healthy,none,0.15194444444444444,False,False,,,,,,,Autoencoder
-FL-28-033,FL-28,healthy,none,0.10722222222222222,False,False,,,,,,,Autoencoder
-FL-28-034,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,Autoencoder
-FL-28-035,FL-28,healthy,none,0.12625,False,False,,,,,,,Autoencoder
-FL-28-036,FL-28,healthy,none,0.09166666666666666,False,False,,,,,,,Autoencoder
-FL-28-037,FL-28,healthy,none,0.1111111111111111,False,False,,,,,,,Autoencoder
-FL-28-038,FL-28,healthy,none,0.13819444444444445,False,False,,,,,,,Autoencoder
-FL-28-039,FL-28,healthy,none,0.1701388888888889,False,False,,,,,,,Autoencoder
-FL-28-040,FL-28,healthy,none,0.10888888888888888,False,False,,,,,,,Autoencoder
-FL-02-001,FL-02,healthy,none,0.11847222222222223,False,False,,,,,,,NBM + CUSUM
-FL-02-002,FL-02,healthy,none,0.16375,False,False,,,,,,,NBM + CUSUM
-FL-02-003,FL-02,healthy,none,0.14708333333333334,False,False,,,,,,,NBM + CUSUM
-FL-02-004,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,NBM + CUSUM
-FL-02-005,FL-02,healthy,none,0.15777777777777777,False,False,,,,,,,NBM + CUSUM
-FL-02-006,FL-02,healthy,none,0.09986111111111111,False,False,,,,,,,NBM + CUSUM
-FL-02-007,FL-02,healthy,none,0.10680555555555556,False,False,,,,,,,NBM + CUSUM
-FL-02-008,FL-02,healthy,none,0.13833333333333334,False,False,,,,,,,NBM + CUSUM
-FL-02-009,FL-02,healthy,none,0.1376388888888889,False,False,,,,,,,NBM + CUSUM
-FL-02-010,FL-02,healthy,none,0.12,False,False,,,,,,,NBM + CUSUM
-FL-02-011,FL-02,healthy,none,0.14375,False,False,,,,,,,NBM + CUSUM
-FL-02-012,FL-02,healthy,none,0.14958333333333335,False,False,,,,,,,NBM + CUSUM
-FL-02-013,FL-02,healthy,none,0.11097222222222222,False,False,,,,,,,NBM + CUSUM
-FL-02-014,FL-02,healthy,none,0.11763888888888889,False,False,,,,,,,NBM + CUSUM
-FL-02-015,FL-02,healthy,none,0.08611111111111111,False,False,,,,,,,NBM + CUSUM
-FL-02-016,FL-02,healthy,none,0.14069444444444446,False,False,,,,,,,NBM + CUSUM
-FL-02-017,FL-02,healthy,none,0.12361111111111112,False,False,,,,,,,NBM + CUSUM
-FL-02-018,FL-02,healthy,none,0.12736111111111112,False,False,,,,,,,NBM + CUSUM
-FL-02-019,FL-02,healthy,none,0.11652777777777777,False,False,,,,,,,NBM + CUSUM
-FL-02-020,FL-02,healthy,none,0.1584722222222222,False,False,,,,,,,NBM + CUSUM
-FL-02-021,FL-02,healthy,none,0.2061111111111111,False,False,,,,,,,NBM + CUSUM
-FL-02-022,FL-02,healthy,none,0.1875,True,False,,,,,,,NBM + CUSUM
-FL-02-023,FL-02,healthy,none,0.11277777777777778,False,False,,,,,,,NBM + CUSUM
-FL-02-024,FL-02,healthy,none,0.1288888888888889,False,False,,,,,,,NBM + CUSUM
-FL-02-025,FL-02,healthy,none,0.14347222222222222,False,False,,,,,,,NBM + CUSUM
-FL-02-026,FL-02,healthy,none,0.13416666666666666,False,False,,,,,,,NBM + CUSUM
-FL-02-027,FL-02,healthy,none,0.1363888888888889,False,False,,,,,,,NBM + CUSUM
-FL-02-028,FL-02,healthy,none,0.1726388888888889,False,False,,,,,,,NBM + CUSUM
-FL-02-029,FL-02,healthy,none,0.14152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-02-030,FL-02,healthy,none,0.15722222222222224,False,False,,,,,,,NBM + CUSUM
-FL-02-031,FL-02,healthy,none,0.13444444444444445,False,False,,,,,,,NBM + CUSUM
-FL-02-032,FL-02,healthy,none,0.18861111111111112,False,False,,,,,,,NBM + CUSUM
-FL-02-033,FL-02,healthy,none,0.12180555555555556,False,False,,,,,,,NBM + CUSUM
-FL-02-034,FL-02,healthy,none,0.11694444444444445,True,False,,,,,,,NBM + CUSUM
-FL-02-035,FL-02,healthy,none,0.11944444444444445,False,False,,,,,,,NBM + CUSUM
-FL-02-036,FL-02,healthy,none,0.08958333333333333,False,False,,,,,,,NBM + CUSUM
-FL-02-037,FL-02,healthy,none,0.09847222222222222,False,False,,,,,,,NBM + CUSUM
-FL-02-038,FL-02,healthy,none,0.1486111111111111,False,False,,,,,,,NBM + CUSUM
-FL-02-039,FL-02,healthy,none,0.10152777777777777,False,False,,,,,,,NBM + CUSUM
-FL-02-040,FL-02,healthy,none,0.10819444444444444,False,False,,,,,,,NBM + CUSUM
-FL-06-001,FL-06,healthy,none,0.16027777777777777,False,False,,,,,,,NBM + CUSUM
-FL-06-002,FL-06,healthy,none,0.18208333333333335,False,False,,,,,,,NBM + CUSUM
-FL-06-003,FL-06,healthy,none,0.14930555555555555,False,False,,,,,,,NBM + CUSUM
-FL-06-004,FL-06,healthy,none,0.12944444444444445,False,False,,,,,,,NBM + CUSUM
-FL-06-005,FL-06,healthy,none,0.11083333333333334,False,False,,,,,,,NBM + CUSUM
-FL-06-006,FL-06,healthy,none,0.11875,False,False,,,,,,,NBM + CUSUM
-FL-06-007,FL-06,healthy,none,0.12069444444444444,False,False,,,,,,,NBM + CUSUM
-FL-06-008,FL-06,healthy,none,0.2075,False,False,,,,,,,NBM + CUSUM
-FL-06-009,FL-06,healthy,none,0.12430555555555556,False,False,,,,,,,NBM + CUSUM
-FL-06-010,FL-06,healthy,none,0.14972222222222223,False,False,,,,,,,NBM + CUSUM
-FL-06-011,FL-06,healthy,none,0.14722222222222223,False,False,,,,,,,NBM + CUSUM
-FL-06-012,FL-06,healthy,none,0.14916666666666667,False,False,,,,,,,NBM + CUSUM
-FL-06-013,FL-06,healthy,none,0.10208333333333333,False,False,,,,,,,NBM + CUSUM
-FL-06-014,FL-06,healthy,none,0.10180555555555555,False,False,,,,,,,NBM + CUSUM
-FL-06-015,FL-06,event,gps_jam,0.17833333333333334,False,True,388.5,5.359406591870538,,,gps,gps,NBM + CUSUM
-FL-06-016,FL-06,healthy,none,0.14152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-06-017,FL-06,event,gps_spoof,0.14763888888888888,False,True,476.0,40.84529414812721,50.5,526.5,gps,gps,NBM + CUSUM
-FL-06-018,FL-06,healthy,none,0.16541666666666666,False,False,,,,,,,NBM + CUSUM
-FL-06-019,FL-06,healthy,none,0.13777777777777778,False,False,,,,,,,NBM + CUSUM
-FL-06-020,FL-06,healthy,none,0.17916666666666667,False,False,,,,,,,NBM + CUSUM
-FL-06-021,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,NBM + CUSUM
-FL-06-022,FL-06,healthy,none,0.11152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-06-023,FL-06,event,gps_spoof,0.06833333333333333,False,True,215.0,27.442517423145887,26.0,241.0,gps,gps,NBM + CUSUM
-FL-06-024,FL-06,healthy,none,0.13527777777777777,False,False,,,,,,,NBM + CUSUM
-FL-06-025,FL-06,event,gps_spoof,0.13708333333333333,False,True,416.5,53.33290595985716,72.0,488.5,gps,gps,NBM + CUSUM
-FL-06-026,FL-06,healthy,none,0.16805555555555557,False,False,,,,,,,NBM + CUSUM
-FL-06-027,FL-06,healthy,none,0.15097222222222223,False,False,,,,,,,NBM + CUSUM
-FL-06-028,FL-06,healthy,none,0.12333333333333334,False,False,,,,,,,NBM + CUSUM
-FL-06-029,FL-06,healthy,none,0.15458333333333332,False,False,,,,,,,NBM + CUSUM
-FL-06-030,FL-06,healthy,none,0.1761111111111111,False,False,,,,,,,NBM + CUSUM
-FL-06-031,FL-06,healthy,none,0.1225,False,False,,,,,,,NBM + CUSUM
-FL-06-032,FL-06,healthy,none,0.15388888888888888,False,False,,,,,,,NBM + CUSUM
-FL-06-033,FL-06,healthy,none,0.20819444444444443,True,False,,,,,,,NBM + CUSUM
-FL-06-034,FL-06,healthy,none,0.11291666666666667,False,False,,,,,,,NBM + CUSUM
-FL-06-035,FL-06,healthy,none,0.14763888888888888,False,False,,,,,,,NBM + CUSUM
-FL-06-036,FL-06,healthy,none,0.15305555555555556,False,False,,,,,,,NBM + CUSUM
-FL-06-037,FL-06,healthy,none,0.13375,False,False,,,,,,,NBM + CUSUM
-FL-06-038,FL-06,healthy,none,0.11013888888888888,False,False,,,,,,,NBM + CUSUM
-FL-06-039,FL-06,healthy,none,0.17805555555555555,True,False,,,,,,,NBM + CUSUM
-FL-06-040,FL-06,healthy,none,0.15902777777777777,False,False,,,,,,,NBM + CUSUM
-FL-10-001,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-10-002,FL-10,healthy,none,0.1425,False,False,,,,,,,NBM + CUSUM
-FL-10-003,FL-10,healthy,none,0.13069444444444445,False,False,,,,,,,NBM + CUSUM
-FL-10-004,FL-10,healthy,none,0.16305555555555556,False,False,,,,,,,NBM + CUSUM
-FL-10-005,FL-10,healthy,none,0.14458333333333334,False,False,,,,,,,NBM + CUSUM
-FL-10-006,FL-10,healthy,none,0.11847222222222223,False,False,,,,,,,NBM + CUSUM
-FL-10-007,FL-10,healthy,none,0.1926388888888889,False,False,,,,,,,NBM + CUSUM
-FL-10-008,FL-10,healthy,none,0.17152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-10-009,FL-10,event,prop_damage,0.13902777777777778,False,True,334.5,1.6515248062141268,,,propulsion,propulsion,NBM + CUSUM
-FL-10-010,FL-10,healthy,none,0.14222222222222222,False,False,,,,,,,NBM + CUSUM
-FL-10-011,FL-10,healthy,none,0.15833333333333333,True,False,,,,,,,NBM + CUSUM
-FL-10-012,FL-10,healthy,none,0.14680555555555555,False,False,,,,,,,NBM + CUSUM
-FL-10-013,FL-10,healthy,none,0.15694444444444444,False,False,,,,,,,NBM + CUSUM
-FL-10-014,FL-10,healthy,none,0.11680555555555555,False,False,,,,,,,NBM + CUSUM
-FL-10-015,FL-10,healthy,none,0.1386111111111111,False,False,,,,,,,NBM + CUSUM
-FL-10-016,FL-10,healthy,none,0.18847222222222224,False,False,,,,,,,NBM + CUSUM
-FL-10-017,FL-10,healthy,none,0.13111111111111112,False,False,,,,,,,NBM + CUSUM
-FL-10-018,FL-10,healthy,none,0.16847222222222222,False,False,,,,,,,NBM + CUSUM
-FL-10-019,FL-10,healthy,none,0.11638888888888889,False,False,,,,,,,NBM + CUSUM
-FL-10-020,FL-10,healthy,none,0.12555555555555556,False,False,,,,,,,NBM + CUSUM
-FL-10-021,FL-10,healthy,none,0.10277777777777777,False,False,,,,,,,NBM + CUSUM
-FL-10-022,FL-10,healthy,none,0.12041666666666667,False,False,,,,,,,NBM + CUSUM
-FL-10-023,FL-10,healthy,none,0.18902777777777777,False,False,,,,,,,NBM + CUSUM
-FL-10-024,FL-10,healthy,none,0.13555555555555557,False,False,,,,,,,NBM + CUSUM
-FL-10-025,FL-10,healthy,none,0.13972222222222222,False,False,,,,,,,NBM + CUSUM
-FL-10-026,FL-10,healthy,none,0.12625,False,False,,,,,,,NBM + CUSUM
-FL-10-027,FL-10,event,prop_damage,0.12569444444444444,False,True,163.0,1.7499569772695622,,,propulsion,propulsion,NBM + CUSUM
-FL-10-028,FL-10,healthy,none,0.11138888888888888,False,False,,,,,,,NBM + CUSUM
-FL-10-029,FL-10,healthy,none,0.11972222222222222,False,False,,,,,,,NBM + CUSUM
-FL-10-030,FL-10,healthy,none,0.11180555555555556,False,False,,,,,,,NBM + CUSUM
-FL-10-031,FL-10,healthy,none,0.1351388888888889,False,False,,,,,,,NBM + CUSUM
-FL-10-032,FL-10,healthy,none,0.18569444444444444,False,False,,,,,,,NBM + CUSUM
-FL-10-033,FL-10,healthy,none,0.11402777777777778,False,False,,,,,,,NBM + CUSUM
-FL-10-034,FL-10,healthy,none,0.12152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-10-035,FL-10,event,gps_jam,0.1348611111111111,False,True,280.5,3.9972795063169997,,,gps,gps,NBM + CUSUM
-FL-10-036,FL-10,healthy,none,0.22680555555555557,False,False,,,,,,,NBM + CUSUM
-FL-10-037,FL-10,healthy,none,0.11555555555555555,False,False,,,,,,,NBM + CUSUM
-FL-10-038,FL-10,healthy,none,0.13166666666666665,False,False,,,,,,,NBM + CUSUM
-FL-10-039,FL-10,healthy,none,0.10777777777777778,False,False,,,,,,,NBM + CUSUM
-FL-10-040,FL-10,healthy,none,0.1338888888888889,False,False,,,,,,,NBM + CUSUM
-FL-15-001,FL-15,healthy,none,0.11930555555555555,False,False,,,,,,,NBM + CUSUM
-FL-15-002,FL-15,healthy,none,0.17333333333333334,False,False,,,,,,,NBM + CUSUM
-FL-15-003,FL-15,healthy,none,0.1351388888888889,False,False,,,,,,,NBM + CUSUM
-FL-15-004,FL-15,healthy,none,0.12166666666666667,False,False,,,,,,,NBM + CUSUM
-FL-15-005,FL-15,healthy,none,0.13277777777777777,False,False,,,,,,,NBM + CUSUM
-FL-15-006,FL-15,healthy,none,0.10097222222222223,False,False,,,,,,,NBM + CUSUM
-FL-15-007,FL-15,healthy,none,0.13805555555555554,False,False,,,,,,,NBM + CUSUM
-FL-15-008,FL-15,healthy,none,0.1338888888888889,False,False,,,,,,,NBM + CUSUM
-FL-15-009,FL-15,event,prop_damage,0.12555555555555556,False,True,190.5,1.5469231420773042,,,propulsion,propulsion,NBM + CUSUM
-FL-15-010,FL-15,healthy,none,0.11166666666666666,False,False,,,,,,,NBM + CUSUM
-FL-15-011,FL-15,degraded,none,0.13319444444444445,False,False,,,,,,,NBM + CUSUM
-FL-15-012,FL-15,degraded,none,0.15375,True,False,,,,,,,NBM + CUSUM
-FL-15-013,FL-15,degraded,none,0.16152777777777777,True,False,,,,,,,NBM + CUSUM
-FL-15-014,FL-15,degraded,none,0.1634722222222222,True,False,,,,,,,NBM + CUSUM
-FL-15-015,FL-15,degraded,none,0.14347222222222222,True,False,,,,,,,NBM + CUSUM
-FL-15-016,FL-15,degraded,none,0.10916666666666666,True,False,,,,,,,NBM + CUSUM
-FL-15-017,FL-15,degraded,none,0.1438888888888889,True,False,,,,,,,NBM + CUSUM
-FL-15-018,FL-15,degraded,none,0.15569444444444444,True,False,,,,,,,NBM + CUSUM
-FL-15-019,FL-15,degraded,none,0.12125,True,False,,,,,,,NBM + CUSUM
-FL-15-020,FL-15,degraded,none,0.14472222222222222,True,False,,,,,,,NBM + CUSUM
-FL-15-021,FL-15,degraded,none,0.13694444444444445,True,False,,,,,,,NBM + CUSUM
-FL-15-022,FL-15,degraded,none,0.13319444444444445,True,False,,,,,,,NBM + CUSUM
-FL-15-023,FL-15,event,motor_failure,0.05236111111111111,True,True,180.5,0.18952321848627207,3.0,183.5,motor 1,propulsion,NBM + CUSUM
-FL-15-024,FL-15,healthy,none,0.11069444444444444,False,False,,,,,,,NBM + CUSUM
-FL-15-025,FL-15,healthy,none,0.11125,False,False,,,,,,,NBM + CUSUM
-FL-15-026,FL-15,healthy,none,0.11041666666666666,False,False,,,,,,,NBM + CUSUM
-FL-15-027,FL-15,healthy,none,0.09555555555555556,False,False,,,,,,,NBM + CUSUM
-FL-15-028,FL-15,healthy,none,0.12125,False,False,,,,,,,NBM + CUSUM
-FL-15-029,FL-15,healthy,none,0.1411111111111111,False,False,,,,,,,NBM + CUSUM
-FL-15-030,FL-15,healthy,none,0.18888888888888888,False,False,,,,,,,NBM + CUSUM
-FL-15-031,FL-15,healthy,none,0.10791666666666666,False,False,,,,,,,NBM + CUSUM
-FL-15-032,FL-15,healthy,none,0.11375,False,False,,,,,,,NBM + CUSUM
-FL-15-033,FL-15,healthy,none,0.15013888888888888,False,False,,,,,,,NBM + CUSUM
-FL-15-034,FL-15,healthy,none,0.15541666666666668,False,False,,,,,,,NBM + CUSUM
-FL-15-035,FL-15,healthy,none,0.1673611111111111,False,False,,,,,,,NBM + CUSUM
-FL-15-036,FL-15,healthy,none,0.1523611111111111,False,False,,,,,,,NBM + CUSUM
-FL-15-037,FL-15,healthy,none,0.12763888888888889,False,False,,,,,,,NBM + CUSUM
-FL-15-038,FL-15,healthy,none,0.13958333333333334,False,False,,,,,,,NBM + CUSUM
-FL-15-039,FL-15,healthy,none,0.12291666666666666,False,False,,,,,,,NBM + CUSUM
-FL-15-040,FL-15,healthy,none,0.12777777777777777,False,False,,,,,,,NBM + CUSUM
-FL-28-001,FL-28,healthy,none,0.09986111111111111,False,False,,,,,,,NBM + CUSUM
-FL-28-002,FL-28,healthy,none,0.14597222222222223,True,False,,,,,,,NBM + CUSUM
-FL-28-003,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-28-004,FL-28,healthy,none,0.11819444444444445,False,False,,,,,,,NBM + CUSUM
-FL-28-005,FL-28,healthy,none,0.11319444444444444,False,False,,,,,,,NBM + CUSUM
-FL-28-006,FL-28,healthy,none,0.165,False,False,,,,,,,NBM + CUSUM
-FL-28-007,FL-28,healthy,none,0.10222222222222223,False,False,,,,,,,NBM + CUSUM
-FL-28-008,FL-28,healthy,none,0.12944444444444445,False,False,,,,,,,NBM + CUSUM
-FL-28-009,FL-28,degraded,none,0.12222222222222222,True,False,,,,,,,NBM + CUSUM
-FL-28-010,FL-28,degraded,none,0.14444444444444443,True,False,,,,,,,NBM + CUSUM
-FL-28-011,FL-28,degraded,none,0.13541666666666666,True,False,,,,,,,NBM + CUSUM
-FL-28-012,FL-28,degraded,none,0.12,True,False,,,,,,,NBM + CUSUM
-FL-28-013,FL-28,event,battery_brownout,0.049305555555555554,True,True,176.0,3.5,-3.5,172.5,battery,battery,NBM + CUSUM
-FL-28-014,FL-28,healthy,none,0.16375,False,False,,,,,,,NBM + CUSUM
-FL-28-015,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,NBM + CUSUM
-FL-28-016,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,NBM + CUSUM
-FL-28-017,FL-28,healthy,none,0.15652777777777777,False,False,,,,,,,NBM + CUSUM
-FL-28-018,FL-28,healthy,none,0.13875,False,False,,,,,,,NBM + CUSUM
-FL-28-019,FL-28,healthy,none,0.1686111111111111,False,False,,,,,,,NBM + CUSUM
-FL-28-020,FL-28,healthy,none,0.11152777777777778,False,False,,,,,,,NBM + CUSUM
-FL-28-021,FL-28,healthy,none,0.14625,False,False,,,,,,,NBM + CUSUM
-FL-28-022,FL-28,healthy,none,0.13444444444444445,False,False,,,,,,,NBM + CUSUM
-FL-28-023,FL-28,healthy,none,0.10333333333333333,False,False,,,,,,,NBM + CUSUM
-FL-28-024,FL-28,event,esc_desync,0.044583333333333336,False,True,154.0,1.5041158956681215,1.5,155.5,motor 1,propulsion,NBM + CUSUM
-FL-28-025,FL-28,healthy,none,0.09625,False,False,,,,,,,NBM + CUSUM
-FL-28-026,FL-28,healthy,none,0.12097222222222222,False,False,,,,,,,NBM + CUSUM
-FL-28-027,FL-28,healthy,none,0.11166666666666666,False,False,,,,,,,NBM + CUSUM
-FL-28-028,FL-28,healthy,none,0.15333333333333332,False,False,,,,,,,NBM + CUSUM
-FL-28-029,FL-28,healthy,none,0.14916666666666667,False,False,,,,,,,NBM + CUSUM
-FL-28-030,FL-28,healthy,none,0.10180555555555555,False,False,,,,,,,NBM + CUSUM
-FL-28-031,FL-28,healthy,none,0.1523611111111111,False,False,,,,,,,NBM + CUSUM
-FL-28-032,FL-28,healthy,none,0.15194444444444444,False,False,,,,,,,NBM + CUSUM
-FL-28-033,FL-28,healthy,none,0.10722222222222222,False,False,,,,,,,NBM + CUSUM
-FL-28-034,FL-28,healthy,none,0.14458333333333334,False,False,,,,,,,NBM + CUSUM
-FL-28-035,FL-28,healthy,none,0.12625,False,False,,,,,,,NBM + CUSUM
-FL-28-036,FL-28,healthy,none,0.09166666666666666,False,False,,,,,,,NBM + CUSUM
-FL-28-037,FL-28,healthy,none,0.1111111111111111,False,False,,,,,,,NBM + CUSUM
-FL-28-038,FL-28,healthy,none,0.13819444444444445,False,False,,,,,,,NBM + CUSUM
-FL-28-039,FL-28,healthy,none,0.1701388888888889,False,False,,,,,,,NBM + CUSUM
-FL-28-040,FL-28,healthy,none,0.10888888888888888,False,False,,,,,,,NBM + CUSUM
+flight_id,airframe_id,condition,event,inflight_event,event_motor,duration_h,any_alarm,alarm_before_onset,detected,alarm_after_failure_only,alarm_t,delay_s,lead_s,failure_s,component_pred,component_true,motor_pred,detected_strict,any_alarm_strict,seed,detector,flown_on_removed_part
+FL-02-001,FL-02,healthy,none,False,,0.11847222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-002,FL-02,healthy,none,False,,0.16375,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-003,FL-02,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-004,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-005,FL-02,healthy,none,False,,0.15777777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-006,FL-02,healthy,none,False,,0.09986111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-007,FL-02,healthy,none,False,,0.10680555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-008,FL-02,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-009,FL-02,healthy,none,False,,0.1376388888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-010,FL-02,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-011,FL-02,healthy,none,False,,0.14375,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-012,FL-02,healthy,none,False,,0.14958333333333335,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-013,FL-02,healthy,none,False,,0.11097222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-014,FL-02,healthy,none,False,,0.11763888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-015,FL-02,healthy,none,False,,0.08611111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-016,FL-02,healthy,none,False,,0.14069444444444446,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-017,FL-02,healthy,none,False,,0.12361111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-018,FL-02,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-019,FL-02,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-020,FL-02,healthy,none,False,,0.1584722222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-021,FL-02,healthy,none,False,,0.2061111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-022,FL-02,healthy,none,False,,0.1875,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-023,FL-02,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-024,FL-02,healthy,none,False,,0.1288888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-025,FL-02,healthy,none,False,,0.14347222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-026,FL-02,healthy,none,False,,0.13416666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-027,FL-02,healthy,none,False,,0.1363888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-028,FL-02,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-029,FL-02,healthy,none,False,,0.14152777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-030,FL-02,healthy,none,False,,0.15722222222222224,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-031,FL-02,healthy,none,False,,0.13444444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-032,FL-02,healthy,none,False,,0.18861111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-033,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-034,FL-02,healthy,none,False,,0.11694444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-035,FL-02,healthy,none,False,,0.11944444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-036,FL-02,healthy,none,False,,0.08958333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-037,FL-02,healthy,none,False,,0.09847222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-038,FL-02,healthy,none,False,,0.1486111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-039,FL-02,healthy,none,False,,0.10152777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-040,FL-02,healthy,none,False,,0.10819444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-001,FL-06,healthy,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-002,FL-06,healthy,none,False,,0.12152777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-003,FL-06,healthy,none,False,,0.15263888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-004,FL-06,healthy,none,False,,0.15763888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-005,FL-06,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-006,FL-06,healthy,none,False,,0.13333333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-007,FL-06,event,prop_damage,True,1.0,0.19027777777777777,False,False,False,False,,,,,,propulsion,,False,False,7,Autopilot limits,False
+FL-06-008,FL-06,healthy,none,False,,0.14458333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-009,FL-06,event,gps_spoof,True,,0.04583333333333333,True,False,True,False,157.0,54.74382522225652,3.0,160.0,gps,gps,,False,True,7,Autopilot limits,False
+FL-06-010,FL-06,healthy,none,False,,0.2325,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-011,FL-06,healthy,none,False,,0.12611111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-012,FL-06,healthy,none,False,,0.125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-013,FL-06,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-014,FL-06,healthy,none,False,,0.10694444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-015,FL-06,healthy,none,False,,0.12555555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-016,FL-06,healthy,none,False,,0.11125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-017,FL-06,healthy,none,False,,0.17944444444444443,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-018,FL-06,healthy,none,False,,0.14,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-019,FL-06,healthy,none,False,,0.15125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-020,FL-06,healthy,none,False,,0.14569444444444443,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-021,FL-06,healthy,none,False,,0.15222222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-022,FL-06,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-023,FL-06,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-024,FL-06,healthy,none,False,,0.15680555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-025,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-026,FL-06,healthy,none,False,,0.15736111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-027,FL-06,healthy,none,False,,0.12347222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-028,FL-06,healthy,none,False,,0.14208333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-029,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-030,FL-06,healthy,none,False,,0.11486111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-031,FL-06,healthy,none,False,,0.16708333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-032,FL-06,healthy,none,False,,0.13680555555555557,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-033,FL-06,healthy,none,False,,0.1938888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-034,FL-06,healthy,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-035,FL-06,healthy,none,False,,0.12236111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-036,FL-06,healthy,none,False,,0.2125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-037,FL-06,healthy,none,False,,0.16166666666666665,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-038,FL-06,healthy,none,False,,0.12513888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-039,FL-06,healthy,none,False,,0.1076388888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-06-040,FL-06,healthy,none,False,,0.14166666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-001,FL-15,healthy,none,False,,0.13402777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-002,FL-15,healthy,none,False,,0.135,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-003,FL-15,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-004,FL-15,event,gps_spoof,True,,0.09180555555555556,True,False,True,False,314.0,48.863279620891944,11.5,325.5,gps,gps,,False,True,7,Autopilot limits,False
+FL-15-005,FL-15,healthy,none,False,,0.10375,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-006,FL-15,healthy,none,False,,0.14541666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-007,FL-15,healthy,none,False,,0.11680555555555555,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-008,FL-15,healthy,none,False,,0.18166666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-009,FL-15,healthy,none,False,,0.09388888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-010,FL-15,healthy,none,False,,0.1802777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-011,FL-15,degraded,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-012,FL-15,degraded,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-013,FL-15,degraded,none,False,,0.15791666666666668,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-014,FL-15,degraded,none,False,,0.18222222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-015,FL-15,event,gps_jam,True,,0.16194444444444445,True,False,True,False,525.5,150.27766248138227,,,gps,gps,,False,False,7,Autopilot limits,True
+FL-15-016,FL-15,degraded,none,False,,0.11986111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-017,FL-15,degraded,none,False,,0.11152777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-018,FL-15,degraded,none,False,,0.16486111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-019,FL-15,degraded,none,False,,0.17833333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-020,FL-15,degraded,none,False,,0.1075,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-021,FL-15,degraded,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-022,FL-15,degraded,none,False,,0.16319444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-15-023,FL-15,event,motor_failure,False,0.0,0.05263888888888889,True,False,True,False,83.0,,101.5,184.5,propulsion,propulsion,,False,True,7,Autopilot limits,True
+FL-15-024,FL-15,healthy,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-025,FL-15,healthy,none,False,,0.17319444444444446,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-026,FL-15,healthy,none,False,,0.15472222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-027,FL-15,healthy,none,False,,0.14722222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-028,FL-15,healthy,none,False,,0.14125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-029,FL-15,healthy,none,False,,0.1125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-030,FL-15,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-031,FL-15,healthy,none,False,,0.1836111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-032,FL-15,healthy,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-033,FL-15,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-034,FL-15,healthy,none,False,,0.16722222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-035,FL-15,healthy,none,False,,0.09555555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-036,FL-15,healthy,none,False,,0.16541666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-037,FL-15,healthy,none,False,,0.14319444444444446,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-038,FL-15,healthy,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-039,FL-15,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-15-040,FL-15,healthy,none,False,,0.14472222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-001,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-002,FL-18,healthy,none,False,,0.13125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-003,FL-18,healthy,none,False,,0.11736111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-004,FL-18,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-005,FL-18,healthy,none,False,,0.15444444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-006,FL-18,healthy,none,False,,0.11972222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-007,FL-18,healthy,none,False,,0.10902777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-008,FL-18,healthy,none,False,,0.14527777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-009,FL-18,healthy,none,False,,0.15138888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-010,FL-18,healthy,none,False,,0.10125,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-011,FL-18,healthy,none,False,,0.14944444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-012,FL-18,healthy,none,False,,0.16805555555555557,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-013,FL-18,healthy,none,False,,0.13208333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-014,FL-18,degraded,none,False,,0.16,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-015,FL-18,degraded,none,False,,0.17083333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-016,FL-18,degraded,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-017,FL-18,degraded,none,False,,0.15416666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-018,FL-18,degraded,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-019,FL-18,degraded,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-020,FL-18,degraded,none,False,,0.14597222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-021,FL-18,degraded,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-022,FL-18,event,prop_damage,True,0.0,0.10875,True,False,True,False,175.5,1.8816108508179923,,,propulsion,propulsion,,True,True,7,Autopilot limits,True
+FL-18-023,FL-18,degraded,none,False,,0.16930555555555554,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-18-024,FL-18,event,motor_failure,False,1.0,0.10305555555555555,True,False,False,True,,,,366.5,,propulsion,,False,True,7,Autopilot limits,True
+FL-18-025,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-026,FL-18,healthy,none,False,,0.17972222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-027,FL-18,healthy,none,False,,0.1638888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-028,FL-18,healthy,none,False,,0.13972222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-029,FL-18,healthy,none,False,,0.11861111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-030,FL-18,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-031,FL-18,healthy,none,False,,0.1490277777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-032,FL-18,healthy,none,False,,0.1063888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-033,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-034,FL-18,healthy,none,False,,0.15930555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-035,FL-18,healthy,none,False,,0.15,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-036,FL-18,healthy,none,False,,0.17569444444444443,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-037,FL-18,healthy,none,False,,0.12486111111111112,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-038,FL-18,healthy,none,False,,0.17291666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-039,FL-18,healthy,none,False,,0.14444444444444443,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-18-040,FL-18,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-001,FL-28,healthy,none,False,,0.09638888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-002,FL-28,healthy,none,False,,0.15430555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-003,FL-28,healthy,none,False,,0.13902777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-004,FL-28,healthy,none,False,,0.12916666666666668,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-005,FL-28,healthy,none,False,,0.11958333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-006,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-007,FL-28,healthy,none,False,,0.12458333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-008,FL-28,healthy,none,False,,0.12430555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-009,FL-28,degraded,none,False,,0.13319444444444445,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-010,FL-28,degraded,none,False,,0.15694444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-28-011,FL-28,degraded,none,False,,0.12652777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-28-012,FL-28,degraded,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-28-013,FL-28,degraded,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,True
+FL-28-014,FL-28,event,battery_brownout,False,,0.09541666666666666,False,False,False,False,,,,338.5,,battery,,False,False,7,Autopilot limits,True
+FL-28-015,FL-28,healthy,none,False,,0.15625,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-016,FL-28,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-017,FL-28,healthy,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-018,FL-28,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-019,FL-28,healthy,none,False,,0.16180555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-020,FL-28,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-021,FL-28,healthy,none,False,,0.1475,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-022,FL-28,healthy,none,False,,0.14666666666666667,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-023,FL-28,healthy,none,False,,0.12541666666666668,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-024,FL-28,healthy,none,False,,0.11194444444444444,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-025,FL-28,healthy,none,False,,0.14888888888888888,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-026,FL-28,healthy,none,False,,0.12625,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-027,FL-28,healthy,none,False,,0.10791666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-028,FL-28,healthy,none,False,,0.11527777777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-029,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-030,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-031,FL-28,healthy,none,False,,0.1840277777777778,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-032,FL-28,healthy,none,False,,0.10305555555555555,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-033,FL-28,healthy,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-034,FL-28,healthy,none,False,,0.16666666666666666,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-035,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-036,FL-28,healthy,none,False,,0.13583333333333333,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-037,FL-28,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-038,FL-28,healthy,none,False,,0.14805555555555555,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-28-039,FL-28,event,gps_spoof,True,,0.13708333333333333,True,False,True,False,467.0,89.45461853461916,,,gps,gps,,False,False,7,Autopilot limits,False
+FL-28-040,FL-28,healthy,none,False,,0.1297222222222222,False,False,False,False,,,,,,,,False,False,7,Autopilot limits,False
+FL-02-001,FL-02,healthy,none,False,,0.11847222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-002,FL-02,healthy,none,False,,0.16375,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-003,FL-02,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-004,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-005,FL-02,healthy,none,False,,0.15777777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-006,FL-02,healthy,none,False,,0.09986111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-007,FL-02,healthy,none,False,,0.10680555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-008,FL-02,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-009,FL-02,healthy,none,False,,0.1376388888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-010,FL-02,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-011,FL-02,healthy,none,False,,0.14375,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-012,FL-02,healthy,none,False,,0.14958333333333335,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-013,FL-02,healthy,none,False,,0.11097222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-014,FL-02,healthy,none,False,,0.11763888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-015,FL-02,healthy,none,False,,0.08611111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-016,FL-02,healthy,none,False,,0.14069444444444446,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-017,FL-02,healthy,none,False,,0.12361111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-018,FL-02,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-019,FL-02,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-020,FL-02,healthy,none,False,,0.1584722222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-021,FL-02,healthy,none,False,,0.2061111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-022,FL-02,healthy,none,False,,0.1875,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-023,FL-02,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-024,FL-02,healthy,none,False,,0.1288888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-025,FL-02,healthy,none,False,,0.14347222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-026,FL-02,healthy,none,False,,0.13416666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-027,FL-02,healthy,none,False,,0.1363888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-028,FL-02,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-029,FL-02,healthy,none,False,,0.14152777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-030,FL-02,healthy,none,False,,0.15722222222222224,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-031,FL-02,healthy,none,False,,0.13444444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-032,FL-02,healthy,none,False,,0.18861111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-033,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-034,FL-02,healthy,none,False,,0.11694444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-035,FL-02,healthy,none,False,,0.11944444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-036,FL-02,healthy,none,False,,0.08958333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-037,FL-02,healthy,none,False,,0.09847222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-038,FL-02,healthy,none,False,,0.1486111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-039,FL-02,healthy,none,False,,0.10152777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-040,FL-02,healthy,none,False,,0.10819444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-001,FL-06,healthy,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-002,FL-06,healthy,none,False,,0.12152777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-003,FL-06,healthy,none,False,,0.15263888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-004,FL-06,healthy,none,False,,0.15763888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-005,FL-06,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-006,FL-06,healthy,none,False,,0.13333333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-007,FL-06,event,prop_damage,True,1.0,0.19027777777777777,True,False,True,False,445.5,1.9693575295427763,,,propulsion,propulsion,,True,True,7,Tuned limits,False
+FL-06-008,FL-06,healthy,none,False,,0.14458333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-009,FL-06,event,gps_spoof,True,,0.04583333333333333,True,False,True,False,152.5,50.24382522225652,7.5,160.0,gps,gps,,True,True,7,Tuned limits,False
+FL-06-010,FL-06,healthy,none,False,,0.2325,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-011,FL-06,healthy,none,False,,0.12611111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-012,FL-06,healthy,none,False,,0.125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-013,FL-06,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-014,FL-06,healthy,none,False,,0.10694444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-015,FL-06,healthy,none,False,,0.12555555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-016,FL-06,healthy,none,False,,0.11125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-017,FL-06,healthy,none,False,,0.17944444444444443,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-018,FL-06,healthy,none,False,,0.14,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-019,FL-06,healthy,none,False,,0.15125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-020,FL-06,healthy,none,False,,0.14569444444444443,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-021,FL-06,healthy,none,False,,0.15222222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-022,FL-06,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-023,FL-06,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-024,FL-06,healthy,none,False,,0.15680555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-025,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-026,FL-06,healthy,none,False,,0.15736111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-027,FL-06,healthy,none,False,,0.12347222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-028,FL-06,healthy,none,False,,0.14208333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-029,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-030,FL-06,healthy,none,False,,0.11486111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-031,FL-06,healthy,none,False,,0.16708333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-032,FL-06,healthy,none,False,,0.13680555555555557,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-033,FL-06,healthy,none,False,,0.1938888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-034,FL-06,healthy,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-035,FL-06,healthy,none,False,,0.12236111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-036,FL-06,healthy,none,False,,0.2125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-037,FL-06,healthy,none,False,,0.16166666666666665,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-038,FL-06,healthy,none,False,,0.12513888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-039,FL-06,healthy,none,False,,0.1076388888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-06-040,FL-06,healthy,none,False,,0.14166666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-001,FL-15,healthy,none,False,,0.13402777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-002,FL-15,healthy,none,False,,0.135,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-003,FL-15,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-004,FL-15,event,gps_spoof,True,,0.09180555555555556,True,False,True,False,308.0,42.863279620891944,17.5,325.5,gps,gps,,True,True,7,Tuned limits,False
+FL-15-005,FL-15,healthy,none,False,,0.10375,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-006,FL-15,healthy,none,False,,0.14541666666666667,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-007,FL-15,healthy,none,False,,0.11680555555555555,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-008,FL-15,healthy,none,False,,0.18166666666666667,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-009,FL-15,healthy,none,False,,0.09388888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-010,FL-15,healthy,none,False,,0.1802777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-011,FL-15,degraded,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-012,FL-15,degraded,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-013,FL-15,degraded,none,False,,0.15791666666666668,True,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-014,FL-15,degraded,none,False,,0.18222222222222223,True,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-15-015,FL-15,event,gps_jam,True,,0.16194444444444445,True,True,True,False,375.5,0.277662481382265,,,propulsion,gps,,True,True,7,Tuned limits,True
+FL-15-016,FL-15,degraded,none,False,,0.11986111111111111,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-017,FL-15,degraded,none,False,,0.11152777777777778,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-018,FL-15,degraded,none,False,,0.16486111111111112,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-019,FL-15,degraded,none,False,,0.17833333333333334,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-020,FL-15,degraded,none,False,,0.1075,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-021,FL-15,degraded,none,False,,0.14708333333333334,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-022,FL-15,degraded,none,False,,0.16319444444444445,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-15-023,FL-15,event,motor_failure,False,0.0,0.05263888888888889,True,False,True,False,1.5,,183.0,184.5,propulsion,propulsion,,True,True,7,Tuned limits,True
+FL-15-024,FL-15,healthy,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-025,FL-15,healthy,none,False,,0.17319444444444446,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-026,FL-15,healthy,none,False,,0.15472222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-027,FL-15,healthy,none,False,,0.14722222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-028,FL-15,healthy,none,False,,0.14125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-029,FL-15,healthy,none,False,,0.1125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-030,FL-15,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-031,FL-15,healthy,none,False,,0.1836111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-032,FL-15,healthy,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-033,FL-15,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-034,FL-15,healthy,none,False,,0.16722222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-035,FL-15,healthy,none,False,,0.09555555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-036,FL-15,healthy,none,False,,0.16541666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-037,FL-15,healthy,none,False,,0.14319444444444446,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-038,FL-15,healthy,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-039,FL-15,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-15-040,FL-15,healthy,none,False,,0.14472222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-001,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-002,FL-18,healthy,none,False,,0.13125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-003,FL-18,healthy,none,False,,0.11736111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-004,FL-18,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-005,FL-18,healthy,none,False,,0.15444444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-006,FL-18,healthy,none,False,,0.11972222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-007,FL-18,healthy,none,False,,0.10902777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-008,FL-18,healthy,none,False,,0.14527777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-009,FL-18,healthy,none,False,,0.15138888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-010,FL-18,healthy,none,False,,0.10125,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-011,FL-18,healthy,none,False,,0.14944444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-012,FL-18,healthy,none,False,,0.16805555555555557,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-013,FL-18,healthy,none,False,,0.13208333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-014,FL-18,degraded,none,False,,0.16,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-015,FL-18,degraded,none,False,,0.17083333333333334,True,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-016,FL-18,degraded,none,False,,0.1238888888888889,True,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-18-017,FL-18,degraded,none,False,,0.15416666666666667,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-018,FL-18,degraded,none,False,,0.10513888888888889,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-019,FL-18,degraded,none,False,,0.12680555555555556,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-020,FL-18,degraded,none,False,,0.14597222222222223,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-021,FL-18,degraded,none,False,,0.13055555555555556,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-022,FL-18,event,prop_damage,True,0.0,0.10875,True,True,True,False,174.0,0.3816108508179923,,,propulsion,propulsion,,True,True,7,Tuned limits,True
+FL-18-023,FL-18,degraded,none,False,,0.16930555555555554,True,False,False,False,,,,,,,,False,True,7,Tuned limits,True
+FL-18-024,FL-18,event,motor_failure,False,1.0,0.10305555555555555,True,False,True,False,1.5,,365.0,366.5,propulsion,propulsion,,True,True,7,Tuned limits,True
+FL-18-025,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-026,FL-18,healthy,none,False,,0.17972222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-027,FL-18,healthy,none,False,,0.1638888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-028,FL-18,healthy,none,False,,0.13972222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-029,FL-18,healthy,none,False,,0.11861111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-030,FL-18,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-031,FL-18,healthy,none,False,,0.1490277777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-032,FL-18,healthy,none,False,,0.1063888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-033,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-034,FL-18,healthy,none,False,,0.15930555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-035,FL-18,healthy,none,False,,0.15,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-036,FL-18,healthy,none,False,,0.17569444444444443,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-037,FL-18,healthy,none,False,,0.12486111111111112,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-038,FL-18,healthy,none,False,,0.17291666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-039,FL-18,healthy,none,False,,0.14444444444444443,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-18-040,FL-18,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-001,FL-28,healthy,none,False,,0.09638888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-002,FL-28,healthy,none,False,,0.15430555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-003,FL-28,healthy,none,False,,0.13902777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-004,FL-28,healthy,none,False,,0.12916666666666668,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-005,FL-28,healthy,none,False,,0.11958333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-006,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-007,FL-28,healthy,none,False,,0.12458333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-008,FL-28,healthy,none,False,,0.12430555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-009,FL-28,degraded,none,False,,0.13319444444444445,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-010,FL-28,degraded,none,False,,0.15694444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-28-011,FL-28,degraded,none,False,,0.12652777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-28-012,FL-28,degraded,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-28-013,FL-28,degraded,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Tuned limits,True
+FL-28-014,FL-28,event,battery_brownout,False,,0.09541666666666666,True,False,True,False,207.5,,131.0,338.5,battery,battery,,False,False,7,Tuned limits,True
+FL-28-015,FL-28,healthy,none,False,,0.15625,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-016,FL-28,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-017,FL-28,healthy,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-018,FL-28,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-019,FL-28,healthy,none,False,,0.16180555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-020,FL-28,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-021,FL-28,healthy,none,False,,0.1475,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-022,FL-28,healthy,none,False,,0.14666666666666667,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-023,FL-28,healthy,none,False,,0.12541666666666668,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-024,FL-28,healthy,none,False,,0.11194444444444444,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-025,FL-28,healthy,none,False,,0.14888888888888888,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-026,FL-28,healthy,none,False,,0.12625,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-027,FL-28,healthy,none,False,,0.10791666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-028,FL-28,healthy,none,False,,0.11527777777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-029,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-030,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-031,FL-28,healthy,none,False,,0.1840277777777778,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-032,FL-28,healthy,none,False,,0.10305555555555555,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-033,FL-28,healthy,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-034,FL-28,healthy,none,False,,0.16666666666666666,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-035,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-036,FL-28,healthy,none,False,,0.13583333333333333,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-037,FL-28,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-038,FL-28,healthy,none,False,,0.14805555555555555,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-28-039,FL-28,event,gps_spoof,True,,0.13708333333333333,True,False,True,False,465.5,87.95461853461916,,,gps,gps,,False,False,7,Tuned limits,False
+FL-28-040,FL-28,healthy,none,False,,0.1297222222222222,False,False,False,False,,,,,,,,False,False,7,Tuned limits,False
+FL-02-001,FL-02,healthy,none,False,,0.11847222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-002,FL-02,healthy,none,False,,0.16375,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-003,FL-02,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-004,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-005,FL-02,healthy,none,False,,0.15777777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-006,FL-02,healthy,none,False,,0.09986111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-007,FL-02,healthy,none,False,,0.10680555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-008,FL-02,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-009,FL-02,healthy,none,False,,0.1376388888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-010,FL-02,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-011,FL-02,healthy,none,False,,0.14375,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-012,FL-02,healthy,none,False,,0.14958333333333335,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-013,FL-02,healthy,none,False,,0.11097222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-014,FL-02,healthy,none,False,,0.11763888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-015,FL-02,healthy,none,False,,0.08611111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-016,FL-02,healthy,none,False,,0.14069444444444446,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-017,FL-02,healthy,none,False,,0.12361111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-018,FL-02,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-019,FL-02,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-020,FL-02,healthy,none,False,,0.1584722222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-021,FL-02,healthy,none,False,,0.2061111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-022,FL-02,healthy,none,False,,0.1875,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-023,FL-02,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-024,FL-02,healthy,none,False,,0.1288888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-025,FL-02,healthy,none,False,,0.14347222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-026,FL-02,healthy,none,False,,0.13416666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-027,FL-02,healthy,none,False,,0.1363888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-028,FL-02,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-029,FL-02,healthy,none,False,,0.14152777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-030,FL-02,healthy,none,False,,0.15722222222222224,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-031,FL-02,healthy,none,False,,0.13444444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-032,FL-02,healthy,none,False,,0.18861111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-033,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-034,FL-02,healthy,none,False,,0.11694444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-035,FL-02,healthy,none,False,,0.11944444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-036,FL-02,healthy,none,False,,0.08958333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-037,FL-02,healthy,none,False,,0.09847222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-038,FL-02,healthy,none,False,,0.1486111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-039,FL-02,healthy,none,False,,0.10152777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-040,FL-02,healthy,none,False,,0.10819444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-001,FL-06,healthy,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-002,FL-06,healthy,none,False,,0.12152777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-003,FL-06,healthy,none,False,,0.15263888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-004,FL-06,healthy,none,False,,0.15763888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-005,FL-06,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-006,FL-06,healthy,none,False,,0.13333333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-007,FL-06,event,prop_damage,True,1.0,0.19027777777777777,False,False,False,False,,,,,,propulsion,,False,False,7,Isolation Forest,False
+FL-06-008,FL-06,healthy,none,False,,0.14458333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-009,FL-06,event,gps_spoof,True,,0.04583333333333333,False,False,False,False,,,,160.0,,gps,,False,False,7,Isolation Forest,False
+FL-06-010,FL-06,healthy,none,False,,0.2325,True,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-011,FL-06,healthy,none,False,,0.12611111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-012,FL-06,healthy,none,False,,0.125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-013,FL-06,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-014,FL-06,healthy,none,False,,0.10694444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-015,FL-06,healthy,none,False,,0.12555555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-016,FL-06,healthy,none,False,,0.11125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-017,FL-06,healthy,none,False,,0.17944444444444443,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-018,FL-06,healthy,none,False,,0.14,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-019,FL-06,healthy,none,False,,0.15125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-020,FL-06,healthy,none,False,,0.14569444444444443,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-021,FL-06,healthy,none,False,,0.15222222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-022,FL-06,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-023,FL-06,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-024,FL-06,healthy,none,False,,0.15680555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-025,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-026,FL-06,healthy,none,False,,0.15736111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-027,FL-06,healthy,none,False,,0.12347222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-028,FL-06,healthy,none,False,,0.14208333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-029,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-030,FL-06,healthy,none,False,,0.11486111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-031,FL-06,healthy,none,False,,0.16708333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-032,FL-06,healthy,none,False,,0.13680555555555557,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-033,FL-06,healthy,none,False,,0.1938888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-034,FL-06,healthy,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-035,FL-06,healthy,none,False,,0.12236111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-036,FL-06,healthy,none,False,,0.2125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-037,FL-06,healthy,none,False,,0.16166666666666665,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-038,FL-06,healthy,none,False,,0.12513888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-039,FL-06,healthy,none,False,,0.1076388888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-06-040,FL-06,healthy,none,False,,0.14166666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-001,FL-15,healthy,none,False,,0.13402777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-002,FL-15,healthy,none,False,,0.135,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-003,FL-15,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-004,FL-15,event,gps_spoof,True,,0.09180555555555556,False,False,False,False,,,,325.5,,gps,,False,False,7,Isolation Forest,False
+FL-15-005,FL-15,healthy,none,False,,0.10375,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-006,FL-15,healthy,none,False,,0.14541666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-007,FL-15,healthy,none,False,,0.11680555555555555,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-008,FL-15,healthy,none,False,,0.18166666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-009,FL-15,healthy,none,False,,0.09388888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-010,FL-15,healthy,none,False,,0.1802777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-011,FL-15,degraded,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-012,FL-15,degraded,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-013,FL-15,degraded,none,False,,0.15791666666666668,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-014,FL-15,degraded,none,False,,0.18222222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-015,FL-15,event,gps_jam,True,,0.16194444444444445,False,False,False,False,,,,,,gps,,False,False,7,Isolation Forest,True
+FL-15-016,FL-15,degraded,none,False,,0.11986111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-017,FL-15,degraded,none,False,,0.11152777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-018,FL-15,degraded,none,False,,0.16486111111111112,True,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-019,FL-15,degraded,none,False,,0.17833333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-020,FL-15,degraded,none,False,,0.1075,True,False,False,False,,,,,,,,False,True,7,Isolation Forest,True
+FL-15-021,FL-15,degraded,none,False,,0.14708333333333334,True,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-15-022,FL-15,degraded,none,False,,0.16319444444444445,True,False,False,False,,,,,,,,False,True,7,Isolation Forest,True
+FL-15-023,FL-15,event,motor_failure,False,0.0,0.05263888888888889,True,False,True,False,1.5,,183.0,184.5,,propulsion,,False,False,7,Isolation Forest,True
+FL-15-024,FL-15,healthy,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-025,FL-15,healthy,none,False,,0.17319444444444446,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-026,FL-15,healthy,none,False,,0.15472222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-027,FL-15,healthy,none,False,,0.14722222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-028,FL-15,healthy,none,False,,0.14125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-029,FL-15,healthy,none,False,,0.1125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-030,FL-15,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-031,FL-15,healthy,none,False,,0.1836111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-032,FL-15,healthy,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-033,FL-15,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-034,FL-15,healthy,none,False,,0.16722222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-035,FL-15,healthy,none,False,,0.09555555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-036,FL-15,healthy,none,False,,0.16541666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-037,FL-15,healthy,none,False,,0.14319444444444446,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-038,FL-15,healthy,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-039,FL-15,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-15-040,FL-15,healthy,none,False,,0.14472222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-001,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-002,FL-18,healthy,none,False,,0.13125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-003,FL-18,healthy,none,False,,0.11736111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-004,FL-18,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-005,FL-18,healthy,none,False,,0.15444444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-006,FL-18,healthy,none,False,,0.11972222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-007,FL-18,healthy,none,False,,0.10902777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-008,FL-18,healthy,none,False,,0.14527777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-009,FL-18,healthy,none,False,,0.15138888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-010,FL-18,healthy,none,False,,0.10125,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-011,FL-18,healthy,none,False,,0.14944444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-012,FL-18,healthy,none,False,,0.16805555555555557,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-013,FL-18,healthy,none,False,,0.13208333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-014,FL-18,degraded,none,False,,0.16,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-015,FL-18,degraded,none,False,,0.17083333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-016,FL-18,degraded,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-18-017,FL-18,degraded,none,False,,0.15416666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-18-018,FL-18,degraded,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-18-019,FL-18,degraded,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-18-020,FL-18,degraded,none,False,,0.14597222222222223,True,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-18-021,FL-18,degraded,none,False,,0.13055555555555556,True,False,False,False,,,,,,,,False,True,7,Isolation Forest,True
+FL-18-022,FL-18,event,prop_damage,True,0.0,0.10875,True,True,False,False,,,,,,propulsion,,False,True,7,Isolation Forest,True
+FL-18-023,FL-18,degraded,none,False,,0.16930555555555554,True,False,False,False,,,,,,,,False,True,7,Isolation Forest,True
+FL-18-024,FL-18,event,motor_failure,False,1.0,0.10305555555555555,True,False,True,False,1.5,,365.0,366.5,,propulsion,,True,True,7,Isolation Forest,True
+FL-18-025,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-026,FL-18,healthy,none,False,,0.17972222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-027,FL-18,healthy,none,False,,0.1638888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-028,FL-18,healthy,none,False,,0.13972222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-029,FL-18,healthy,none,False,,0.11861111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-030,FL-18,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-031,FL-18,healthy,none,False,,0.1490277777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-032,FL-18,healthy,none,False,,0.1063888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-033,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-034,FL-18,healthy,none,False,,0.15930555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-035,FL-18,healthy,none,False,,0.15,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-036,FL-18,healthy,none,False,,0.17569444444444443,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-037,FL-18,healthy,none,False,,0.12486111111111112,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-038,FL-18,healthy,none,False,,0.17291666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-039,FL-18,healthy,none,False,,0.14444444444444443,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-18-040,FL-18,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-001,FL-28,healthy,none,False,,0.09638888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-002,FL-28,healthy,none,False,,0.15430555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-003,FL-28,healthy,none,False,,0.13902777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-004,FL-28,healthy,none,False,,0.12916666666666668,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-005,FL-28,healthy,none,False,,0.11958333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-006,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-007,FL-28,healthy,none,False,,0.12458333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-008,FL-28,healthy,none,False,,0.12430555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-009,FL-28,degraded,none,False,,0.13319444444444445,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-010,FL-28,degraded,none,False,,0.15694444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-28-011,FL-28,degraded,none,False,,0.12652777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-28-012,FL-28,degraded,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-28-013,FL-28,degraded,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,True
+FL-28-014,FL-28,event,battery_brownout,False,,0.09541666666666666,False,False,False,False,,,,338.5,,battery,,False,False,7,Isolation Forest,True
+FL-28-015,FL-28,healthy,none,False,,0.15625,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-016,FL-28,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-017,FL-28,healthy,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-018,FL-28,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-019,FL-28,healthy,none,False,,0.16180555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-020,FL-28,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-021,FL-28,healthy,none,False,,0.1475,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-022,FL-28,healthy,none,False,,0.14666666666666667,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-023,FL-28,healthy,none,False,,0.12541666666666668,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-024,FL-28,healthy,none,False,,0.11194444444444444,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-025,FL-28,healthy,none,False,,0.14888888888888888,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-026,FL-28,healthy,none,False,,0.12625,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-027,FL-28,healthy,none,False,,0.10791666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-028,FL-28,healthy,none,False,,0.11527777777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-029,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-030,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-031,FL-28,healthy,none,False,,0.1840277777777778,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-032,FL-28,healthy,none,False,,0.10305555555555555,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-033,FL-28,healthy,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-034,FL-28,healthy,none,False,,0.16666666666666666,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-035,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-036,FL-28,healthy,none,False,,0.13583333333333333,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-037,FL-28,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-038,FL-28,healthy,none,False,,0.14805555555555555,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-28-039,FL-28,event,gps_spoof,True,,0.13708333333333333,False,False,False,False,,,,,,gps,,False,False,7,Isolation Forest,False
+FL-28-040,FL-28,healthy,none,False,,0.1297222222222222,False,False,False,False,,,,,,,,False,False,7,Isolation Forest,False
+FL-02-001,FL-02,healthy,none,False,,0.11847222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-002,FL-02,healthy,none,False,,0.16375,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-003,FL-02,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-004,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-005,FL-02,healthy,none,False,,0.15777777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-006,FL-02,healthy,none,False,,0.09986111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-007,FL-02,healthy,none,False,,0.10680555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-008,FL-02,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-009,FL-02,healthy,none,False,,0.1376388888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-010,FL-02,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-011,FL-02,healthy,none,False,,0.14375,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-012,FL-02,healthy,none,False,,0.14958333333333335,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-013,FL-02,healthy,none,False,,0.11097222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-014,FL-02,healthy,none,False,,0.11763888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-015,FL-02,healthy,none,False,,0.08611111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-016,FL-02,healthy,none,False,,0.14069444444444446,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-017,FL-02,healthy,none,False,,0.12361111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-018,FL-02,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-019,FL-02,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-020,FL-02,healthy,none,False,,0.1584722222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-021,FL-02,healthy,none,False,,0.2061111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-022,FL-02,healthy,none,False,,0.1875,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-023,FL-02,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-024,FL-02,healthy,none,False,,0.1288888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-025,FL-02,healthy,none,False,,0.14347222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-026,FL-02,healthy,none,False,,0.13416666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-027,FL-02,healthy,none,False,,0.1363888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-028,FL-02,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-029,FL-02,healthy,none,False,,0.14152777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-030,FL-02,healthy,none,False,,0.15722222222222224,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-031,FL-02,healthy,none,False,,0.13444444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-032,FL-02,healthy,none,False,,0.18861111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-033,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-034,FL-02,healthy,none,False,,0.11694444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-035,FL-02,healthy,none,False,,0.11944444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-036,FL-02,healthy,none,False,,0.08958333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-037,FL-02,healthy,none,False,,0.09847222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-038,FL-02,healthy,none,False,,0.1486111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-039,FL-02,healthy,none,False,,0.10152777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-040,FL-02,healthy,none,False,,0.10819444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-001,FL-06,healthy,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-002,FL-06,healthy,none,False,,0.12152777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-003,FL-06,healthy,none,False,,0.15263888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-004,FL-06,healthy,none,False,,0.15763888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-005,FL-06,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-006,FL-06,healthy,none,False,,0.13333333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-007,FL-06,event,prop_damage,True,1.0,0.19027777777777777,False,False,False,False,,,,,,propulsion,,False,False,7,Autoencoder,False
+FL-06-008,FL-06,healthy,none,False,,0.14458333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-009,FL-06,event,gps_spoof,True,,0.04583333333333333,True,False,True,False,159.0,56.74382522225652,1.0,160.0,,gps,,False,True,7,Autoencoder,False
+FL-06-010,FL-06,healthy,none,False,,0.2325,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-011,FL-06,healthy,none,False,,0.12611111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-012,FL-06,healthy,none,False,,0.125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-013,FL-06,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-014,FL-06,healthy,none,False,,0.10694444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-015,FL-06,healthy,none,False,,0.12555555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-016,FL-06,healthy,none,False,,0.11125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-017,FL-06,healthy,none,False,,0.17944444444444443,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-018,FL-06,healthy,none,False,,0.14,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-019,FL-06,healthy,none,False,,0.15125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-020,FL-06,healthy,none,False,,0.14569444444444443,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-021,FL-06,healthy,none,False,,0.15222222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-022,FL-06,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-023,FL-06,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-024,FL-06,healthy,none,False,,0.15680555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-025,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-026,FL-06,healthy,none,False,,0.15736111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-027,FL-06,healthy,none,False,,0.12347222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-028,FL-06,healthy,none,False,,0.14208333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-029,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-030,FL-06,healthy,none,False,,0.11486111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-031,FL-06,healthy,none,False,,0.16708333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-032,FL-06,healthy,none,False,,0.13680555555555557,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-033,FL-06,healthy,none,False,,0.1938888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-034,FL-06,healthy,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-035,FL-06,healthy,none,False,,0.12236111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-036,FL-06,healthy,none,False,,0.2125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-037,FL-06,healthy,none,False,,0.16166666666666665,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-038,FL-06,healthy,none,False,,0.12513888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-039,FL-06,healthy,none,False,,0.1076388888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-06-040,FL-06,healthy,none,False,,0.14166666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-001,FL-15,healthy,none,False,,0.13402777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-002,FL-15,healthy,none,False,,0.135,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-003,FL-15,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-004,FL-15,event,gps_spoof,True,,0.09180555555555556,True,False,True,False,316.0,50.863279620891944,9.5,325.5,,gps,,True,True,7,Autoencoder,False
+FL-15-005,FL-15,healthy,none,False,,0.10375,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-006,FL-15,healthy,none,False,,0.14541666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-007,FL-15,healthy,none,False,,0.11680555555555555,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-008,FL-15,healthy,none,False,,0.18166666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-009,FL-15,healthy,none,False,,0.09388888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-010,FL-15,healthy,none,False,,0.1802777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-011,FL-15,degraded,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-012,FL-15,degraded,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-013,FL-15,degraded,none,False,,0.15791666666666668,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-014,FL-15,degraded,none,False,,0.18222222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-15-015,FL-15,event,gps_jam,True,,0.16194444444444445,True,False,True,False,385.5,10.277662481382265,,,,gps,,True,True,7,Autoencoder,True
+FL-15-016,FL-15,degraded,none,False,,0.11986111111111111,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-017,FL-15,degraded,none,False,,0.11152777777777778,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-018,FL-15,degraded,none,False,,0.16486111111111112,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-019,FL-15,degraded,none,False,,0.17833333333333334,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-020,FL-15,degraded,none,False,,0.1075,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-021,FL-15,degraded,none,False,,0.14708333333333334,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-022,FL-15,degraded,none,False,,0.16319444444444445,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-15-023,FL-15,event,motor_failure,False,0.0,0.05263888888888889,True,False,True,False,1.5,,183.0,184.5,,propulsion,,True,True,7,Autoencoder,True
+FL-15-024,FL-15,healthy,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-025,FL-15,healthy,none,False,,0.17319444444444446,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-026,FL-15,healthy,none,False,,0.15472222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-027,FL-15,healthy,none,False,,0.14722222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-028,FL-15,healthy,none,False,,0.14125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-029,FL-15,healthy,none,False,,0.1125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-030,FL-15,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-031,FL-15,healthy,none,False,,0.1836111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-032,FL-15,healthy,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-033,FL-15,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-034,FL-15,healthy,none,False,,0.16722222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-035,FL-15,healthy,none,False,,0.09555555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-036,FL-15,healthy,none,False,,0.16541666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-037,FL-15,healthy,none,False,,0.14319444444444446,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-038,FL-15,healthy,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-039,FL-15,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-15-040,FL-15,healthy,none,False,,0.14472222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-001,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-002,FL-18,healthy,none,False,,0.13125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-003,FL-18,healthy,none,False,,0.11736111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-004,FL-18,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-005,FL-18,healthy,none,False,,0.15444444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-006,FL-18,healthy,none,False,,0.11972222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-007,FL-18,healthy,none,False,,0.10902777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-008,FL-18,healthy,none,False,,0.14527777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-009,FL-18,healthy,none,False,,0.15138888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-010,FL-18,healthy,none,False,,0.10125,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-011,FL-18,healthy,none,False,,0.14944444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-012,FL-18,healthy,none,False,,0.16805555555555557,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-013,FL-18,healthy,none,False,,0.13208333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-014,FL-18,degraded,none,False,,0.16,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-015,FL-18,degraded,none,False,,0.17083333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-016,FL-18,degraded,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-18-017,FL-18,degraded,none,False,,0.15416666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-18-018,FL-18,degraded,none,False,,0.10513888888888889,True,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-18-019,FL-18,degraded,none,False,,0.12680555555555556,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-18-020,FL-18,degraded,none,False,,0.14597222222222223,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-18-021,FL-18,degraded,none,False,,0.13055555555555556,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-18-022,FL-18,event,prop_damage,True,0.0,0.10875,True,True,True,False,174.0,0.3816108508179923,,,,propulsion,,True,True,7,Autoencoder,True
+FL-18-023,FL-18,degraded,none,False,,0.16930555555555554,True,False,False,False,,,,,,,,False,True,7,Autoencoder,True
+FL-18-024,FL-18,event,motor_failure,False,1.0,0.10305555555555555,True,False,True,False,1.5,,365.0,366.5,,propulsion,,True,True,7,Autoencoder,True
+FL-18-025,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-026,FL-18,healthy,none,False,,0.17972222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-027,FL-18,healthy,none,False,,0.1638888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-028,FL-18,healthy,none,False,,0.13972222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-029,FL-18,healthy,none,False,,0.11861111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-030,FL-18,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-031,FL-18,healthy,none,False,,0.1490277777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-032,FL-18,healthy,none,False,,0.1063888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-033,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-034,FL-18,healthy,none,False,,0.15930555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-035,FL-18,healthy,none,False,,0.15,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-036,FL-18,healthy,none,False,,0.17569444444444443,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-037,FL-18,healthy,none,False,,0.12486111111111112,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-038,FL-18,healthy,none,False,,0.17291666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-039,FL-18,healthy,none,False,,0.14444444444444443,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-18-040,FL-18,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-001,FL-28,healthy,none,False,,0.09638888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-002,FL-28,healthy,none,False,,0.15430555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-003,FL-28,healthy,none,False,,0.13902777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-004,FL-28,healthy,none,False,,0.12916666666666668,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-005,FL-28,healthy,none,False,,0.11958333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-006,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-007,FL-28,healthy,none,False,,0.12458333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-008,FL-28,healthy,none,False,,0.12430555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-009,FL-28,degraded,none,False,,0.13319444444444445,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-010,FL-28,degraded,none,False,,0.15694444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-28-011,FL-28,degraded,none,False,,0.12652777777777777,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-28-012,FL-28,degraded,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-28-013,FL-28,degraded,none,False,,0.12527777777777777,True,False,False,False,,,,,,,,False,False,7,Autoencoder,True
+FL-28-014,FL-28,event,battery_brownout,False,,0.09541666666666666,True,False,True,False,1.5,,337.0,338.5,,battery,,True,True,7,Autoencoder,True
+FL-28-015,FL-28,healthy,none,False,,0.15625,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-016,FL-28,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-017,FL-28,healthy,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-018,FL-28,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-019,FL-28,healthy,none,False,,0.16180555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-020,FL-28,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-021,FL-28,healthy,none,False,,0.1475,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-022,FL-28,healthy,none,False,,0.14666666666666667,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-023,FL-28,healthy,none,False,,0.12541666666666668,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-024,FL-28,healthy,none,False,,0.11194444444444444,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-025,FL-28,healthy,none,False,,0.14888888888888888,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-026,FL-28,healthy,none,False,,0.12625,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-027,FL-28,healthy,none,False,,0.10791666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-028,FL-28,healthy,none,False,,0.11527777777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-029,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-030,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-031,FL-28,healthy,none,False,,0.1840277777777778,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-032,FL-28,healthy,none,False,,0.10305555555555555,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-033,FL-28,healthy,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-034,FL-28,healthy,none,False,,0.16666666666666666,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-035,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-036,FL-28,healthy,none,False,,0.13583333333333333,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-037,FL-28,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-038,FL-28,healthy,none,False,,0.14805555555555555,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-28-039,FL-28,event,gps_spoof,True,,0.13708333333333333,True,False,True,False,475.0,97.45461853461916,,,,gps,,True,True,7,Autoencoder,False
+FL-28-040,FL-28,healthy,none,False,,0.1297222222222222,False,False,False,False,,,,,,,,False,False,7,Autoencoder,False
+FL-02-001,FL-02,healthy,none,False,,0.11847222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-002,FL-02,healthy,none,False,,0.16375,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-003,FL-02,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-004,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-005,FL-02,healthy,none,False,,0.15777777777777777,True,False,False,False,,,,,,,,False,True,7,NBM + CUSUM,False
+FL-02-006,FL-02,healthy,none,False,,0.09986111111111111,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-007,FL-02,healthy,none,False,,0.10680555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-008,FL-02,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-009,FL-02,healthy,none,False,,0.1376388888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-010,FL-02,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-011,FL-02,healthy,none,False,,0.14375,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-012,FL-02,healthy,none,False,,0.14958333333333335,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-013,FL-02,healthy,none,False,,0.11097222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-014,FL-02,healthy,none,False,,0.11763888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-015,FL-02,healthy,none,False,,0.08611111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-016,FL-02,healthy,none,False,,0.14069444444444446,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-017,FL-02,healthy,none,False,,0.12361111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-018,FL-02,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-019,FL-02,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-020,FL-02,healthy,none,False,,0.1584722222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-021,FL-02,healthy,none,False,,0.2061111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-022,FL-02,healthy,none,False,,0.1875,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-023,FL-02,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-024,FL-02,healthy,none,False,,0.1288888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-025,FL-02,healthy,none,False,,0.14347222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-026,FL-02,healthy,none,False,,0.13416666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-027,FL-02,healthy,none,False,,0.1363888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-028,FL-02,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-029,FL-02,healthy,none,False,,0.14152777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-030,FL-02,healthy,none,False,,0.15722222222222224,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-031,FL-02,healthy,none,False,,0.13444444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-032,FL-02,healthy,none,False,,0.18861111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-033,FL-02,healthy,none,False,,0.12180555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-034,FL-02,healthy,none,False,,0.11694444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-035,FL-02,healthy,none,False,,0.11944444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-036,FL-02,healthy,none,False,,0.08958333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-037,FL-02,healthy,none,False,,0.09847222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-038,FL-02,healthy,none,False,,0.1486111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-039,FL-02,healthy,none,False,,0.10152777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-02-040,FL-02,healthy,none,False,,0.10819444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-001,FL-06,healthy,none,False,,0.12680555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-002,FL-06,healthy,none,False,,0.12152777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-003,FL-06,healthy,none,False,,0.15263888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-004,FL-06,healthy,none,False,,0.15763888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-005,FL-06,healthy,none,False,,0.11819444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-006,FL-06,healthy,none,False,,0.13333333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-007,FL-06,event,prop_damage,True,1.0,0.19027777777777777,True,False,True,False,446.0,2.4693575295427763,,,propulsion,propulsion,,True,True,7,NBM + CUSUM,False
+FL-06-008,FL-06,healthy,none,False,,0.14458333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-009,FL-06,event,gps_spoof,True,,0.04583333333333333,True,False,True,False,148.0,45.74382522225652,12.0,160.0,gps,gps,,False,False,7,NBM + CUSUM,False
+FL-06-010,FL-06,healthy,none,False,,0.2325,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-011,FL-06,healthy,none,False,,0.12611111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-012,FL-06,healthy,none,False,,0.125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-013,FL-06,healthy,none,False,,0.11652777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-014,FL-06,healthy,none,False,,0.10694444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-015,FL-06,healthy,none,False,,0.12555555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-016,FL-06,healthy,none,False,,0.11125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-017,FL-06,healthy,none,False,,0.17944444444444443,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-018,FL-06,healthy,none,False,,0.14,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-019,FL-06,healthy,none,False,,0.15125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-020,FL-06,healthy,none,False,,0.14569444444444443,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-021,FL-06,healthy,none,False,,0.15222222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-022,FL-06,healthy,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-023,FL-06,healthy,none,False,,0.12736111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-024,FL-06,healthy,none,False,,0.15680555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-025,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-026,FL-06,healthy,none,False,,0.15736111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-027,FL-06,healthy,none,False,,0.12347222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-028,FL-06,healthy,none,False,,0.14208333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-029,FL-06,healthy,none,False,,0.13875,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-030,FL-06,healthy,none,False,,0.11486111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-031,FL-06,healthy,none,False,,0.16708333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-032,FL-06,healthy,none,False,,0.13680555555555557,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-033,FL-06,healthy,none,False,,0.1938888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-034,FL-06,healthy,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-035,FL-06,healthy,none,False,,0.12236111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-036,FL-06,healthy,none,False,,0.2125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-037,FL-06,healthy,none,False,,0.16166666666666665,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-038,FL-06,healthy,none,False,,0.12513888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-039,FL-06,healthy,none,False,,0.1076388888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-06-040,FL-06,healthy,none,False,,0.14166666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-001,FL-15,healthy,none,False,,0.13402777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-002,FL-15,healthy,none,False,,0.135,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-003,FL-15,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-004,FL-15,event,gps_spoof,True,,0.09180555555555556,True,False,True,False,314.0,48.863279620891944,11.5,325.5,gps,gps,,False,False,7,NBM + CUSUM,False
+FL-15-005,FL-15,healthy,none,False,,0.10375,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-006,FL-15,healthy,none,False,,0.14541666666666667,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-007,FL-15,healthy,none,False,,0.11680555555555555,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-008,FL-15,healthy,none,False,,0.18166666666666667,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-009,FL-15,healthy,none,False,,0.09388888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-010,FL-15,healthy,none,False,,0.1802777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-011,FL-15,degraded,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-012,FL-15,degraded,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-013,FL-15,degraded,none,False,,0.15791666666666668,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-014,FL-15,degraded,none,False,,0.18222222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-015,FL-15,event,gps_jam,True,,0.16194444444444445,False,False,False,False,,,,,,gps,,False,False,7,NBM + CUSUM,True
+FL-15-016,FL-15,degraded,none,False,,0.11986111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-017,FL-15,degraded,none,False,,0.11152777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-018,FL-15,degraded,none,False,,0.16486111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-019,FL-15,degraded,none,False,,0.17833333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-020,FL-15,degraded,none,False,,0.1075,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-021,FL-15,degraded,none,False,,0.14708333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-022,FL-15,degraded,none,False,,0.16319444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-15-023,FL-15,event,motor_failure,False,0.0,0.05263888888888889,True,False,True,False,153.5,,31.0,184.5,propulsion,propulsion,,True,True,7,NBM + CUSUM,True
+FL-15-024,FL-15,healthy,none,False,,0.13055555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-025,FL-15,healthy,none,False,,0.17319444444444446,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-026,FL-15,healthy,none,False,,0.15472222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-027,FL-15,healthy,none,False,,0.14722222222222223,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-028,FL-15,healthy,none,False,,0.14125,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-029,FL-15,healthy,none,False,,0.1125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-030,FL-15,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-031,FL-15,healthy,none,False,,0.1836111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-032,FL-15,healthy,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-033,FL-15,healthy,none,False,,0.11819444444444445,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-034,FL-15,healthy,none,False,,0.16722222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-035,FL-15,healthy,none,False,,0.09555555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-036,FL-15,healthy,none,False,,0.16541666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-037,FL-15,healthy,none,False,,0.14319444444444446,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-038,FL-15,healthy,none,False,,0.13111111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-039,FL-15,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-15-040,FL-15,healthy,none,False,,0.14472222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-001,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-002,FL-18,healthy,none,False,,0.13125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-003,FL-18,healthy,none,False,,0.11736111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-004,FL-18,healthy,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-005,FL-18,healthy,none,False,,0.15444444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-006,FL-18,healthy,none,False,,0.11972222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-007,FL-18,healthy,none,False,,0.10902777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-008,FL-18,healthy,none,False,,0.14527777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-009,FL-18,healthy,none,False,,0.15138888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-010,FL-18,healthy,none,False,,0.10125,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-011,FL-18,healthy,none,False,,0.14944444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-012,FL-18,healthy,none,False,,0.16805555555555557,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-013,FL-18,healthy,none,False,,0.13208333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-014,FL-18,degraded,none,False,,0.16,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-015,FL-18,degraded,none,False,,0.17083333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-016,FL-18,degraded,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-017,FL-18,degraded,none,False,,0.15416666666666667,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-018,FL-18,degraded,none,False,,0.10513888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-019,FL-18,degraded,none,False,,0.12680555555555556,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-020,FL-18,degraded,none,False,,0.14597222222222223,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-021,FL-18,degraded,none,False,,0.13055555555555556,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-022,FL-18,event,prop_damage,True,0.0,0.10875,True,False,True,False,175.5,1.8816108508179923,,,propulsion,propulsion,,True,True,7,NBM + CUSUM,True
+FL-18-023,FL-18,degraded,none,False,,0.16930555555555554,True,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-18-024,FL-18,event,motor_failure,False,1.0,0.10305555555555555,True,False,True,False,196.5,,170.0,366.5,motor 2,propulsion,1.0,True,True,7,NBM + CUSUM,True
+FL-18-025,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-026,FL-18,healthy,none,False,,0.17972222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-027,FL-18,healthy,none,False,,0.1638888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-028,FL-18,healthy,none,False,,0.13972222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-029,FL-18,healthy,none,False,,0.11861111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-030,FL-18,healthy,none,False,,0.1225,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-031,FL-18,healthy,none,False,,0.1490277777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-032,FL-18,healthy,none,False,,0.1063888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-033,FL-18,healthy,none,False,,0.11388888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-034,FL-18,healthy,none,False,,0.15930555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-035,FL-18,healthy,none,False,,0.15,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-036,FL-18,healthy,none,False,,0.17569444444444443,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-037,FL-18,healthy,none,False,,0.12486111111111112,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-038,FL-18,healthy,none,False,,0.17291666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-039,FL-18,healthy,none,False,,0.14444444444444443,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-18-040,FL-18,healthy,none,False,,0.11666666666666667,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-001,FL-28,healthy,none,False,,0.09638888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-002,FL-28,healthy,none,False,,0.15430555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-003,FL-28,healthy,none,False,,0.13902777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-004,FL-28,healthy,none,False,,0.12916666666666668,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-005,FL-28,healthy,none,False,,0.11958333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-006,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-007,FL-28,healthy,none,False,,0.12458333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-008,FL-28,healthy,none,False,,0.12430555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-009,FL-28,degraded,none,False,,0.13319444444444445,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-010,FL-28,degraded,none,False,,0.15694444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-28-011,FL-28,degraded,none,False,,0.12652777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-28-012,FL-28,degraded,none,False,,0.12597222222222224,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-28-013,FL-28,degraded,none,False,,0.12527777777777777,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,True
+FL-28-014,FL-28,event,battery_brownout,False,,0.09541666666666666,True,False,True,False,219.0,,119.5,338.5,propulsion,battery,,False,False,7,NBM + CUSUM,True
+FL-28-015,FL-28,healthy,none,False,,0.15625,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-016,FL-28,healthy,none,False,,0.12,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-017,FL-28,healthy,none,False,,0.15361111111111111,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-018,FL-28,healthy,none,False,,0.13833333333333334,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-019,FL-28,healthy,none,False,,0.16180555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-020,FL-28,healthy,none,False,,0.11277777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-021,FL-28,healthy,none,False,,0.1475,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-022,FL-28,healthy,none,False,,0.14666666666666667,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-023,FL-28,healthy,none,False,,0.12541666666666668,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-024,FL-28,healthy,none,False,,0.11194444444444444,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-025,FL-28,healthy,none,False,,0.14888888888888888,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-026,FL-28,healthy,none,False,,0.12625,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-027,FL-28,healthy,none,False,,0.10791666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-028,FL-28,healthy,none,False,,0.11527777777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-029,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-030,FL-28,healthy,none,False,,0.15097222222222223,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-031,FL-28,healthy,none,False,,0.1840277777777778,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-032,FL-28,healthy,none,False,,0.10305555555555555,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-033,FL-28,healthy,none,False,,0.1238888888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-034,FL-28,healthy,none,False,,0.16666666666666666,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-035,FL-28,healthy,none,False,,0.13180555555555556,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-036,FL-28,healthy,none,False,,0.13583333333333333,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-037,FL-28,healthy,none,False,,0.1726388888888889,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-038,FL-28,healthy,none,False,,0.14805555555555555,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
+FL-28-039,FL-28,event,gps_spoof,True,,0.13708333333333333,True,False,True,False,450.5,72.95461853461916,,,gps,gps,,True,True,7,NBM + CUSUM,False
+FL-28-040,FL-28,healthy,none,False,,0.1297222222222222,False,False,False,False,,,,,,,,False,False,7,NBM + CUSUM,False
