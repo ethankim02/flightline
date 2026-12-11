@@ -79,9 +79,7 @@ def simulate_fleet(cfg: FleetConfig, out_dir: str | Path | None = None):
         frame = Airframe.sample(airframe_id, rng)
         motor_plan = faults.get("motor_wear")
         batt_plan = faults.get("battery_ageing")
-        motor_epoch = 0  # flight index when the current motor was installed
-        pack_epoch = 0
-        normal_cycles = 0
+        pack_epoch = 0  # flight index when the current pack was installed
 
         for f in range(cfg.flights_per_airframe):
             cond = FlightConditions.sample(rng)
@@ -92,7 +90,6 @@ def simulate_fleet(cfg: FleetConfig, out_dir: str | Path | None = None):
                 wear_motor = motor_plan["motor"]
                 health.motor_wear[wear_motor] = min(frac, 1.0) ** 1.6
             # Normal pack ageing for everyone, accelerated ageing for the plan.
-            normal_cycles += 1
             r_mult = 1 + 0.004 * (f - pack_epoch)
             cap_mult = 1 - 0.0008 * (f - pack_epoch)
             batt_sev = 0.0
@@ -118,7 +115,9 @@ def simulate_fleet(cfg: FleetConfig, out_dir: str | Path | None = None):
                     elif kind == "gps_jam":
                         events.append(InFlightEvent(kind, onset, None, rng.uniform(0.6, 1.0)))
                     else:
-                        events.append(InFlightEvent(kind, onset, int(rng.integers(N_MOTORS))))
+                        events.append(
+                            InFlightEvent(kind, onset, int(rng.integers(N_MOTORS)), rng.uniform(60, 240))
+                        )
             events = events[:1]  # one in-flight event per sortie keeps labels unambiguous
 
             df, outcome = simulate_flight(frame, cond, health, events, rng)
@@ -157,13 +156,11 @@ def simulate_fleet(cfg: FleetConfig, out_dir: str | Path | None = None):
                 pack_epoch = f + 1
                 batt_plan = None
             if outcome["failure_kind"] == "loss_of_control" and ev is not None and ev.kind == "motor_failure":
-                motor_epoch = f + 1
                 motor_plan = None
 
     telemetry = pd.concat(telemetry, ignore_index=True)
     flights = pd.DataFrame(flights)
     flights["condition"] = label_condition(flights)
-    del motor_epoch, normal_cycles
 
     if out_dir is not None:
         out = Path(out_dir)

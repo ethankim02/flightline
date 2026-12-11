@@ -110,6 +110,8 @@ class InFlightEvent:
     kind: str  # prop_damage | gps_spoof | gps_jam | esc_desync | motor_failure
     onset_s: float
     motor: int | None = None
+    # prop_damage: fraction of a "bad" chip; gps_spoof: drift m/s; gps_jam: depth 0-1;
+    # esc_desync: seconds of intermittent stalls before the ESC stops restarting
     magnitude: float = 1.0
 
 
@@ -212,6 +214,7 @@ def simulate_flight(
     gps_drift_m = np.zeros(n)
     jam = np.zeros(n)
     motor_dead = np.zeros((n, N_MOTORS), dtype=bool)
+    stalled = np.zeros(n, dtype=bool)
 
     for ev in events:
         on = t >= ev.onset_s
@@ -219,8 +222,19 @@ def simulate_flight(
             # chipped blade: lost efficiency + strong 1x-rev imbalance
             eff[on, ev.motor] *= 1 - 0.10 * ev.magnitude
             vibe_extra[on, ev.motor] += 22.0 * ev.magnitude
-        elif ev.kind in ("esc_desync", "motor_failure"):
+        elif ev.kind == "motor_failure":
             motor_dead[on, ev.motor] = True
+        elif ev.kind == "esc_desync":
+            # Lost commutation: the ESC drops sync for a fraction of a second and
+            # restarts, more and more often, until one stall does not recover.
+            after = np.clip(t - ev.onset_s, 0, None)
+            rate = np.where(on, 1 / 30 + after / (6 * ev.magnitude), 0.0)  # stalls per second
+            starts = rng.random(n) < rate * DT
+            stall = np.convolve(starts, np.ones(2), mode="full")[:n] > 0  # ~1 s each
+            eff[stall, ev.motor] *= 0.35  # spins down, the controller pushes more current in
+            vibe_extra[stall, ev.motor] += 12.0
+            stalled |= stall
+            motor_dead[t >= ev.onset_s + ev.magnitude, ev.motor] = True
         elif ev.kind == "gps_spoof":
             # slow walk-off: designed to stay under the gate for a while
             gps_drift_m += np.where(on, (t - ev.onset_s) * ev.magnitude, 0.0)
@@ -287,7 +301,7 @@ def simulate_flight(
 
     # --- attitude tracking error --------------------------------------------
     imbalance = np.abs(per_motor).sum(axis=1)
-    att_sigma = 0.6 + 0.12 * np.abs(gust) + 0.02 * imbalance + 0.25 * saturated.any(axis=1)
+    att_sigma = 0.6 + 0.12 * np.abs(gust) + 0.02 * imbalance + 0.25 * saturated.any(axis=1) + 2.5 * stalled
     roll_err = rng.normal(0, 1, n) * att_sigma
     pitch_err = rng.normal(0, 1, n) * att_sigma
     roll_err = np.where(any_dead, roll_err + np.cumsum(any_dead) * 2.5, roll_err)
