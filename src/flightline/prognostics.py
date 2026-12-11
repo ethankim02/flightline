@@ -105,7 +105,12 @@ class PrognosticsPolicy:
         whether that rate is worth it: the right level depends on what a
         missed failure costs compared with an unneeded part swap. So the level
         is scaled by the multiplier that gives the lowest total cost on the
-        calibration airframes (labelled, never used for training or testing).
+        calibration airframes (never used for training or testing).
+
+        Scoring a removal as true or false needs to know whether the part was
+        actually bad. Here that comes from the simulator's defect record; in
+        service it would come from teardown inspection of the parts that were
+        pulled, which a maintenance shop logs anyway.
         """
         best = None
         for mm in motor_mult:
@@ -362,7 +367,8 @@ def score_fixed_interval(
     eol = end_of_life_failures(flights)
     rows = []
     for af, grp in flights.sort_values("flight_idx").groupby("airframe_id"):
-        swaps = {"motor": [], "battery": []}
+        swaps: dict[str, list[int]] = {"motor": [], "battery": []}
+        useful = 0
         age = {"motor": 0, "battery": 0}
         interval = {"motor": motor_interval, "battery": battery_interval}
         fails = eol[eol.airframe_id == af]
@@ -380,6 +386,7 @@ def score_fixed_interval(
                 start = x.defect_start if not np.isnan(x.defect_start) else x.failure_flight
                 if any(start < w <= x.failure_flight for w in swaps[part]):
                     prevented += 1
+                    useful += 1
                 else:
                     c += cost.unplanned_failure
                     age[part] = -1  # replaced after the failure; becomes 0 below
@@ -392,9 +399,18 @@ def score_fixed_interval(
                 "failures": len(fails),
                 "prevented": prevented,
                 "cost": c,
+                "swaps": len(swaps["motor"]) + len(swaps["battery"]),
+                "healthy_swaps": len(swaps["motor"]) + len(swaps["battery"]) - useful,
             }
         )
-    return _totals(pd.DataFrame(rows), motor_interval=motor_interval, battery_interval=battery_interval)
+    per_af = pd.DataFrame(rows)
+    return _totals(
+        per_af,
+        motor_interval=motor_interval,
+        battery_interval=battery_interval,
+        swaps=int(per_af.swaps.sum()),
+        healthy_swaps=int(per_af.healthy_swaps.sum()),
+    )
 
 
 def best_fixed_interval(flights: pd.DataFrame, cost: CostModel, grid=(10, 15, 20, 25, 30, NEVER)):

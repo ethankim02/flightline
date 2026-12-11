@@ -4,13 +4,24 @@ Each rule has a limit in physical units, taken from PX4 / ArduPilot defaults
 or common practice. The score is the worst ratio of value to limit across
 rules, so score >= 1 means at least one limit is broken.
 
-Two variants:
-  * "Autopilot limits": the defaults, with one shared alarm level chosen on
-    the calibration airframes like every other detector.
-  * "Tuned limits": each rule's limit is first moved to the level where that
-    rule alone would alarm on budget / n_rules of normal calibration sorties.
-    This is what a careful ops team would do with a spreadsheet and a month of
-    logs, and it is the fair rule-based baseline.
+Three variants:
+  * "Default limits, as shipped": the defaults, alarm when any ratio passes 1.
+    No calibration at all, so it is the only row whose alarm rate is not set
+    by the 2 % budget.
+  * "Default limits, rescaled": the same ratios, but with one shared alarm
+    level chosen on the calibration airframes like every other detector. The
+    level usually lands between 1.0 and 1.35, so this is no longer what the
+    autopilot ships.
+  * "Tuned limits": each rule is first divided by its own reference, the
+    median over normal calibration sorties of that rule's per-flight peak, so
+    every rule sits on the same footing; then the shared level is chosen as
+    above. This is what a careful ops team would do with a spreadsheet and a
+    month of logs, and it is the fair rule-based baseline.
+
+The reference quantile was picked on the development seeds only. 0.5 and 0.9
+gave the same recall there; 0.99 was clearly worse, and so was splitting the
+budget evenly across rules (1 - budget / n_rules), which puts the same alarm
+share on a rule that never fires as on one that fires every sortie.
 """
 
 from __future__ import annotations
@@ -36,15 +47,28 @@ DEFAULT_LIMITS = [
 
 
 class ThresholdDetector(Detector):
-    def __init__(self, limits=None, tuned: bool = False, persist_s: float = 2.0):
+    def __init__(
+        self,
+        limits=None,
+        tuned: bool = False,
+        as_shipped: bool = False,
+        persist_s: float = 2.0,
+        ref_quantile: float | None = 0.5,
+    ):
+        if tuned and as_shipped:
+            raise ValueError("a tuned detector is not as shipped")
         self.limits = limits or DEFAULT_LIMITS
         self.tuned = tuned
+        self.as_shipped = as_shipped
+        self.ref_quantile = ref_quantile
         self.persist_s = persist_s
         self.scale_ = pd.Series(1.0, index=[c for c, _, _ in self.limits])
 
     @property
     def name(self) -> str:
-        return "Tuned limits" if self.tuned else "Autopilot limits"
+        if self.tuned:
+            return "Tuned limits"
+        return "Default limits, as shipped" if self.as_shipped else "Default limits, rescaled"
 
     def fit(self, df: pd.DataFrame) -> ThresholdDetector:
         return self
@@ -60,7 +84,8 @@ class ThresholdDetector(Detector):
         fid = d.flight_id.to_numpy()
         persistent = r.groupby(fid, sort=False).transform(lambda x: x.rolling(k, min_periods=k).min())
         per_flight = persistent.groupby(fid).max()
-        self.scale_ = per_flight.quantile(1 - budget / len(self.limits)).clip(lower=1e-6)
+        q = self.ref_quantile if self.ref_quantile is not None else 1 - budget / len(self.limits)
+        self.scale_ = per_flight.quantile(q).clip(lower=1e-6)
         return self
 
     def _channels(self, df: pd.DataFrame) -> pd.DataFrame:

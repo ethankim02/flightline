@@ -17,8 +17,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from flightline.detectors import AutoencoderDetector, IsolationForestDetector, NBMCusumDetector
-from flightline.evaluate import DETECTION_STATS, cluster_bootstrap, normal_flights, summarise
+from flightline.detectors import (
+    AutoencoderDetector,
+    HybridDetector,
+    IsolationForestDetector,
+    NBMCusumDetector,
+    ThresholdDetector,
+)
+from flightline.evaluate import (
+    DETECTION_STATS,
+    cluster_bootstrap,
+    normal_flights,
+    recall_at_alarm_rate,
+    summarise,
+)
 from flightline.pipeline import prepare, run_detector
 from flightline.prognostics import (
     CostModel,
@@ -39,6 +51,10 @@ DETECTOR_VARIANTS = {
     "no Shewhart (CUSUM only)": lambda s: NBMCusumDetector(shewhart_alpha=None, seed=s),
     "Isolation Forest, no centring": lambda s: IsolationForestDetector(centre=False, seed=s),
     "Autoencoder, centred": lambda s: AutoencoderDetector(centre=True, seed=s),
+    "tuned limits, budget split evenly across rules": lambda s: ThresholdDetector(
+        tuned=True, ref_quantile=None
+    ),
+    "tuned limits + NBM, max of the two": lambda s: HybridDetector(seed=s),
 }
 
 POLICY_VARIANTS = {
@@ -91,6 +107,7 @@ def run(seeds: list[int], log=print) -> dict:
             "recall_ci": cluster_bootstrap(t, DETECTION_STATS["recall"], n_boot=1000),
             "normal_alarm_rate": s["normal_alarm_rate"],
             "normal_alarm_rate_ci": cluster_bootstrap(t, DETECTION_STATS["normal_alarm_rate"], n_boot=1000),
+            "recall_at_2pct": recall_at_alarm_rate(t, 0.02),
             "median_delay_s": s["median_delay_s"],
             "by_event": s["by_event"],
         }
@@ -115,8 +132,13 @@ def to_markdown(res: dict) -> str:
         f"Seeds {', '.join(map(str, res['seeds']))}, test airframes pooled, 95 % intervals from "
         "resampling airframes.",
         "",
-        "| Detector variant | Recall | Alarms on normal sorties | Median delay | Prop damage recall |",
-        "|---|---|---|---|---|",
+        "Recall and alarm rate are at the alarm level calibrated on the calibration airframes. "
+        "The column after them sets the level on the test airframes' own normal sorties instead, "
+        "so every row alarms on exactly 2 % of them; it compares how well each variant ranks "
+        "sorties, not how well its calibration carries over.",
+        "",
+        "| Detector variant | Recall | Alarms on normal sorties | Recall at 2 % alarms | Median delay | Prop damage recall |",
+        "|---|---|---|---|---|---|",
     ]
     for name, d in res["detection"].items():
         lo, hi = d["recall_ci"]
@@ -124,7 +146,8 @@ def to_markdown(res: dict) -> str:
         prop = d["by_event"].get("prop_damage", {}).get("recall", np.nan)
         lines.append(
             f"| {name} | {pct(d['recall'])} ({pct(lo)}–{pct(hi)}) | "
-            f"{pct(d['normal_alarm_rate'])} ({pct(flo)}–{pct(fhi)}) | {d['median_delay_s']:.0f} s | {pct(prop)} |"
+            f"{pct(d['normal_alarm_rate'])} ({pct(flo)}–{pct(fhi)}) | {pct(d['recall_at_2pct'])} | "
+            f"{d['median_delay_s']:.0f} s | {pct(prop)} |"
         )
     lines += [
         "",

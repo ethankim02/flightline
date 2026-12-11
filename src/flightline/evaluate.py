@@ -115,11 +115,24 @@ def evaluate_detections(
     flights: pd.DataFrame,
     threshold: float,
     explain: pd.Series | None = None,
+    normal_ids=None,
 ) -> pd.DataFrame:
-    """One row per evaluated sortie: what the alarm logic did and when."""
+    """One row per evaluated sortie: what the alarm logic did and when.
+
+    `peak` and `peak_in_window` keep the sortie's highest persistent score
+    (overall, and inside the detection window), so the same table can be
+    re-scored at any other threshold. `ops_normal` marks the sorties in
+    `normal_ids`, the set alarm rates are measured on.
+    """
     d = pd.DataFrame(
-        {"flight_id": feat.flight_id.to_numpy(), "t": feat.t_s.to_numpy(), "alarm": pscore > threshold}
+        {
+            "flight_id": feat.flight_id.to_numpy(),
+            "t": feat.t_s.to_numpy(),
+            "s": pscore,
+            "alarm": pscore > threshold,
+        }
     )
+    normal_ids = set(normal_ids) if normal_ids is not None else None
     if explain is not None:
         d["component"] = explain.to_numpy()
     fl = flights.set_index("flight_id").loc[d.flight_id.unique()]
@@ -138,6 +151,7 @@ def evaluate_detections(
             onset = np.nan
         has_window = not np.isnan(onset)
         hit = alarms[(alarms.t >= onset) & (alarms.t < end)] if has_window else alarms.iloc[0:0]
+        in_window = grp.s[(grp.t >= onset) & (grp.t < end)] if has_window else grp.s.iloc[0:0]
         first = hit.iloc[0] if len(hit) else None
         comp = first.component if first is not None and explain is not None else None
         rows.append(
@@ -149,7 +163,10 @@ def evaluate_detections(
                 "inflight_event": inflight,
                 "event_motor": info.get("event_motor", np.nan),
                 "duration_h": grp.t.iloc[-1] / 3600,
+                "ops_normal": (fid in normal_ids) if normal_ids is not None else info.event == "none",
                 "any_alarm": bool(len(alarms)),
+                "peak": float(grp.s.max()),
+                "peak_in_window": float(in_window.max()) if len(in_window) else np.nan,
                 "alarm_before_onset": bool((alarms.t < onset).any()) if has_window else False,
                 "detected": first is not None,
                 "alarm_after_failure_only": first is None and bool((alarms.t >= end).any()),
@@ -168,8 +185,16 @@ def evaluate_detections(
 
 
 def summarise(out: pd.DataFrame, prevalences=(0.005, 0.02)) -> dict:
-    """Headline numbers from a per-sortie table (one seed or several pooled)."""
-    normal = out[out.event == "none"]
+    """Headline numbers from a per-sortie table (one seed or several pooled).
+
+    Alarm rates are measured on normal sorties: no in-flight event and no part
+    within the lookback of failing (`ops_normal`), the same definition the
+    thresholds are calibrated on. `no_fault_alarm_rate` also counts sorties
+    flown on a part that is about to fail; `healthy_alarm_rate` counts only
+    those where every part is healthy.
+    """
+    no_fault = out[out.event == "none"]
+    normal = normal_sorties(out)
     ev = out[out.inflight_event]
     ev_fail = ev[ev.failure_s.notna()]
     eol = out[out.event.isin(END_OF_LIFE)]
@@ -183,8 +208,9 @@ def summarise(out: pd.DataFrame, prevalences=(0.005, 0.02)) -> dict:
     res = {
         "normal_sorties": len(normal),
         "normal_alarm_rate": fa,
-        "healthy_alarm_rate": float(normal[normal.condition == "healthy"].any_alarm.mean()),
-        "degraded_alarm_rate": float(normal[normal.condition == "degraded"].any_alarm.mean()),
+        "no_fault_alarm_rate": float(no_fault.any_alarm.mean()),
+        "healthy_alarm_rate": float(no_fault[no_fault.condition == "healthy"].any_alarm.mean()),
+        "degraded_alarm_rate": float(no_fault[no_fault.condition == "degraded"].any_alarm.mean()),
         "alarms_per_100h": float(100 * normal.any_alarm.sum() / normal.duration_h.sum()),
         "events": len(ev),
         "recall": recall,
@@ -244,9 +270,14 @@ def cluster_bootstrap(
     return [float(np.quantile(vals, 0.025)), float(np.quantile(vals, 0.975))]
 
 
+def normal_sorties(t: pd.DataFrame) -> pd.DataFrame:
+    no_fault = t[t.event == "none"]
+    return no_fault[no_fault.ops_normal] if "ops_normal" in t else no_fault
+
+
 DETECTION_STATS = {
     "recall": lambda t: t[t.inflight_event].detected.mean(),
-    "normal_alarm_rate": lambda t: t[t.event == "none"].any_alarm.mean(),
+    "normal_alarm_rate": lambda t: normal_sorties(t).any_alarm.mean(),
     "median_delay_s": lambda t: t[t.inflight_event].delay_s.median(),
 }
 
@@ -259,25 +290,27 @@ def _component_match(pred: str, true: str) -> bool:
     return pred == true
 
 
-def operating_curve(
-    pscore: np.ndarray, feat: pd.DataFrame, flights: pd.DataFrame, n: int = 40
-) -> pd.DataFrame:
-    """In-flight event recall vs normal-sortie alarm rate as the threshold moves.
+def recall_at_alarm_rate(t: pd.DataFrame, rate: float) -> float:
+    """Best recall reachable while at most `rate` of normal sorties alarm.
 
-    Reporting only, never used to choose thresholds.
+    Built from the per-sortie peaks, so it is an achievable operating point
+    (a step function), not an interpolation. Averaged over seeds. Reporting
+    only: it moves the threshold on the test airframes.
     """
-    d = pd.DataFrame({"flight_id": feat.flight_id.to_numpy(), "t": feat.t_s.to_numpy(), "s": pscore})
-    fl = flights.set_index("flight_id")
-    d["onset"] = d.flight_id.map(fl.event_onset_s)
-    d["end"] = d.flight_id.map(fl.failure_s).fillna(np.inf)
-    d["event"] = d.flight_id.map(fl.event)
-    normal_max = d[d.event == "none"].groupby("flight_id").s.max()
-    inflight = d.event.isin(INFLIGHT_EVENTS)
-    ev = d[inflight & (d.t >= d.onset) & (d.t < d.end)].groupby("flight_id").s.max()
-    ev = ev.reindex(d[inflight].flight_id.unique()).fillna(-np.inf)
-    qs = np.unique(np.quantile(normal_max.dropna(), np.linspace(0.5, 1.0, n)))
-    rows = [
-        {"threshold": q, "fa_rate": float((normal_max > q).mean()), "recall": float((ev > q).mean())}
-        for q in qs
-    ]
-    return pd.DataFrame(rows)
+    groups = t.groupby("seed") if "seed" in t else [(None, t)]
+    vals = []
+    for _, g in groups:
+        normal = np.sort(normal_sorties(g).peak.to_numpy())[::-1]
+        ev = g[g.inflight_event].peak_in_window.fillna(-np.inf).to_numpy()
+        if not len(normal) or not len(ev):
+            continue
+        k = int(np.floor(rate * len(normal) + 1e-9))  # alarms allowed on normal sorties
+        thr = normal[k] if k < len(normal) else -np.inf
+        vals.append(float((ev > thr).mean()))
+    return float(np.mean(vals)) if vals else np.nan
+
+
+def operating_curve(t: pd.DataFrame, rates=None) -> pd.DataFrame:
+    """Achievable recall at each normal-sortie alarm rate, from a per-sortie table."""
+    rates = np.round(np.linspace(0, 0.2, 201), 4) if rates is None else np.asarray(rates)
+    return pd.DataFrame({"fa_rate": rates, "recall": [recall_at_alarm_rate(t, r) for r in rates]})

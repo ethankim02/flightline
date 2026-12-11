@@ -98,3 +98,45 @@ def test_persistent_score_is_rolling_min():
     fid = pd.Series(["a"] * 6)
     s = persistent_score(np.array([0, 5, 5, 5, 5, 0.0]), fid, persist_s=1.5)
     assert np.isnan(s[0]) and s[3] == 5 and s[5] == 0
+
+
+def test_recall_at_alarm_rate_is_an_achievable_step():
+    from flightline.evaluate import recall_at_alarm_rate
+
+    normal = pd.DataFrame(
+        {
+            "event": "none",
+            "ops_normal": True,
+            "inflight_event": False,
+            "peak": np.arange(100.0),
+            "peak_in_window": np.nan,
+        }
+    )
+    events = pd.DataFrame(
+        {
+            "event": "gps_spoof",
+            "ops_normal": True,
+            "inflight_event": True,
+            "peak": 0.0,
+            "peak_in_window": [99.5, 97.5, 50.0, np.nan],
+        }
+    )
+    t = pd.concat([normal, events], ignore_index=True)
+    # 0 % alarms: level sits at the highest normal peak (99), only 99.5 clears it
+    assert recall_at_alarm_rate(t, 0.0) == 0.25
+    # 2 % = two normal sorties may alarm, level drops to 97: 99.5 and 97.5 clear it
+    assert recall_at_alarm_rate(t, 0.02) == 0.5
+    # sorties flown on worn parts are not normal sorties for this count
+    worn = t.copy()
+    worn.loc[[98, 99], "ops_normal"] = False
+    assert recall_at_alarm_rate(worn, 0.0) == 0.5
+
+
+def test_as_shipped_limits_skip_calibration(small_features):
+    feat, _ = small_features
+    det = ThresholdDetector(as_shipped=True)
+    assert det.name == "Default limits, as shipped"
+    det.calibrate(feat, set(feat.flight_id), budget=0.02)
+    assert (det.scale_ == 1.0).all()
+    tuned = ThresholdDetector(tuned=True).calibrate(feat, set(feat.flight_id), budget=0.02)
+    assert not (tuned.scale_ == 1.0).all()

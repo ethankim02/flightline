@@ -17,15 +17,24 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .detectors import AutoencoderDetector, IsolationForestDetector, NBMCusumDetector, ThresholdDetector
+from .detectors import (
+    AutoencoderDetector,
+    HybridDetector,
+    IsolationForestDetector,
+    NBMCusumDetector,
+    ThresholdDetector,
+)
 from .evaluate import (
     DETECTION_STATS,
+    END_OF_LIFE,
     calibrate_threshold,
     cluster_bootstrap,
     evaluate_detections,
     normal_flights,
+    normal_sorties,
     operating_curve,
     persistent_score,
+    recall_at_alarm_rate,
     split_airframes,
     summarise,
     training_rows,
@@ -75,6 +84,7 @@ DASHBOARD_COLS = [
 
 def make_detectors(seed: int):
     return [
+        ThresholdDetector(as_shipped=True),
         ThresholdDetector(),
         ThresholdDetector(tuned=True),
         IsolationForestDetector(seed=seed),
@@ -102,15 +112,19 @@ def run_detector(det, feat, flights, sp, seed: int):
     det.fit(train)
     if isinstance(det, NBMCusumDetector):
         det.calibrate(calib, calib_normal)
-    if isinstance(det, ThresholdDetector):
+    if isinstance(det, (ThresholdDetector, HybridDetector)):
         det.calibrate(calib, calib_normal, TARGET_FALSE_ALARM)
-    pc = persistent_score(det.score(calib), calib.flight_id)
-    thr = calibrate_threshold(pc, calib.flight_id, calib_normal, TARGET_FALSE_ALARM)
-    thr_strict = calibrate_threshold(pc, calib.flight_id, calib_normal, STRICT_FALSE_ALARM)
+    if getattr(det, "as_shipped", False):
+        thr = thr_strict = 1.0
+    else:
+        pc = persistent_score(det.score(calib), calib.flight_id)
+        thr = calibrate_threshold(pc, calib.flight_id, calib_normal, TARGET_FALSE_ALARM)
+        thr_strict = calibrate_threshold(pc, calib.flight_id, calib_normal, STRICT_FALSE_ALARM)
     pt = persistent_score(det.score(test), test.flight_id)
     explain = det.explain(test)
-    out = evaluate_detections(pt, test, flights, thr, explain)
-    strict = evaluate_detections(pt, test, flights, thr_strict)
+    test_normal = normal_flights(flights, sp.test)
+    out = evaluate_detections(pt, test, flights, thr, explain, normal_ids=test_normal)
+    strict = evaluate_detections(pt, test, flights, thr_strict, normal_ids=test_normal)
     out["detected_strict"] = strict.detected.to_numpy()
     out["any_alarm_strict"] = strict.any_alarm.to_numpy()
     out["seed"] = seed
@@ -131,7 +145,7 @@ def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool
         summ = summarise(out)
         summ["threshold"] = extra["threshold"]
         detection[det.name] = summ
-        curves.append(operating_curve(extra["pscore"], extra["test"], flights).assign(detector=det.name))
+        curves.append(operating_curve(out).assign(detector=det.name))
         per_flight.append(out.assign(detector=det.name))
         scores[det.name] = (extra["pscore"], extra["threshold"])
         log(
@@ -140,6 +154,8 @@ def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool
         )
         if isinstance(det, NBMCusumDetector):
             nbm = det
+        if det.name == "Tuned limits":
+            tuned = det
     test = extra["test"]
 
     # --- prognostics ----------------------------------------------------------
@@ -184,13 +200,15 @@ def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool
         nb_scores = nbm.channel_scores(test)
         dash["nbm_score"] = scores["NBM + CUSUM"][0]
         dash["nbm_channel"] = nb_scores.idxmax(axis=1).to_numpy()
-        dash["limits_score"] = scores["Autopilot limits"][0]
+        dash["limits_score"] = scores["Tuned limits"][0]
         for c in dash.select_dtypes("float64").columns:
             dash[c] = dash[c].astype("float32")
         dash.to_parquet(out_dir / "dashboard_telemetry.parquet", index=False, compression="zstd")
         thresholds = {
             "nbm_threshold": scores["NBM + CUSUM"][1],
-            "limits_threshold": scores["Autopilot limits"][1],
+            "limits_threshold": scores["Tuned limits"][1],
+            # GPS test ratio at which the tuned GPS rule alone reaches the alarm level
+            "limits_gps_level": float(0.8 * tuned.scale_["gps_innov_ratio"] * scores["Tuned limits"][1]),
         }
         (out_dir / "thresholds.json").write_text(json.dumps(thresholds, indent=2))
     result = {
@@ -237,17 +255,29 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
         s = summarise(t)
         for k, fn in DETECTION_STATS.items():
             s[f"{k}_ci"] = cluster_bootstrap(t, fn, n_boot=n_boot)
+        # Every sortie without an in-flight fault, once the maintenance policy
+        # has pulled the parts it flagged (flights on a removed part are dropped).
         kept = t[(t.event == "none") & ~t.flown_on_removed_part]
-        s["normal_alarm_rate_with_maintenance"] = float(kept.any_alarm.mean())
-        s["normal_alarm_rate_with_maintenance_ci"] = cluster_bootstrap(
-            t[~t.flown_on_removed_part], DETECTION_STATS["normal_alarm_rate"], n_boot=n_boot
+        s["no_fault_alarm_rate_with_maintenance"] = float(kept.any_alarm.mean())
+        s["no_fault_alarm_rate_with_maintenance_ci"] = cluster_bootstrap(
+            kept, lambda x: x.any_alarm.mean(), n_boot=n_boot
         )
         s["degraded_alarm_rate_with_maintenance"] = float(kept[kept.condition == "degraded"].any_alarm.mean())
+        s["healthy_alarm_rate_ci"] = cluster_bootstrap(
+            t[(t.event == "none") & (t.condition == "healthy")], lambda x: x.any_alarm.mean(), n_boot=n_boot
+        )
         s["recall_strict"] = float(t[t.inflight_event].detected_strict.mean())
-        s["normal_alarm_rate_strict"] = float(t[t.event == "none"].any_alarm_strict.mean())
+        s["normal_alarm_rate_strict"] = float(normal_sorties(t).any_alarm_strict.mean())
         s["per_seed_normal_alarm_rate"] = [
-            float(g[g.event == "none"].any_alarm.mean()) for _, g in t.groupby("seed")
+            float(normal_sorties(g).any_alarm.mean()) for _, g in t.groupby("seed")
         ]
+        s["recall_at_alarm_rate"] = {}
+        for rate in (0.005, 0.02, 0.05, 0.10):
+            s["recall_at_alarm_rate"][str(rate)] = {
+                "recall": recall_at_alarm_rate(t, rate),
+                "ci": cluster_bootstrap(t, lambda x, r=rate: recall_at_alarm_rate(x, r), n_boot=n_boot // 4),
+                "per_seed": [recall_at_alarm_rate(g, rate) for _, g in t.groupby("seed")],
+            }
         agg["detection"][name] = s
 
     cost = pd.concat([r["_per_airframe_cost"] for r in results], ignore_index=True)
@@ -284,6 +314,18 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
         lambda t: 100 * (t.fixed_interval.sum() - t.condition_based.sum()) / t.n_flights.sum(),
         n_boot=n_boot,
     )
+    fx = agg["prognostics"]["fixed_interval"]
+    fx["swaps"] = int(cost[cost.policy == "fixed_interval"].swaps.sum())
+    fx["healthy_swaps"] = int(cost[cost.policy == "fixed_interval"].healthy_swaps.sum())
+
+    # Do the two layers miss the same end-of-life failures?
+    caught_on_ground = set(zip(leads.seed, leads.flight_id.where(leads.prevented.astype(bool))))
+    for name, t in det.groupby("detector", sort=False):
+        eol = t[t.event.isin(END_OF_LIFE)]
+        ground = [(sd, f) in caught_on_ground for sd, f in zip(eol.seed, eol.flight_id)]
+        agg["detection"][name]["end_of_life_missed_by_both"] = int(
+            (~eol.detected.to_numpy() & ~np.array(ground)).sum()
+        )
     agg["fixed_intervals"] = [r["fixed_intervals"] for r in results]
     return agg
 
