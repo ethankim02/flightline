@@ -34,9 +34,16 @@ COLOR = {
     "Tuned limits": "#f47230",
     "Autoencoder": "#00b894",
     "Isolation Forest": "#f2a600",
-    "Autopilot limits": "#8c8c8c",
+    "Default limits, rescaled": "#8c8c8c",
+    "Default limits, as shipped": "#bdbdbd",
 }
-ORDER = ["NBM + CUSUM", "Tuned limits", "Autoencoder", "Autopilot limits", "Isolation Forest"]
+ORDER = [
+    "Tuned limits",
+    "NBM + CUSUM",
+    "Autoencoder",
+    "Isolation Forest",
+    "Default limits, rescaled",
+]
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 EVENT_LABEL = {
     "prop_damage": "Prop damage",
@@ -80,24 +87,25 @@ def dashboard_run() -> Path:
 
 
 def operating_curves():
+    """Recall when every detector's alarm level is set to give the same share of
+    normal sorties with an alarm. Each seed's curve is a step function (one step
+    per normal sortie), so the mean is drawn as steps too."""
+    c = pd.concat([pd.read_csv(s / "operating_curves.csv") for s in seeds()])
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     for name in ORDER:
-        grid = np.linspace(0, 0.2, 201)
-        curves = []
-        for s in seeds():
-            c = pd.read_csv(s / "operating_curves.csv")
-            c = c[c.detector == name].sort_values("fa_rate")
-            # best recall achievable at or below each false-alarm rate
-            curves.append([c.recall[c.fa_rate <= g].max() if (c.fa_rate <= g).any() else 0 for g in grid])
-        ls = "--" if name == "Autopilot limits" else "-"
-        ax.plot(grid * 100, np.mean(curves, axis=0) * 100, lw=2, ls=ls, color=COLOR[name], label=name)
+        m = c[c.detector == name].groupby("fa_rate").recall.mean()
+        ls = "--" if name.startswith("Default") else "-"
+        # rescaling one shared level doesn't change the ranking, so the two
+        # default-limit rows have the same curve
+        label = "Default limits" if name.startswith("Default") else name
+        ax.step(m.index * 100, m * 100, where="post", lw=2, ls=ls, color=COLOR[name], label=label)
     ax.axvline(2, color=INK2, lw=1, ls="--")
-    ax.text(2.3, 50, "2 % budget", color=INK2, fontsize=9)
+    ax.text(2.3, 30, "2 % budget", color=INK2, fontsize=9)
     ax.set_xlim(0, 20)
     ax.set_ylim(0, 102)
     ax.set_xlabel("Normal sorties with at least one alarm (%)")
     ax.set_ylabel("In-flight faults caught before the aircraft is lost (%)")
-    ax.set_title(f"Detection vs. alarms on unseen airframes (mean of {len(seeds())} fleets)")
+    ax.set_title(f"Detection at equal alarm rates, unseen airframes (mean of {len(seeds())} fleets)")
     ax.legend(loc="lower right")
     fig.savefig(OUT / "operating_curves.png")
     plt.close(fig)
@@ -132,7 +140,9 @@ def delay_by_event():
     ax.set_xlim(0.4, 2500)
     ax.set_yticks(y, [EVENT_LABEL[e] for e in INFLIGHT_EVENTS])
     ax.invert_yaxis()
-    ax.set_xlabel("Seconds from fault onset to alarm (log scale, alarms under 0.5 s drawn at 0.5); black tick = median")
+    ax.set_xlabel(
+        "Seconds from fault onset to alarm (log scale, alarms under 0.5 s drawn at 0.5); black tick = median"
+    )
     ax.set_title("How fast each detector reacts, every in-flight fault on the test airframes")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=8, frameon=False)
     ax.grid(axis="y", visible=False)
@@ -145,35 +155,60 @@ def spoof_replay():
     tel = pd.read_parquet(s / "dashboard_telemetry.parquet")
     flights = pd.read_parquet(s / "flights.parquet").set_index("flight_id")
     thr = json.loads((s / "thresholds.json").read_text())
+
+    def first_alarm(d, col, level, f):
+        end = f.failure_s if f.failure_s == f.failure_s else np.inf
+        t = d.t_s[(d[col] > level) & (d.t_s >= f.event_onset_s) & (d.t_s < end)]
+        return t.iloc[0] if len(t) else None
+
+    # Every spoofing sortie either detector caught, ordered by how much earlier
+    # the model was (a rule that never alarmed counts as last). Draw the middle
+    # one, not the best one.
     cases = []
     for fid in tel.flight_id.unique():
         f = flights.loc[fid]
         if f.event != "gps_spoof":
             continue
         d = tel[tel.flight_id == fid]
-        a = d.t_s[d.nbm_score > thr["nbm_threshold"]]
-        b = d.t_s[d.limits_score > thr["limits_threshold"]]
-        if len(a) and len(b):
-            cases.append((b.iloc[0] - a.iloc[0], fid))
+        a = first_alarm(d, "nbm_score", thr["nbm_threshold"], f)
+        b = first_alarm(d, "limits_score", thr["limits_threshold"], f)
+        if a is None and b is None:
+            continue
+        gap = (np.inf if b is None else b) - (np.inf if a is None else a)
+        cases.append((-np.inf if a is None else gap, fid))
     if not cases:
         return
-    # the median case, not the best one
     cases.sort()
     fid = cases[len(cases) // 2][1]
     d = tel[tel.flight_id == fid]
     f = flights.loc[fid]
-    t_model = d.t_s[d.nbm_score > thr["nbm_threshold"]].iloc[0]
-    t_limit = d.t_s[d.limits_score > thr["limits_threshold"]].iloc[0]
+    t_model = first_alarm(d, "nbm_score", thr["nbm_threshold"], f)
+    t_limit = first_alarm(d, "limits_score", thr["limits_threshold"], f)
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True, gridspec_kw={"height_ratios": [1, 1]})
     ax = axes[0]
     ax.plot(d.t_s, d.gps_innov_ratio, color=INK, lw=1.5)
-    ax.axhline(0.8, color=COLOR["Autopilot limits"], lw=1, ls="--")
-    ax.text(d.t_s.iloc[0] + 5, 0.84, "autopilot limit (EKF test ratio 0.8)", color=INK2, fontsize=8)
-    ax.set_ylabel("GPS innovation\ntest ratio")
-    gain = t_limit - t_model
-    ax.set_title(
-        f"GPS spoofing on {fid} (middle of {len(cases)} cases in one fleet): model alarm {gain:.0f} s before the limit"
+    level = thr["limits_gps_level"]
+    ax.axhline(level, color=COLOR["Tuned limits"], lw=1, ls="--")
+    ax.text(
+        d.t_s.iloc[0] + 5,
+        level * 0.95,
+        f"tuned GPS rule (test ratio {level:.2f}, held 2 s)",
+        color=INK2,
+        fontsize=8,
+        va="top",
     )
+    ax.axhline(0.8, color=COLOR["Default limits, rescaled"], lw=1, ls=":")
+    ax.text(d.t_s.iloc[0] + 5, 0.8 * 0.9, "PX4 warning level 0.8", color=INK2, fontsize=8, va="top")
+    ax.set_ylabel("GPS innovation\ntest ratio")
+    if t_model is None:
+        what = "the rules alarmed, the model did not"
+    elif t_limit is None:
+        what = "the model alarmed, the rules did not"
+    else:
+        gain = t_limit - t_model
+        what = f"model alarm {abs(gain):.0f} s {'before' if gain >= 0 else 'after'} the rules"
+    pick = "only one" if len(cases) == 1 else f"middle of {len(cases)}"
+    ax.set_title(f"GPS spoofing on {fid} ({pick} caught in this fleet): {what}", fontsize=10, pad=10)
     ax = axes[1]
     ax.plot(d.t_s, d.nbm_score, color=COLOR["NBM + CUSUM"], lw=1.5)
     ax.axhline(thr["nbm_threshold"], color=COLOR["NBM + CUSUM"], lw=1, ls="--")
@@ -181,12 +216,18 @@ def spoof_replay():
     ax.set_xlabel("Time since take-off (s)")
     for a in axes:
         a.axvline(f.event_onset_s, color=INK2, lw=1)
-        a.axvline(t_model, color=COLOR["NBM + CUSUM"], lw=1.5)
-        a.axvline(t_limit, color=COLOR["Autopilot limits"], lw=1.5)
+        if t_model is not None:
+            a.axvline(t_model, color=COLOR["NBM + CUSUM"], lw=1.5)
+        if t_limit is not None:
+            a.axvline(t_limit, color=COLOR["Tuned limits"], lw=1.5)
     top = axes[0].get_ylim()[1]
-    axes[0].text(f.event_onset_s, top, " spoofing starts", color=INK2, fontsize=8, va="top")
-    axes[1].text(t_model, axes[1].get_ylim()[1], " model alarm", color=INK, fontsize=8, va="top")
-    axes[1].text(t_limit, axes[1].get_ylim()[1] * 0.75, " limit alarm", color=INK, fontsize=8, va="top")
+    axes[0].text(
+        f.event_onset_s, top * 0.45, "spoofing starts ", color=INK2, fontsize=8, va="top", ha="right"
+    )
+    if t_model is not None:
+        axes[1].text(t_model, axes[1].get_ylim()[1], " model alarm", color=INK, fontsize=8, va="top")
+    if t_limit is not None:
+        axes[1].text(t_limit, axes[1].get_ylim()[1] * 0.75, " rule alarm", color=INK, fontsize=8, va="top")
     fig.savefig(OUT / "gps_spoof_replay.png")
     plt.close(fig)
 
@@ -230,7 +271,14 @@ def motor_health():
     ax.axvline(row.first_flag_flight, color=INK2, lw=1)
     ax.text(row.first_flag_flight + 0.3, ax.get_ylim()[1] * 0.92, "work order raised", fontsize=8, color=INK2)
     ax.axvline(row.failure_flight, color=INK, lw=1.5)
-    ax.text(row.failure_flight - 0.3, ax.get_ylim()[1] * 0.50, "would have failed", fontsize=8, color=INK, ha="right")
+    ax.text(
+        row.failure_flight - 0.3,
+        ax.get_ylim()[1] * 0.50,
+        "would have failed",
+        fontsize=8,
+        color=INK,
+        ha="right",
+    )
     ax.set_xlabel("Sortie index (0 = first sortie)")
     ax.set_ylabel("Motor health indicator")
     ax.set_title(
