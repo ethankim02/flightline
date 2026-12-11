@@ -9,10 +9,14 @@ PX4 topics used:
     battery_status          voltage_v, current_a
     actuator_motors         control[0..3], already 0..1 (PX4 v1.13+, preferred)
     actuator_outputs        output[0..3], PWM (1000-2000 us) or DShot (0-1999),
-                            used when actuator_motors is missing
+                            used when actuator_motors is missing; the protocol
+                            comes from the PWM_*_TIM* / DSHOT_CONFIG parameters
     vehicle_local_position  vx, vy, vz
     vehicle_attitude_setpoint / vehicle_attitude  for attitude tracking error
-    sensor_combined         accelerometer_m_s2[0..2]  -> vibration metric
+                            (roll_body/pitch_body, or q_d on newer firmware)
+    vehicle_imu_status      accel_vibration_metric (preferred vibration channel)
+    sensor_combined         accelerometer_m_s2[0..2] -> vibration, when the
+                            log has no vehicle_imu_status
     vehicle_gps_position    satellites_used, hdop, eph (sensor_gps as fallback)
     estimator_status        pos_test_ratio (EKF2 horizontal position test ratio)
     estimator_innovation_test_ratios  gps_hpos[0..1], used when estimator_status
@@ -57,13 +61,40 @@ PWM_RANGE = (1000.0, 2000.0)
 DSHOT_RANGE = (0.0, 1999.0)
 
 
-def output_range(values: np.ndarray) -> tuple[float, float]:
-    """Guess PWM vs DShot from the values seen while the motors are spinning.
+DSHOT_TIMER_VALUES = {-5, -4, -3, -2}  # PWM_MAIN_TIMx: DShot150/300/600/1200
 
-    PWM outputs sit around 1000-2000 us; DShot outputs in PX4 are 0-1999 and
-    commonly read a few hundred in hover. Disarmed samples (0 or the PWM
-    disarmed value) are ignored.
+
+def output_protocol(params: dict | None) -> str | None:
+    """"dshot", "pwm" or None (unknown) from the log's parameters.
+
+    PX4 v1.14+ sets the protocol per timer group (PWM_MAIN_TIMx / PWM_AUX_TIMx,
+    negative values for DShot); older firmware has DSHOT_CONFIG.
     """
+    if not params:
+        return None
+    timers = [v for k, v in params.items() if k.startswith(("PWM_MAIN_TIM", "PWM_AUX_TIM"))]
+    if any(int(v) in DSHOT_TIMER_VALUES for v in timers):
+        return "dshot"
+    if params.get("DSHOT_CONFIG", 0):
+        return "dshot"
+    if timers or "DSHOT_CONFIG" in params:
+        return "pwm"
+    return None
+
+
+def output_range(values: np.ndarray, params: dict | None = None) -> tuple[float, float]:
+    """Output range from the configured protocol, or a guess from the values.
+
+    The guess is a fallback for logs without the parameters: PWM outputs sit
+    around 1000-2000 us, DShot outputs are 0-1999. A heavy DShot airframe can
+    hover above 1000, which is why the parameters come first. Disarmed samples
+    (0) are ignored.
+    """
+    proto = output_protocol(params)
+    if proto == "dshot":
+        return DSHOT_RANGE
+    if proto == "pwm":
+        return PWM_RANGE
     v = values[np.isfinite(values) & (values > 0)]
     if len(v) and np.quantile(v, 0.05) >= 800:
         return PWM_RANGE
@@ -82,7 +113,7 @@ def _vibration(accel: pd.DataFrame, window_s: float = 0.5) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def topics_to_frame(topics: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def topics_to_frame(topics: dict[str, pd.DataFrame], params: dict | None = None) -> pd.DataFrame:
     """Merge PX4 topic tables (indexed by time in seconds) onto a 2 Hz grid."""
     t_end = max(df.index.max() for df in topics.values() if len(df))
     t_start = min(df.index.min() for df in topics.values() if len(df))
@@ -97,7 +128,7 @@ def topics_to_frame(topics: dict[str, pd.DataFrame]) -> pd.DataFrame:
     lo, hi = PWM_RANGE
     if outputs is not None and "output[0]" in outputs:
         lo, hi = output_range(
-            outputs[[f"output[{j}]" for j in range(4) if f"output[{j}]" in outputs]].to_numpy()
+            outputs[[f"output[{j}]" for j in range(4) if f"output[{j}]" in outputs]].to_numpy(), params
         )
     motors = topics.get("actuator_motors")
     for col, (topic, field, transform) in TOPIC_MAP.items():
@@ -129,6 +160,10 @@ def topics_to_frame(topics: dict[str, pd.DataFrame]) -> pd.DataFrame:
     out["tilt_deg"] = np.nan
 
     att, sp = topics.get("vehicle_attitude"), topics.get("vehicle_attitude_setpoint")
+    if sp is not None and "roll_body" not in sp and "q_d[0]" in sp:
+        # newer firmware only logs the setpoint quaternion
+        sp = sp.copy()
+        sp["roll_body"], sp["pitch_body"] = _quat_to_euler(sp["q_d[0]"], sp["q_d[1]"], sp["q_d[2]"], sp["q_d[3]"])
     if (
         att is not None
         and sp is not None
@@ -141,8 +176,14 @@ def topics_to_frame(topics: dict[str, pd.DataFrame]) -> pd.DataFrame:
         out["roll_err_deg"] = np.nan
         out["pitch_err_deg"] = np.nan
 
+    imu = topics.get("vehicle_imu_status")
     acc = topics.get("sensor_combined")
-    if acc is not None:
+    if imu is not None and "accel_vibration_metric" in imu:
+        # PX4's own vibration metric is one number, not one per axis
+        vib = resample(imu["accel_vibration_metric"])
+        for c in ("vibe_x", "vibe_y", "vibe_z"):
+            out[c] = vib
+    elif acc is not None:
         acc = acc.copy()
         acc.index = pd.to_timedelta(acc.index, unit="s")
         vib = _vibration(acc)
@@ -188,7 +229,8 @@ def load_ulog(path: str, airframe_id: str = "unknown", flight_id: str | None = N
     if "vehicle_gps_position" not in topics and "sensor_gps" in topics:
         topics["vehicle_gps_position"] = topics["sensor_gps"]
     add_gps_test_ratio(topics)
-    tel = topics_to_frame(topics)
+    params = dict(getattr(ulog, "initial_parameters", {}) or {})
+    tel = topics_to_frame(topics, params)
     tel.insert(0, "flight_id", flight_id or Path(path).stem)
     tel.insert(0, "airframe_id", airframe_id)
     return tel

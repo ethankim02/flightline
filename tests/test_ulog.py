@@ -78,3 +78,34 @@ def test_gps_test_ratio_from_innovation_topic_takes_the_worse_axis():
     add_gps_test_ratio(topics)
     df = topics_to_frame(topics)
     assert abs(df.gps_innov_ratio.median() - 0.7) < 1e-9
+
+
+def test_dshot_from_parameters_even_when_values_look_like_pwm():
+    topics = _topics()
+    topics["actuator_outputs"] = topics["actuator_outputs"] * 0 + 1150.0  # heavy airframe hovering
+    df = topics_to_frame(topics, params={"PWM_MAIN_TIM0": -4})  # DShot300
+    assert abs(df.motor1_cmd.median() - 1150 / 1999) < 1e-6
+    df = topics_to_frame(topics, params={"PWM_MAIN_TIM0": 400})  # 400 Hz PWM
+    assert abs(df.motor1_cmd.median() - 0.15) < 1e-6
+
+
+def test_px4_vibration_metric_preferred_over_raw_accel():
+    topics = _topics()
+    idx = topics["battery_status"].index
+    topics["vehicle_imu_status"] = pd.DataFrame({"accel_vibration_metric": np.full(len(idx), 4.2)}, index=idx)
+    df = topics_to_frame(topics)
+    assert abs(df.vibe_z.median() - 4.2) < 1e-9
+
+
+def test_attitude_error_from_setpoint_quaternion():
+    topics = _topics()
+    idx = topics["battery_status"].index
+    n = len(idx)
+    topics["vehicle_attitude"] = pd.DataFrame({"roll": np.full(n, 0.1), "pitch": np.zeros(n)}, index=idx)
+    half = 0.05  # setpoint: roll of 0.1 rad as a quaternion
+    topics["vehicle_attitude_setpoint"] = pd.DataFrame(
+        {"q_d[0]": np.full(n, np.cos(half)), "q_d[1]": np.full(n, np.sin(half)), "q_d[2]": 0.0, "q_d[3]": 0.0},
+        index=idx,
+    )
+    df = topics_to_frame(topics)
+    assert df.roll_err_deg.abs().max() < 1e-6
