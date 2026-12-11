@@ -1,187 +1,465 @@
 {
   "aggregate": {
     "seeds": [
-      7,
-      11,
-      23,
-      42,
-      101,
-      2024
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006
     ],
     "detection": {
-      "Autopilot limits": {
-        "normal_sorties": 2033,
-        "normal_alarm_rate": 0.019675356615838663,
-        "healthy_alarm_rate": 0.00663716814159292,
-        "degraded_alarm_rate": 0.12444444444444444,
-        "alarms_per_100h": 14.419459060001472,
-        "events": 99,
-        "recall": 0.5050505050505051,
-        "failure_events": 36,
-        "recall_failure_events": 0.7777777777777778,
-        "alarm_after_failure_only": 8,
-        "median_delay_s": 39.1604611881357,
-        "median_lead_s": 12.5,
-        "subsystem_accuracy": 1.0,
+      "Default limits, as shipped": {
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.058524173027989825,
+        "no_fault_alarm_rate": 0.08512720156555773,
+        "healthy_alarm_rate": 0.06430517711171663,
+        "degraded_alarm_rate": 0.2679425837320574,
+        "alarms_per_100h": 42.802006473286546,
+        "events": 89,
+        "recall": 0.7415730337078652,
+        "failure_events": 31,
+        "recall_failure_events": 0.967741935483871,
+        "alarm_after_failure_only": 1,
+        "median_delay_s": 32.869594953705715,
+        "median_lead_s": 17.25,
+        "subsystem_accuracy": 0.9696969696969697,
         "motor_accuracy": NaN,
-        "end_of_life_failures": 28,
-        "end_of_life_warned": 0.6785714285714286,
-        "end_of_life_median_lead_s": 160.0,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 1.0,
+        "end_of_life_median_lead_s": 181.5,
         "precision_at_prevalence": {
-          "0.005": 0.11425327923209208,
-          "0.02": 0.343772193851669
+          "0.005": 0.05986277120918736,
+          "0.02": 0.20546415189993741
         },
         "by_event": {
           "esc_desync": {
-            "n": 11,
-            "recall": 0.09090909090909091,
-            "median_delay_s": 42.814958159588116
+            "n": 12,
+            "recall": 0.6666666666666666,
+            "median_delay_s": 93.21333599644882
           },
           "gps_jam": {
             "n": 21,
-            "recall": 0.7142857142857143,
-            "median_delay_s": 29.74991957187808
+            "recall": 1.0,
+            "median_delay_s": 28.961194190936453
           },
           "gps_spoof": {
-            "n": 39,
-            "recall": 0.717948717948718,
-            "median_delay_s": 46.88149871825257
+            "n": 29,
+            "recall": 0.896551724137931,
+            "median_delay_s": 39.57178010679381
           },
           "prop_damage": {
-            "n": 28,
-            "recall": 0.21428571428571427,
-            "median_delay_s": 3.7174279643820682
+            "n": 27,
+            "recall": 0.4074074074074074,
+            "median_delay_s": 3.951828524109658
           }
         },
         "recall_ci": [
-          0.3968221172766627,
-          0.6235294117647059
+          0.6526201372997712,
+          0.8369628412537917
         ],
         "normal_alarm_rate_ci": [
-          0.011335354251584422,
-          0.029050086952725367
+          0.04424736215112321,
+          0.07421508467615297
         ],
         "median_delay_s_ci": [
-          35.351782439365856,
-          42.814958159588116
+          29.773355868471953,
+          36.176638046598455
         ],
-        "normal_alarm_rate_with_maintenance": 0.006423982869379015,
-        "normal_alarm_rate_with_maintenance_ci": [
-          0.0031712054760556583,
-          0.010101144422952934
+        "no_fault_alarm_rate_with_maintenance": 0.06542553191489361,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.0499211347791393,
+          0.08360114345896336
+        ],
+        "degraded_alarm_rate_with_maintenance": 0.1111111111111111,
+        "healthy_alarm_rate_ci": [
+          0.048508683893564226,
+          0.08282741395376926
+        ],
+        "recall_strict": 0.7415730337078652,
+        "normal_alarm_rate_strict": 0.058524173027989825,
+        "per_seed_normal_alarm_rate": [
+          0.053156146179401995,
+          0.07719298245614035,
+          0.046218487394957986,
+          0.043137254901960784,
+          0.032407407407407406,
+          0.09025270758122744
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.704755538579068,
+            "ci": [
+              0.5781531060313956,
+              0.8157993807426352
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.8571428571428571,
+              0.6470588235294118,
+              0.75,
+              0.6470588235294118
+            ]
+          },
+          "0.02": {
+            "recall": 0.7347975553857907,
+            "ci": [
+              0.6220291562285097,
+              0.8317323481116584
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.9285714285714286,
+              0.7058823529411765,
+              0.8,
+              0.6470588235294118
+            ]
+          },
+          "0.05": {
+            "recall": 0.7347975553857907,
+            "ci": [
+              0.633886917928133,
+              0.8485510366826156
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.9285714285714286,
+              0.7058823529411765,
+              0.8,
+              0.6470588235294118
+            ]
+          },
+          "0.1": {
+            "recall": 0.7960275019098549,
+            "ci": [
+              0.6848919136419136,
+              0.8825744304551231
+            ],
+            "per_seed": [
+              0.8181818181818182,
+              0.7,
+              0.9285714285714286,
+              0.8823529411764706,
+              0.8,
+              0.6470588235294118
+            ]
+          }
+        },
+        "end_of_life_missed_by_both": 0
+      },
+      "Default limits, rescaled": {
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.005089058524173028,
+        "no_fault_alarm_rate": 0.020058708414872797,
+        "healthy_alarm_rate": 0.005994550408719346,
+        "degraded_alarm_rate": 0.14354066985645933,
+        "alarms_per_100h": 3.7219136063727434,
+        "events": 89,
+        "recall": 0.6067415730337079,
+        "failure_events": 31,
+        "recall_failure_events": 0.8064516129032258,
+        "alarm_after_failure_only": 5,
+        "median_delay_s": 38.380218027297374,
+        "median_lead_s": 12.5,
+        "subsystem_accuracy": 0.9814814814814815,
+        "motor_accuracy": NaN,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 0.8518518518518519,
+        "end_of_life_median_lead_s": 172.5,
+        "precision_at_prevalence": {
+          "0.005": 0.3746557446508015,
+          "0.02": 0.7087229495057441
+        },
+        "by_event": {
+          "esc_desync": {
+            "n": 12,
+            "recall": 0.16666666666666666,
+            "median_delay_s": 107.30100732705998
+          },
+          "gps_jam": {
+            "n": 21,
+            "recall": 0.9523809523809523,
+            "median_delay_s": 32.02378971059136
+          },
+          "gps_spoof": {
+            "n": 29,
+            "recall": 0.896551724137931,
+            "median_delay_s": 48.11912792881634
+          },
+          "prop_damage": {
+            "n": 27,
+            "recall": 0.2222222222222222,
+            "median_delay_s": 11.020429894130558
+          }
+        },
+        "recall_ci": [
+          0.5168539325842697,
+          0.7073170731707317
+        ],
+        "normal_alarm_rate_ci": [
+          0.0013568291056274865,
+          0.009487923501347839
+        ],
+        "median_delay_s_ci": [
+          35.06699496061812,
+          42.88857620519087
+        ],
+        "no_fault_alarm_rate_with_maintenance": 0.006382978723404255,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.0026468681113996097,
+          0.010853698253401519
+        ],
+        "degraded_alarm_rate_with_maintenance": 0.022222222222222223,
+        "healthy_alarm_rate_ci": [
+          0.002188153897874387,
+          0.01039401531129819
+        ],
+        "recall_strict": 0.2247191011235955,
+        "normal_alarm_rate_strict": 0.001272264631043257,
+        "per_seed_normal_alarm_rate": [
+          0.0033222591362126247,
+          0.007017543859649123,
+          0.0,
+          0.01568627450980392,
+          0.0,
+          0.0036101083032490976
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.704755538579068,
+            "ci": [
+              0.5781531060313956,
+              0.8157993807426352
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.8571428571428571,
+              0.6470588235294118,
+              0.75,
+              0.6470588235294118
+            ]
+          },
+          "0.02": {
+            "recall": 0.7347975553857907,
+            "ci": [
+              0.6220291562285097,
+              0.8317323481116584
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.9285714285714286,
+              0.7058823529411765,
+              0.8,
+              0.6470588235294118
+            ]
+          },
+          "0.05": {
+            "recall": 0.7347975553857907,
+            "ci": [
+              0.633886917928133,
+              0.8485510366826156
+            ],
+            "per_seed": [
+              0.7272727272727273,
+              0.6,
+              0.9285714285714286,
+              0.7058823529411765,
+              0.8,
+              0.6470588235294118
+            ]
+          },
+          "0.1": {
+            "recall": 0.7960275019098549,
+            "ci": [
+              0.6848919136419136,
+              0.8825744304551231
+            ],
+            "per_seed": [
+              0.8181818181818182,
+              0.7,
+              0.9285714285714286,
+              0.8823529411764706,
+              0.8,
+              0.6470588235294118
+            ]
+          }
+        },
+        "end_of_life_missed_by_both": 3
+      },
+      "Tuned limits": {
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.0019083969465648854,
+        "no_fault_alarm_rate": 0.036203522504892366,
+        "healthy_alarm_rate": 0.0005449591280653951,
+        "degraded_alarm_rate": 0.3492822966507177,
+        "alarms_per_100h": 1.3957176023897788,
+        "events": 89,
+        "recall": 0.5842696629213483,
+        "failure_events": 31,
+        "recall_failure_events": 0.6129032258064516,
+        "alarm_after_failure_only": 9,
+        "median_delay_s": 34.52975400938004,
+        "median_lead_s": 2.0,
+        "subsystem_accuracy": 1.0,
+        "motor_accuracy": NaN,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 0.5925925925925926,
+        "end_of_life_median_lead_s": 255.5,
+        "precision_at_prevalence": {
+          "0.005": 0.606063302119709,
+          "0.02": 0.8620329652946945
+        },
+        "by_event": {
+          "esc_desync": {
+            "n": 12,
+            "recall": 0.5833333333333334,
+            "median_delay_s": 132.77485497799654
+          },
+          "gps_jam": {
+            "n": 21,
+            "recall": 0.47619047619047616,
+            "median_delay_s": 37.22813290388254
+          },
+          "gps_spoof": {
+            "n": 29,
+            "recall": 0.4827586206896552,
+            "median_delay_s": 52.00251684852741
+          },
+          "prop_damage": {
+            "n": 27,
+            "recall": 0.7777777777777778,
+            "median_delay_s": 1.867371945501418
+          }
+        },
+        "recall_ci": [
+          0.45451902748414374,
+          0.7075507982583453
+        ],
+        "normal_alarm_rate_ci": [
+          0.0,
+          0.005073003743534115
+        ],
+        "median_delay_s_ci": [
+          13.315668131557686,
+          47.24388409082965
+        ],
+        "no_fault_alarm_rate_with_maintenance": 0.0005319148936170213,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.0,
+          0.0016295491580662683
         ],
         "degraded_alarm_rate_with_maintenance": 0.0,
-        "recall_strict": 0.2222222222222222,
+        "healthy_alarm_rate_ci": [
+          0.0,
+          0.0016741071428571428
+        ],
+        "recall_strict": 0.07865168539325842,
         "normal_alarm_rate_strict": 0.0,
         "per_seed_normal_alarm_rate": [
           0.0,
+          0.010526315789473684,
           0.0,
-          0.02064896755162242,
-          0.02046783625730994,
-          0.020588235294117647,
-          0.05688622754491018
-        ]
-      },
-      "Tuned limits": {
-        "normal_sorties": 2033,
-        "normal_alarm_rate": 0.06443679291687161,
-        "healthy_alarm_rate": 0.017146017699115043,
-        "degraded_alarm_rate": 0.4444444444444444,
-        "alarms_per_100h": 47.22372842150482,
-        "events": 99,
-        "recall": 0.7676767676767676,
-        "failure_events": 36,
-        "recall_failure_events": 1.0,
-        "alarm_after_failure_only": 0,
-        "median_delay_s": 27.91928660342475,
-        "median_lead_s": 28.75,
-        "subsystem_accuracy": 0.9736842105263158,
-        "motor_accuracy": NaN,
-        "end_of_life_failures": 28,
-        "end_of_life_warned": 0.8571428571428571,
-        "end_of_life_median_lead_s": 157.25,
-        "precision_at_prevalence": {
-          "0.005": 0.05648586884477574,
-          "0.02": 0.1955824701356601
-        },
-        "by_event": {
-          "esc_desync": {
-            "n": 11,
-            "recall": 0.8181818181818182,
-            "median_delay_s": 107.96459955844426
+          0.0,
+          0.0,
+          0.0
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.9253501400560223,
+            "ci": [
+              0.8356174061504944,
+              0.9764119302683132
+            ],
+            "per_seed": [
+              1.0,
+              0.9,
+              0.9285714285714286,
+              0.9411764705882353,
+              0.9,
+              0.8823529411764706
+            ]
           },
-          "gps_jam": {
-            "n": 21,
-            "recall": 0.6190476190476191,
-            "median_delay_s": 30.52272524444163
+          "0.02": {
+            "recall": 0.9253501400560223,
+            "ci": [
+              0.8397797088532383,
+              0.9788206585081585
+            ],
+            "per_seed": [
+              1.0,
+              0.9,
+              0.9285714285714286,
+              0.9411764705882353,
+              0.9,
+              0.8823529411764706
+            ]
           },
-          "gps_spoof": {
-            "n": 39,
-            "recall": 0.8717948717948718,
-            "median_delay_s": 30.623074326586902
+          "0.05": {
+            "recall": 0.942016806722689,
+            "ci": [
+              0.8483964646464646,
+              0.9848340765007432
+            ],
+            "per_seed": [
+              1.0,
+              0.9,
+              0.9285714285714286,
+              0.9411764705882353,
+              1.0,
+              0.8823529411764706
+            ]
           },
-          "prop_damage": {
-            "n": 28,
-            "recall": 0.7142857142857143,
-            "median_delay_s": 1.9124087387770885
+          "0.1": {
+            "recall": 0.942016806722689,
+            "ci": [
+              0.8550243737743738,
+              0.9859226190476191
+            ],
+            "per_seed": [
+              1.0,
+              0.9,
+              0.9285714285714286,
+              0.9411764705882353,
+              1.0,
+              0.8823529411764706
+            ]
           }
         },
-        "recall_ci": [
-          0.6767676767676768,
-          0.8548566308243727
-        ],
-        "normal_alarm_rate_ci": [
-          0.044116736590624366,
-          0.08655339064409144
-        ],
-        "median_delay_s_ci": [
-          22.135508101877917,
-          35.155338744372244
-        ],
-        "normal_alarm_rate_with_maintenance": 0.01873661670235546,
-        "normal_alarm_rate_with_maintenance_ci": [
-          0.013290574754035564,
-          0.02449666739135247
-        ],
-        "degraded_alarm_rate_with_maintenance": 0.06557377049180328,
-        "recall_strict": 0.6060606060606061,
-        "normal_alarm_rate_strict": 0.03246433841613379,
-        "per_seed_normal_alarm_rate": [
-          0.10404624277456648,
-          0.0783132530120482,
-          0.04424778761061947,
-          0.06140350877192982,
-          0.03823529411764706,
-          0.059880239520958084
-        ]
+        "end_of_life_missed_by_both": 4
       },
       "Isolation Forest": {
-        "normal_sorties": 2033,
-        "normal_alarm_rate": 0.06935563207083129,
-        "healthy_alarm_rate": 0.02101769911504425,
-        "degraded_alarm_rate": 0.4577777777777778,
-        "alarms_per_100h": 50.82859318650519,
-        "events": 99,
-        "recall": 0.1111111111111111,
-        "failure_events": 36,
-        "recall_failure_events": 0.16666666666666666,
-        "alarm_after_failure_only": 0,
-        "median_delay_s": 106.08922768613502,
-        "median_lead_s": 20.0,
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.022264631043257,
+        "no_fault_alarm_rate": 0.05870841487279843,
+        "healthy_alarm_rate": 0.019618528610354225,
+        "degraded_alarm_rate": 0.4019138755980861,
+        "alarms_per_100h": 16.283372027880752,
+        "events": 89,
+        "recall": 0.11235955056179775,
+        "failure_events": 31,
+        "recall_failure_events": 0.1935483870967742,
+        "alarm_after_failure_only": 1,
+        "median_delay_s": 92.67908741270858,
+        "median_lead_s": 38.25,
         "subsystem_accuracy": NaN,
         "motor_accuracy": NaN,
-        "end_of_life_failures": 28,
-        "end_of_life_warned": 0.5357142857142857,
-        "end_of_life_median_lead_s": 207.0,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 0.5185185185185185,
+        "end_of_life_median_lead_s": 253.25,
         "precision_at_prevalence": {
-          "0.005": 0.007986203862290032,
-          "0.02": 0.031659762668576945
+          "0.005": 0.02473234162726851,
+          "0.02": 0.09337412016275133
         },
         "by_event": {
           "esc_desync": {
-            "n": 11,
-            "recall": 0.8181818181818182,
-            "median_delay_s": 106.08922768613502
+            "n": 12,
+            "recall": 0.75,
+            "median_delay_s": 90.95019763921886
           },
           "gps_jam": {
             "n": 21,
@@ -189,234 +467,439 @@
             "median_delay_s": NaN
           },
           "gps_spoof": {
-            "n": 39,
+            "n": 29,
             "recall": 0.0,
             "median_delay_s": NaN
           },
           "prop_damage": {
-            "n": 28,
-            "recall": 0.07142857142857142,
-            "median_delay_s": 209.37198791973185
+            "n": 27,
+            "recall": 0.037037037037037035,
+            "median_delay_s": 264.69866291902775
           }
         },
         "recall_ci": [
-          0.04597437519772224,
-          0.1834909193035012
+          0.05747126436781609,
+          0.17106203007518792
         ],
         "normal_alarm_rate_ci": [
-          0.04808518058842772,
-          0.09307130762361597
+          0.011756849880858464,
+          0.03522139925809989
         ],
         "median_delay_s_ci": [
-          58.71587505754283,
-          122.9976889415492
+          55.360698980124994,
+          117.83694391562062
         ],
-        "normal_alarm_rate_with_maintenance": 0.025160599571734475,
-        "normal_alarm_rate_with_maintenance_ci": [
-          0.01705748665311317,
-          0.033763614723284964
+        "no_fault_alarm_rate_with_maintenance": 0.022340425531914895,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.013662458546214071,
+          0.032641288752520016
         ],
-        "degraded_alarm_rate_with_maintenance": 0.14754098360655737,
-        "recall_strict": 0.08080808080808081,
-        "normal_alarm_rate_strict": 0.03344810624692573,
+        "degraded_alarm_rate_with_maintenance": 0.13333333333333333,
+        "healthy_alarm_rate_ci": [
+          0.011639904023624954,
+          0.028953632646984008
+        ],
+        "recall_strict": 0.0898876404494382,
+        "normal_alarm_rate_strict": 0.010178117048346057,
         "per_seed_normal_alarm_rate": [
-          0.07225433526011561,
-          0.06626506024096386,
-          0.06784660766961652,
-          0.043859649122807015,
-          0.06764705882352941,
-          0.09880239520958084
-        ]
+          0.059800664451827246,
+          0.0035087719298245615,
+          0.029411764705882353,
+          0.00784313725490196,
+          0.032407407407407406,
+          0.0
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.06631652661064426,
+            "ci": [
+              0.027855392156862745,
+              0.13426792531871865
+            ],
+            "per_seed": [
+              0.0,
+              0.0,
+              0.07142857142857142,
+              0.11764705882352941,
+              0.15,
+              0.058823529411764705
+            ]
+          },
+          "0.02": {
+            "recall": 0.09337280366692131,
+            "ci": [
+              0.04173076923076924,
+              0.16765452381794882
+            ],
+            "per_seed": [
+              0.09090909090909091,
+              0.0,
+              0.14285714285714285,
+              0.11764705882352941,
+              0.15,
+              0.058823529411764705
+            ]
+          },
+          "0.05": {
+            "recall": 0.10852431881843648,
+            "ci": [
+              0.0521426282051282,
+              0.1861798200792765
+            ],
+            "per_seed": [
+              0.18181818181818182,
+              0.0,
+              0.14285714285714285,
+              0.11764705882352941,
+              0.15,
+              0.058823529411764705
+            ]
+          },
+          "0.1": {
+            "recall": 0.11832824038706392,
+            "ci": [
+              0.056374737394957984,
+              0.19944473199907975
+            ],
+            "per_seed": [
+              0.18181818181818182,
+              0.0,
+              0.14285714285714285,
+              0.17647058823529413,
+              0.15,
+              0.058823529411764705
+            ]
+          }
+        },
+        "end_of_life_missed_by_both": 5
       },
       "Autoencoder": {
-        "normal_sorties": 2033,
-        "normal_alarm_rate": 0.07722577471716675,
-        "healthy_alarm_rate": 0.0038716814159292035,
-        "degraded_alarm_rate": 0.6666666666666666,
-        "alarms_per_100h": 56.596376810505774,
-        "events": 99,
-        "recall": 0.7171717171717171,
-        "failure_events": 36,
-        "recall_failure_events": 0.8611111111111112,
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.00826972010178117,
+        "no_fault_alarm_rate": 0.06653620352250489,
+        "healthy_alarm_rate": 0.0032697547683923707,
+        "degraded_alarm_rate": 0.6220095693779905,
+        "alarms_per_100h": 6.048109610355708,
+        "events": 89,
+        "recall": 0.550561797752809,
+        "failure_events": 31,
+        "recall_failure_events": 0.8709677419354839,
         "alarm_after_failure_only": 2,
-        "median_delay_s": 15.144445517681277,
-        "median_lead_s": 13.5,
+        "median_delay_s": 37.28944971315096,
+        "median_lead_s": 18.5,
         "subsystem_accuracy": NaN,
         "motor_accuracy": NaN,
-        "end_of_life_failures": 28,
-        "end_of_life_warned": 0.7857142857142857,
-        "end_of_life_median_lead_s": 195.0,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 0.7037037037037037,
+        "end_of_life_median_lead_s": 254.0,
         "precision_at_prevalence": {
-          "0.005": 0.044586087601161416,
-          "0.02": 0.15932777747116286
+          "0.005": 0.2506842494085026,
+          "0.02": 0.5760351777207768
         },
         "by_event": {
           "esc_desync": {
-            "n": 11,
+            "n": 12,
             "recall": 1.0,
-            "median_delay_s": 8.603447918007078
+            "median_delay_s": 16.75850111576208
+          },
+          "gps_jam": {
+            "n": 21,
+            "recall": 0.47619047619047616,
+            "median_delay_s": 20.64629850386109
+          },
+          "gps_spoof": {
+            "n": 29,
+            "recall": 0.6896551724137931,
+            "median_delay_s": 47.531401235897405
+          },
+          "prop_damage": {
+            "n": 27,
+            "recall": 0.25925925925925924,
+            "median_delay_s": 5.867371945501418
+          }
+        },
+        "recall_ci": [
+          0.42423418972332017,
+          0.689221364221364
+        ],
+        "normal_alarm_rate_ci": [
+          0.003002688693478167,
+          0.015079239905590538
+        ],
+        "median_delay_s_ci": [
+          14.57829570529583,
+          45.685560653797396
+        ],
+        "no_fault_alarm_rate_with_maintenance": 0.00851063829787234,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.0015856236786469344,
+          0.019214641993231047
+        ],
+        "degraded_alarm_rate_with_maintenance": 0.2222222222222222,
+        "healthy_alarm_rate_ci": [
+          0.0005503501643505022,
+          0.006539956224594629
+        ],
+        "recall_strict": 0.30337078651685395,
+        "normal_alarm_rate_strict": 0.001272264631043257,
+        "per_seed_normal_alarm_rate": [
+          0.0033222591362126247,
+          0.007017543859649123,
+          0.029411764705882353,
+          0.0,
+          0.013888888888888888,
+          0.0
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.6184364654952891,
+            "ci": [
+              0.5355871663729453,
+              0.7803360884479398
+            ],
+            "per_seed": [
+              0.8181818181818182,
+              0.7,
+              0.35714285714285715,
+              0.35294117647058826,
+              0.6,
+              0.8823529411764706
+            ]
+          },
+          "0.02": {
+            "recall": 0.7870893812070282,
+            "ci": [
+              0.669225988472312,
+              0.8765319454367442
+            ],
+            "per_seed": [
+              0.9090909090909091,
+              0.9,
+              0.6428571428571429,
+              0.5882352941176471,
+              0.8,
+              0.8823529411764706
+            ]
+          },
+          "0.05": {
+            "recall": 0.8793162719633308,
+            "ci": [
+              0.805143247955748,
+              0.9484936299081036
+            ],
+            "per_seed": [
+              0.9090909090909091,
+              1.0,
+              0.9285714285714286,
+              0.6470588235294118,
+              0.85,
+              0.9411764705882353
+            ]
+          },
+          "0.1": {
+            "recall": 0.9161764705882353,
+            "ci": [
+              0.8613026870827383,
+              0.9689279386608015
+            ],
+            "per_seed": [
+              1.0,
+              1.0,
+              1.0,
+              0.7058823529411765,
+              0.85,
+              0.9411764705882353
+            ]
+          }
+        },
+        "end_of_life_missed_by_both": 4
+      },
+      "NBM + CUSUM": {
+        "normal_sorties": 1572,
+        "normal_alarm_rate": 0.021628498727735368,
+        "no_fault_alarm_rate": 0.04892367906066536,
+        "healthy_alarm_rate": 0.02125340599455041,
+        "degraded_alarm_rate": 0.291866028708134,
+        "alarms_per_100h": 15.81813282708416,
+        "events": 89,
+        "recall": 0.6404494382022472,
+        "failure_events": 31,
+        "recall_failure_events": 0.7741935483870968,
+        "alarm_after_failure_only": 2,
+        "median_delay_s": 30.259689007099837,
+        "median_lead_s": 27.0,
+        "subsystem_accuracy": 0.9824561403508771,
+        "motor_accuracy": 0.875,
+        "end_of_life_failures": 27,
+        "end_of_life_warned": 0.5555555555555556,
+        "end_of_life_median_lead_s": 1.5,
+        "precision_at_prevalence": {
+          "0.005": 0.12952710262540873,
+          "0.02": 0.37668048327293824
+        },
+        "by_event": {
+          "esc_desync": {
+            "n": 12,
+            "recall": 0.75,
+            "median_delay_s": 32.85581967565358
           },
           "gps_jam": {
             "n": 21,
             "recall": 0.8571428571428571,
-            "median_delay_s": 10.263791026630173
+            "median_delay_s": 5.524474269478105
           },
           "gps_spoof": {
-            "n": 39,
-            "recall": 0.6923076923076923,
-            "median_delay_s": 51.03191408727611
+            "n": 29,
+            "recall": 0.6551724137931034,
+            "median_delay_s": 36.34752848403147
           },
           "prop_damage": {
-            "n": 28,
-            "recall": 0.5357142857142857,
-            "median_delay_s": 2.433730179377193
+            "n": 27,
+            "recall": 0.4074074074074074,
+            "median_delay_s": 180.10300133102473
           }
         },
         "recall_ci": [
-          0.6236305538648813,
-          0.8043478260869565
+          0.5108529281277729,
+          0.7586425141859449
         ],
         "normal_alarm_rate_ci": [
-          0.04898202568150356,
-          0.10887014913155067
+          0.013401190286261282,
+          0.030440598174928467
         ],
         "median_delay_s_ci": [
-          10.073158502751255,
-          35.58238463218475
+          24.152054628978135,
+          49.031215521096264
         ],
-        "normal_alarm_rate_with_maintenance": 0.013383297644539615,
-        "normal_alarm_rate_with_maintenance_ci": [
-          0.005128353623566508,
-          0.024390567380474865
+        "no_fault_alarm_rate_with_maintenance": 0.021808510638297873,
+        "no_fault_alarm_rate_with_maintenance_ci": [
+          0.014037367333193988,
+          0.03041436293343914
         ],
-        "degraded_alarm_rate_with_maintenance": 0.29508196721311475,
-        "recall_strict": 0.29292929292929293,
-        "normal_alarm_rate_strict": 0.026561731431382195,
+        "degraded_alarm_rate_with_maintenance": 0.044444444444444446,
+        "healthy_alarm_rate_ci": [
+          0.013741709102518021,
+          0.02898672104483771
+        ],
+        "recall_strict": 0.20224719101123595,
+        "normal_alarm_rate_strict": 0.001272264631043257,
         "per_seed_normal_alarm_rate": [
-          0.08670520231213873,
-          0.07228915662650602,
-          0.05309734513274336,
-          0.09649122807017543,
-          0.052941176470588235,
-          0.10179640718562874
-        ]
-      },
-      "NBM + CUSUM": {
-        "normal_sorties": 2033,
-        "normal_alarm_rate": 0.03787506148548942,
-        "healthy_alarm_rate": 0.012721238938053098,
-        "degraded_alarm_rate": 0.24,
-        "alarms_per_100h": 27.757458690502833,
-        "events": 99,
-        "recall": 0.7272727272727273,
-        "failure_events": 36,
-        "recall_failure_events": 1.0,
-        "alarm_after_failure_only": 0,
-        "median_delay_s": 38.61991271744836,
-        "median_lead_s": 17.75,
-        "subsystem_accuracy": 1.0,
-        "motor_accuracy": 0.8571428571428571,
-        "end_of_life_failures": 28,
-        "end_of_life_warned": 0.6428571428571429,
-        "end_of_life_median_lead_s": 1.5,
-        "precision_at_prevalence": {
-          "0.005": 0.08800056271879753,
-          "0.02": 0.28154482663112157
-        },
-        "by_event": {
-          "esc_desync": {
-            "n": 11,
-            "recall": 0.6363636363636364,
-            "median_delay_s": 121.45683502041484
+          0.026578073089700997,
+          0.02456140350877193,
+          0.03361344537815126,
+          0.0196078431372549,
+          0.0,
+          0.021660649819494584
+        ],
+        "recall_at_alarm_rate": {
+          "0.005": {
+            "recall": 0.49461420932009176,
+            "ci": [
+              0.3870192475581407,
+              0.7114957619731102
+            ],
+            "per_seed": [
+              0.2727272727272727,
+              0.5,
+              0.5714285714285714,
+              0.23529411764705882,
+              0.8,
+              0.5882352941176471
+            ]
           },
-          "gps_jam": {
-            "n": 21,
-            "recall": 0.8095238095238095,
-            "median_delay_s": 17.389984320805468
+          "0.02": {
+            "recall": 0.7002291825821237,
+            "ci": [
+              0.5372205819424489,
+              0.8118489030713295
+            ],
+            "per_seed": [
+              0.8181818181818182,
+              0.5,
+              0.5714285714285714,
+              0.8235294117647058,
+              0.9,
+              0.5882352941176471
+            ]
           },
-          "gps_spoof": {
-            "n": 39,
-            "recall": 0.8205128205128205,
-            "median_delay_s": 44.27052139877435
+          "0.05": {
+            "recall": 0.7965877259994908,
+            "ci": [
+              0.6885736573869313,
+              0.9005790927482104
+            ],
+            "per_seed": [
+              0.8181818181818182,
+              0.7,
+              0.7142857142857143,
+              1.0,
+              0.9,
+              0.6470588235294118
+            ]
           },
-          "prop_damage": {
-            "n": 28,
-            "recall": 0.5714285714285714,
-            "median_delay_s": 2.0269863634749754
+          "0.1": {
+            "recall": 0.8501145912910619,
+            "ci": [
+              0.7554003598740442,
+              0.9477896825396825
+            ],
+            "per_seed": [
+              0.9090909090909091,
+              0.8,
+              0.7857142857142857,
+              1.0,
+              0.9,
+              0.7058823529411765
+            ]
           }
         },
-        "recall_ci": [
-          0.6355636048842719,
-          0.8181818181818182
-        ],
-        "normal_alarm_rate_ci": [
-          0.02292654980913534,
-          0.056079978409956814
-        ],
-        "median_delay_s_ci": [
-          29.28380509358062,
-          45.74382522225652
-        ],
-        "normal_alarm_rate_with_maintenance": 0.016059957173447537,
-        "normal_alarm_rate_with_maintenance_ci": [
-          0.009169239961967567,
-          0.023694662435267896
-        ],
-        "degraded_alarm_rate_with_maintenance": 0.11475409836065574,
-        "recall_strict": 0.18181818181818182,
-        "normal_alarm_rate_strict": 0.003443187407771766,
-        "per_seed_normal_alarm_rate": [
-          0.06358381502890173,
-          0.05421686746987952,
-          0.02064896755162242,
-          0.05263157894736842,
-          0.0058823529411764705,
-          0.029940119760479042
-        ]
+        "end_of_life_missed_by_both": 5
       }
     },
     "prognostics": {
       "condition_based": {
-        "failures_total": 28,
-        "prevented": 26,
-        "cost_per_100_flights": 2185.185185185185,
+        "failures_total": 27,
+        "prevented": 22,
+        "cost_per_100_flights": 4256.944444444444,
         "cost_per_100_flights_ci": [
-          752.3148148148148,
-          4326.736111111109
+          1467.5925925925926,
+          7185.532407407405
         ],
-        "false_removals": 5,
-        "true_removals": 26,
-        "median_lead_flights": 8.0,
-        "median_lead_flights_motor": 11.0,
-        "median_lead_flights_battery": 2.0,
+        "false_removals": 8,
+        "true_removals": 23,
+        "median_lead_flights": 9.5,
+        "median_lead_flights_motor": 12.0,
+        "median_lead_flights_battery": 3.0,
         "saving_vs_fixed_per_100_ci": [
-          5719.7337962962965,
-          13182.87037037037
+          5143.2870370370365,
+          11333.680555555555
         ]
       },
       "fixed_interval": {
-        "failures_total": 28,
-        "prevented": 16,
-        "cost_per_100_flights": 11333.333333333334,
+        "failures_total": 27,
+        "prevented": 15,
+        "cost_per_100_flights": 12208.333333333334,
         "cost_per_100_flights_ci": [
-          7166.666666666667,
-          15500.0
-        ]
+          8250.0,
+          16375.0
+        ],
+        "swaps": 81,
+        "healthy_swaps": 66
       },
       "run_to_failure": {
-        "failures_total": 28,
+        "failures_total": 27,
         "prevented": 0,
-        "cost_per_100_flights": 19444.444444444445,
+        "cost_per_100_flights": 18750.0,
         "cost_per_100_flights_ci": [
-          14583.333333333334,
-          24305.555555555555
+          12500.0,
+          25000.0
         ]
       }
     },
     "fixed_intervals": [
       {
         "motor": 20,
-        "battery": 1000000
+        "battery": 10
       },
       {
         "motor": 20,
@@ -435,14 +918,14 @@
         "battery": 1000000
       },
       {
-        "motor": 20,
+        "motor": 25,
         "battery": 1000000
       }
     ]
   },
   "per_seed": [
     {
-      "seed": 7,
+      "seed": 1001,
       "split": {
         "train": [
           "FL-03",
@@ -482,97 +965,523 @@
         ]
       },
       "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 346,
-          "normal_alarm_rate": 0.0,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.0,
-          "alarms_per_100h": 0.0,
-          "events": 9,
-          "recall": 0.8888888888888888,
-          "failure_events": 4,
+        "Default limits, as shipped": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.053156146179401995,
+          "no_fault_alarm_rate": 0.08985507246376812,
+          "healthy_alarm_rate": 0.05460750853242321,
+          "degraded_alarm_rate": 0.28846153846153844,
+          "alarms_per_100h": 38.811923885504825,
+          "events": 11,
+          "recall": 0.7272727272727273,
+          "failure_events": 1,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 51.80355242157423,
-          "median_lead_s": 7.25,
+          "median_delay_s": 33.17483309286493,
+          "median_lead_s": 16.0,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
-          "end_of_life_failures": 5,
-          "end_of_life_warned": 0.6,
-          "end_of_life_median_lead_s": 101.5,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 205.75,
+          "precision_at_prevalence": {
+            "0.005": 0.06432998503953836,
+            "0.02": 0.21827411167512692
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 107.30100732705998
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 27.06733026617286
+            },
+            "gps_spoof": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 36.29330135867997
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 2.6030013310247284
+            }
+          },
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.0033222591362126247,
+          "no_fault_alarm_rate": 0.02318840579710145,
+          "healthy_alarm_rate": 0.0034129692832764505,
+          "degraded_alarm_rate": 0.1346153846153846,
+          "alarms_per_100h": 2.4257452428440516,
+          "events": 11,
+          "recall": 0.7272727272727273,
+          "failure_events": 1,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 33.67483309286493,
+          "median_lead_s": 16.0,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 205.5,
+          "precision_at_prevalence": {
+            "0.005": 0.5238198825320861,
+            "0.02": 0.817102137767221
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 107.30100732705998
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 28.06733026617286
+            },
+            "gps_spoof": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 36.79330135867997
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 2.6030013310247284
+            }
+          },
+          "threshold": 1.0387779425000194
+        },
+        "Tuned limits": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.04057971014492753,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.2692307692307692,
+          "alarms_per_100h": 0.0,
+          "events": 11,
+          "recall": 0.45454545454545453,
+          "failure_events": 1,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 39.71566030499986,
+          "median_lead_s": 0.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 205.75,
           "precision_at_prevalence": {
             "0.005": 1.0,
             "0.02": 1.0
           },
           "by_event": {
-            "gps_jam": {
+            "esc_desync": {
               "n": 2,
               "recall": 1.0,
-              "median_delay_s": 96.23988792056647
+              "median_delay_s": 153.30100732705998
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 39.71566030499986
             },
             "gps_spoof": {
-              "n": 5,
-              "recall": 1.0,
-              "median_delay_s": 54.74382522225652
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
             },
             "prop_damage": {
-              "n": 2,
+              "n": 4,
               "recall": 0.5,
-              "median_delay_s": 1.8816108508179923
+              "median_delay_s": 1.6908431930607293
             }
           },
-          "threshold": 1.2838408811329494
+          "threshold": 3.8562880546590304
         },
-        "Tuned limits": {
-          "normal_sorties": 346,
-          "normal_alarm_rate": 0.10404624277456648,
-          "healthy_alarm_rate": 0.006756756756756757,
-          "degraded_alarm_rate": 0.68,
-          "alarms_per_100h": 75.92711933915285,
-          "events": 9,
-          "recall": 0.8888888888888888,
-          "failure_events": 4,
+        "Isolation Forest": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.059800664451827246,
+          "no_fault_alarm_rate": 0.11884057971014493,
+          "healthy_alarm_rate": 0.04778156996587031,
+          "degraded_alarm_rate": 0.5192307692307693,
+          "alarms_per_100h": 43.66341437119293,
+          "events": 11,
+          "recall": 0.18181818181818182,
+          "failure_events": 1,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 37.88356267948777,
-          "median_lead_s": 10.5,
-          "subsystem_accuracy": 0.875,
+          "median_delay_s": 93.80100732705998,
+          "median_lead_s": 51.5,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 157.5,
+          "precision_at_prevalence": {
+            "0.005": 0.015048495150484951,
+            "0.02": 0.05842391304347826
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 93.80100732705998
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 0.6633706618773659
+        },
+        "Autoencoder": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.0033222591362126247,
+          "no_fault_alarm_rate": 0.08695652173913043,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.5769230769230769,
+          "alarms_per_100h": 2.4257452428440516,
+          "events": 11,
+          "recall": 0.8181818181818182,
+          "failure_events": 1,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 12.215660304999858,
+          "median_lead_s": 129.5,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 205.75,
+          "precision_at_prevalence": {
+            "0.005": 0.5530828909759086,
+            "0.02": 0.834051724137931
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 9.301007327059978
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 15.06733026617286
+            },
+            "gps_spoof": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 8.67238587624712
+            }
+          },
+          "threshold": 6.833599306059577
+        },
+        "NBM + CUSUM": {
+          "normal_sorties": 301,
+          "normal_alarm_rate": 0.026578073089700997,
+          "no_fault_alarm_rate": 0.0927536231884058,
+          "healthy_alarm_rate": 0.027303754266211604,
+          "degraded_alarm_rate": 0.46153846153846156,
+          "alarms_per_100h": 19.405961942752413,
+          "events": 11,
+          "recall": 0.8181818181818182,
+          "failure_events": 1,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 5.236232180672289,
+          "median_lead_s": 128.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": 0.5,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 1.5,
+          "precision_at_prevalence": {
+            "0.005": 0.133969635527422,
+            "0.02": 0.38584247258225324
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 7.051007327059978
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 4.636012566024874
+            },
+            "gps_spoof": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 34.79330135867997
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.5,
+              "median_delay_s": 206.44247119181153
+            }
+          },
+          "threshold": 1.552914811619618
+        }
+      },
+      "prognostics": {
+        "condition_based": {
+          "failures_total": 4,
+          "prevented": 4,
+          "cost_per_100_flights": 625.0,
+          "false_removals": 1,
+          "true_removals": 4,
+          "median_lead_flights": 13.0
+        },
+        "fixed_interval": {
+          "failures_total": 4,
+          "prevented": 4,
+          "cost_per_100_flights": 8250.0,
+          "motor_interval": 20,
+          "battery_interval": 10,
+          "swaps": 36,
+          "healthy_swaps": 32
+        },
+        "run_to_failure": {
+          "failures_total": 4,
+          "prevented": 0,
+          "cost_per_100_flights": 16666.666666666668,
+          "false_removals": 0
+        },
+        "alert_level": {
+          "motor1": 0.21035144466083644,
+          "motor2": 0.21035144466083644,
+          "motor3": 0.21035144466083644,
+          "motor4": 0.21035144466083644,
+          "battery": 12.63621316893535
+        },
+        "alert_multiplier": {
+          "motor": 2.0,
+          "battery": 1.5
+        }
+      },
+      "fixed_intervals": {
+        "motor": 20,
+        "battery": 10
+      },
+      "runtime_s": 1345.5914118289948
+    },
+    {
+      "seed": 1002,
+      "split": {
+        "train": [
+          "FL-03",
+          "FL-12",
+          "FL-27",
+          "FL-22",
+          "FL-11",
+          "FL-05",
+          "FL-29",
+          "FL-17",
+          "FL-24",
+          "FL-07",
+          "FL-19",
+          "FL-26",
+          "FL-04",
+          "FL-30",
+          "FL-09"
+        ],
+        "calib": [
+          "FL-01",
+          "FL-20",
+          "FL-13",
+          "FL-21",
+          "FL-14",
+          "FL-08"
+        ],
+        "test": [
+          "FL-06",
+          "FL-18",
+          "FL-15",
+          "FL-23",
+          "FL-10",
+          "FL-28",
+          "FL-25",
+          "FL-02",
+          "FL-16"
+        ]
+      },
+      "detection": {
+        "Default limits, as shipped": {
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.07719298245614035,
+          "no_fault_alarm_rate": 0.09855072463768116,
+          "healthy_alarm_rate": 0.08,
+          "degraded_alarm_rate": 0.2222222222222222,
+          "alarms_per_100h": 55.987360429236425,
+          "events": 10,
+          "recall": 0.6,
+          "failure_events": 2,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 34.479743147731725,
+          "median_lead_s": 25.5,
+          "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
           "end_of_life_failures": 5,
           "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 183.0,
+          "end_of_life_median_lead_s": 181.5,
           "precision_at_prevalence": {
-            "0.005": 0.04116352388317173,
-            "0.02": 0.1484659944217979
+            "0.005": 0.037590679270169264,
+            "0.02": 0.13690952762209768
           },
           "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
             "gps_jam": {
               "n": 2,
-              "recall": 0.5,
-              "median_delay_s": 0.277662481382265
+              "recall": 1.0,
+              "median_delay_s": 33.2309387136482
             },
             "gps_spoof": {
-              "n": 5,
+              "n": 3,
               "recall": 1.0,
-              "median_delay_s": 50.24382522225652
+              "median_delay_s": 52.40424240750667
             },
             "prop_damage": {
-              "n": 2,
-              "recall": 1.0,
-              "median_delay_s": 1.1754841901803843
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 2.5674596228972746
             }
           },
-          "threshold": 1.0263369448801098
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.007017543859649123,
+          "no_fault_alarm_rate": 0.03188405797101449,
+          "healthy_alarm_rate": 0.01,
+          "degraded_alarm_rate": 0.17777777777777778,
+          "alarms_per_100h": 5.089760039021494,
+          "events": 10,
+          "recall": 0.6,
+          "failure_events": 2,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 35.479743147731725,
+          "median_lead_s": 25.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 181.5,
+          "precision_at_prevalence": {
+            "0.005": 0.30052724077328646,
+            "0.02": 0.6356877323420074
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 34.7309387136482
+            },
+            "gps_spoof": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 52.40424240750667
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 14.567459622897275
+            }
+          },
+          "threshold": 1.033851120555796
+        },
+        "Tuned limits": {
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.010526315789473684,
+          "no_fault_alarm_rate": 0.08985507246376812,
+          "healthy_alarm_rate": 0.0033333333333333335,
+          "degraded_alarm_rate": 0.6666666666666666,
+          "alarms_per_100h": 7.6346400585322405,
+          "events": 10,
+          "recall": 0.9,
+          "failure_events": 2,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 15.470662833163573,
+          "median_lead_s": 52.25,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.6,
+          "end_of_life_median_lead_s": 181.5,
+          "precision_at_prevalence": {
+            "0.005": 0.3005272407732865,
+            "0.02": 0.6356877323420075
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 15.9809387136482
+            },
+            "gps_spoof": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 27.904242407506672
+            },
+            "prop_damage": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 1.6229802631600876
+            }
+          },
+          "threshold": 1.6731100949034279
         },
         "Isolation Forest": {
-          "normal_sorties": 346,
-          "normal_alarm_rate": 0.07225433526011561,
-          "healthy_alarm_rate": 0.010135135135135136,
-          "degraded_alarm_rate": 0.44,
-          "alarms_per_100h": 52.72716620774504,
-          "events": 9,
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.0035087719298245615,
+          "no_fault_alarm_rate": 0.03768115942028986,
+          "healthy_alarm_rate": 0.0033333333333333335,
+          "degraded_alarm_rate": 0.26666666666666666,
+          "alarms_per_100h": 2.544880019510747,
+          "events": 10,
           "recall": 0.0,
-          "failure_events": 4,
+          "failure_events": 2,
           "recall_failure_events": 0.0,
           "alarm_after_failure_only": 0,
           "median_delay_s": NaN,
@@ -581,128 +1490,147 @@
           "motor_accuracy": NaN,
           "end_of_life_failures": 5,
           "end_of_life_warned": 0.6,
-          "end_of_life_median_lead_s": 365.0,
+          "end_of_life_median_lead_s": 181.5,
           "precision_at_prevalence": {
             "0.005": 0.0,
             "0.02": 0.0
           },
           "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
             "gps_jam": {
               "n": 2,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "gps_spoof": {
-              "n": 5,
+              "n": 3,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "prop_damage": {
-              "n": 2,
+              "n": 4,
               "recall": 0.0,
               "median_delay_s": NaN
             }
           },
-          "threshold": 0.6413302130926943
+          "threshold": 0.6526794814090174
         },
         "Autoencoder": {
-          "normal_sorties": 346,
-          "normal_alarm_rate": 0.08670520231213873,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.6,
-          "alarms_per_100h": 63.27259944929405,
-          "events": 9,
-          "recall": 0.7777777777777778,
-          "failure_events": 4,
-          "recall_failure_events": 0.75,
-          "alarm_after_failure_only": 1,
-          "median_delay_s": 50.863279620891944,
-          "median_lead_s": 2.0,
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.007017543859649123,
+          "no_fault_alarm_rate": 0.09565217391304348,
+          "healthy_alarm_rate": 0.0033333333333333335,
+          "degraded_alarm_rate": 0.7111111111111111,
+          "alarms_per_100h": 5.089760039021494,
+          "events": 10,
+          "recall": 0.7,
+          "failure_events": 2,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 11.491214594132828,
+          "median_lead_s": 15.0,
           "subsystem_accuracy": NaN,
           "motor_accuracy": NaN,
           "end_of_life_failures": 5,
           "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 337.0,
+          "end_of_life_median_lead_s": 196.5,
           "precision_at_prevalence": {
-            "0.005": 0.043132924918079504,
-            "0.02": 0.15474060822898034
+            "0.005": 0.3338912133891213,
+            "0.02": 0.6705882352941176
           },
           "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 1.0,
+              "median_delay_s": 23.335870834078037
+            },
             "gps_jam": {
               "n": 2,
               "recall": 1.0,
-              "median_delay_s": 52.48988792056648
+              "median_delay_s": 11.4809387136482
             },
             "gps_spoof": {
-              "n": 5,
-              "recall": 0.8,
-              "median_delay_s": 53.80355242157423
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 71.11635377656476
             },
             "prop_damage": {
-              "n": 2,
+              "n": 4,
               "recall": 0.5,
-              "median_delay_s": 0.3816108508179923
+              "median_delay_s": 1.7246410896429296
             }
           },
-          "threshold": 2.82899706963826
+          "threshold": 2.3573404990142848
         },
         "NBM + CUSUM": {
-          "normal_sorties": 346,
-          "normal_alarm_rate": 0.06358381502890173,
-          "healthy_alarm_rate": 0.02702702702702703,
-          "degraded_alarm_rate": 0.28,
-          "alarms_per_100h": 46.399906262815634,
-          "events": 9,
-          "recall": 0.8888888888888888,
-          "failure_events": 4,
+          "normal_sorties": 285,
+          "normal_alarm_rate": 0.02456140350877193,
+          "no_fault_alarm_rate": 0.057971014492753624,
+          "healthy_alarm_rate": 0.03,
+          "degraded_alarm_rate": 0.24444444444444444,
+          "alarms_per_100h": 17.814160136575225,
+          "events": 10,
+          "recall": 0.5,
+          "failure_events": 2,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 47.30355242157423,
-          "median_lead_s": 11.75,
+          "median_delay_s": 24.488823462299877,
+          "median_lead_s": 44.5,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
           "end_of_life_failures": 5,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 119.5,
+          "end_of_life_warned": 0.6,
+          "end_of_life_median_lead_s": 1.5,
           "precision_at_prevalence": {
-            "0.005": 0.06563907991463126,
-            "0.02": 0.22197273456295108
+            "0.005": 0.0928036470205145,
+            "0.02": 0.29351184346035014
           },
           "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
             "gps_jam": {
               "n": 2,
-              "recall": 0.5,
-              "median_delay_s": 211.20211335975068
+              "recall": 1.0,
+              "median_delay_s": 5.9809387136482
             },
             "gps_spoof": {
-              "n": 5,
+              "n": 3,
               "recall": 1.0,
-              "median_delay_s": 48.863279620891944
+              "median_delay_s": 47.40424240750667
             },
             "prop_damage": {
-              "n": 2,
-              "recall": 1.0,
-              "median_delay_s": 2.1754841901803843
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN
             }
           },
-          "threshold": 1.8420414425918943
+          "threshold": 1.5947136973914524
         }
       },
       "prognostics": {
         "condition_based": {
           "failures_total": 5,
           "prevented": 5,
-          "cost_per_100_flights": 819.4444444444445,
-          "false_removals": 1,
+          "cost_per_100_flights": 1666.6666666666667,
+          "false_removals": 5,
           "true_removals": 5,
-          "median_lead_flights": 10.0
+          "median_lead_flights": 11.0
         },
         "fixed_interval": {
           "failures_total": 5,
-          "prevented": 4,
-          "cost_per_100_flights": 7166.666666666667,
+          "prevented": 3,
+          "cost_per_100_flights": 11333.333333333334,
           "motor_interval": 20,
-          "battery_interval": 1000000
+          "battery_interval": 1000000,
+          "swaps": 9,
+          "healthy_swaps": 6
         },
         "run_to_failure": {
           "failures_total": 5,
@@ -711,25 +1639,25 @@
           "false_removals": 0
         },
         "alert_level": {
-          "motor1": 0.24717276388122322,
-          "motor2": 0.24717276388122322,
-          "motor3": 0.24717276388122322,
-          "motor4": 0.24717276388122322,
-          "battery": 9.508046143356028
+          "motor1": 0.23341830473433073,
+          "motor2": 0.23341830473433073,
+          "motor3": 0.23341830473433073,
+          "motor4": 0.23341830473433073,
+          "battery": 6.65381825467219
         },
         "alert_multiplier": {
           "motor": 1.5,
-          "battery": 2.0
+          "battery": 1.5
         }
       },
       "fixed_intervals": {
         "motor": 20,
         "battery": 1000000
       },
-      "runtime_s": 188.19070482254028
+      "runtime_s": 183.1702618598938
     },
     {
-      "seed": 11,
+      "seed": 1003,
       "split": {
         "train": [
           "FL-03",
@@ -769,24 +1697,485 @@
         ]
       },
       "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 332,
+        "Default limits, as shipped": {
+          "normal_sorties": 238,
+          "normal_alarm_rate": 0.046218487394957986,
+          "no_fault_alarm_rate": 0.05847953216374269,
+          "healthy_alarm_rate": 0.042483660130718956,
+          "degraded_alarm_rate": 0.19444444444444445,
+          "alarms_per_100h": 33.77614772799965,
+          "events": 14,
+          "recall": 0.9285714285714286,
+          "failure_events": 9,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 32.88337023175785,
+          "median_lead_s": 18.5,
+          "subsystem_accuracy": 0.9230769230769231,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 260.25,
+          "precision_at_prevalence": {
+            "0.005": 0.09170124481327802,
+            "0.02": 0.29078947368421054
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 80.66476962065354
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 31.47098634144379
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 1.0,
+              "median_delay_s": 38.324132606145355
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 29.367371945501418
+            }
+          },
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 238,
           "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.014619883040935672,
           "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.1388888888888889,
           "alarms_per_100h": 0.0,
-          "events": 22,
-          "recall": 0.13636363636363635,
-          "failure_events": 6,
-          "recall_failure_events": 0.3333333333333333,
-          "alarm_after_failure_only": 4,
-          "median_delay_s": 82.68226498101387,
-          "median_lead_s": 1.75,
+          "events": 14,
+          "recall": 0.6428571428571429,
+          "failure_events": 9,
+          "recall_failure_events": 0.6666666666666666,
+          "alarm_after_failure_only": 2,
+          "median_delay_s": 38.88337023175785,
+          "median_lead_s": 13.0,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 242.0,
+          "precision_at_prevalence": {
+            "0.005": 1.0,
+            "0.02": 1.0
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 38.47098634144379
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 1.0,
+              "median_delay_s": 45.824132606145355
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 1.1207680539901963
+        },
+        "Tuned limits": {
+          "normal_sorties": 238,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.02631578947368421,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.25,
+          "alarms_per_100h": 0.0,
+          "events": 14,
+          "recall": 0.6428571428571429,
+          "failure_events": 9,
+          "recall_failure_events": 0.7777777777777778,
+          "alarm_after_failure_only": 1,
+          "median_delay_s": 49.88857620519087,
+          "median_lead_s": 2.0,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 271.0,
+          "precision_at_prevalence": {
+            "0.005": 1.0,
+            "0.02": 1.0
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 96.85825932788929
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 0.8333333333333334,
+              "median_delay_s": 49.88857620519087
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 1.0,
+              "median_delay_s": 1.80423127098274
+            }
+          },
+          "threshold": 3.705220207733195
+        },
+        "Isolation Forest": {
+          "normal_sorties": 238,
+          "normal_alarm_rate": 0.029411764705882353,
+          "no_fault_alarm_rate": 0.08187134502923976,
+          "healthy_alarm_rate": 0.032679738562091505,
+          "degraded_alarm_rate": 0.5,
+          "alarms_per_100h": 21.49391219054523,
+          "events": 14,
+          "recall": 0.14285714285714285,
+          "failure_events": 9,
+          "recall_failure_events": 0.2222222222222222,
+          "alarm_after_failure_only": 1,
+          "median_delay_s": 64.51273430038927,
+          "median_lead_s": 38.25,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 271.0,
+          "precision_at_prevalence": {
+            "0.005": 0.023826208829712685,
+            "0.02": 0.09018567639257294
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 64.51273430038927
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 0.6467207445060719
+        },
+        "Autoencoder": {
+          "normal_sorties": 238,
+          "normal_alarm_rate": 0.029411764705882353,
+          "no_fault_alarm_rate": 0.08771929824561403,
+          "healthy_alarm_rate": 0.013071895424836602,
+          "degraded_alarm_rate": 0.7222222222222222,
+          "alarms_per_100h": 21.49391219054523,
+          "events": 14,
+          "recall": 0.8571428571428571,
+          "failure_events": 9,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 39.610441599018145,
+          "median_lead_s": 20.5,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 271.0,
+          "precision_at_prevalence": {
+            "0.005": 0.12773951158422042,
+            "0.02": 0.37294332723948814
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 13.355819675653578
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 86.96609026619012
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 1.0,
+              "median_delay_s": 43.79058716593501
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 5.867371945501418
+            }
+          },
+          "threshold": 2.037284592545854
+        },
+        "NBM + CUSUM": {
+          "normal_sorties": 238,
+          "normal_alarm_rate": 0.03361344537815126,
+          "no_fault_alarm_rate": 0.07602339181286549,
+          "healthy_alarm_rate": 0.032679738562091505,
+          "degraded_alarm_rate": 0.4444444444444444,
+          "alarms_per_100h": 24.564471074908838,
+          "events": 14,
+          "recall": 0.7142857142857143,
+          "failure_events": 9,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 29.074132606145355,
+          "median_lead_s": 29.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": 1.0,
+          "end_of_life_failures": 4,
+          "end_of_life_warned": 0.75,
+          "end_of_life_median_lead_s": 1.5,
+          "precision_at_prevalence": {
+            "0.005": 0.09648127128263338,
+            "0.02": 0.30249110320284706
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 32.85581967565358
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.3333333333333333,
+              "median_delay_s": 151.96119419093645
+            },
+            "gps_spoof": {
+              "n": 6,
+              "recall": 1.0,
+              "median_delay_s": 27.34819733429447
+            },
+            "prop_damage": {
+              "n": 2,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 1.3409544662353075
+        }
+      },
+      "prognostics": {
+        "condition_based": {
+          "failures_total": 4,
+          "prevented": 3,
+          "cost_per_100_flights": 4666.666666666667,
+          "false_removals": 1,
+          "true_removals": 3,
+          "median_lead_flights": 10.0
+        },
+        "fixed_interval": {
+          "failures_total": 4,
+          "prevented": 3,
+          "cost_per_100_flights": 7166.666666666667,
+          "motor_interval": 20,
+          "battery_interval": 1000000,
+          "swaps": 9,
+          "healthy_swaps": 6
+        },
+        "run_to_failure": {
+          "failures_total": 4,
+          "prevented": 0,
+          "cost_per_100_flights": 16666.666666666668,
+          "false_removals": 0
+        },
+        "alert_level": {
+          "motor1": 0.24923351473391103,
+          "motor2": 0.24923351473391103,
+          "motor3": 0.24923351473391103,
+          "motor4": 0.24923351473391103,
+          "battery": 13.81669729148086
+        },
+        "alert_multiplier": {
+          "motor": 2.0,
+          "battery": 1.5
+        }
+      },
+      "fixed_intervals": {
+        "motor": 20,
+        "battery": 1000000
+      },
+      "runtime_s": 191.61616373062134
+    },
+    {
+      "seed": 1004,
+      "split": {
+        "train": [
+          "FL-03",
+          "FL-12",
+          "FL-27",
+          "FL-22",
+          "FL-11",
+          "FL-05",
+          "FL-29",
+          "FL-17",
+          "FL-24",
+          "FL-07",
+          "FL-19",
+          "FL-26",
+          "FL-04",
+          "FL-30",
+          "FL-09"
+        ],
+        "calib": [
+          "FL-01",
+          "FL-20",
+          "FL-13",
+          "FL-21",
+          "FL-14",
+          "FL-08"
+        ],
+        "test": [
+          "FL-06",
+          "FL-18",
+          "FL-15",
+          "FL-23",
+          "FL-10",
+          "FL-28",
+          "FL-25",
+          "FL-02",
+          "FL-16"
+        ]
+      },
+      "detection": {
+        "Default limits, as shipped": {
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.043137254901960784,
+          "no_fault_alarm_rate": 0.08011869436201781,
+          "healthy_alarm_rate": 0.04983388704318937,
+          "degraded_alarm_rate": 0.3333333333333333,
+          "alarms_per_100h": 31.318335857517397,
+          "events": 17,
+          "recall": 0.7058823529411765,
+          "failure_events": 4,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 26.361112024186383,
+          "median_lead_s": 20.0,
+          "subsystem_accuracy": 0.9166666666666666,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 6,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 173.25,
+          "precision_at_prevalence": {
+            "0.005": 0.07598142676234698,
+            "0.02": 0.25034770514603616
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 26.314770658590817
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 40.697155494357105
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 0.42857142857142855,
+              "median_delay_s": 17.935901527917167
+            }
+          },
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.01568627450980392,
+          "no_fault_alarm_rate": 0.04154302670623145,
+          "healthy_alarm_rate": 0.019933554817275746,
+          "degraded_alarm_rate": 0.2222222222222222,
+          "alarms_per_100h": 11.388485766369962,
+          "events": 17,
+          "recall": 0.6470588235294118,
+          "failure_events": 4,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 31.152054628978135,
+          "median_lead_s": 18.75,
+          "subsystem_accuracy": 0.9090909090909091,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 6,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 161.75,
+          "precision_at_prevalence": {
+            "0.005": 0.1716961498439126,
+            "0.02": 0.45706371191135736
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 1,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 26.814770658590817
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 49.27646222025953
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 0.2857142857142857,
+              "median_delay_s": 43.50033111689174
+            }
+          },
+          "threshold": 1.0239693890346764
+        },
+        "Tuned limits": {
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.02967359050445104,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.2777777777777778,
+          "alarms_per_100h": 0.0,
+          "events": 17,
+          "recall": 0.8235294117647058,
+          "failure_events": 4,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 34.52975400938004,
+          "median_lead_s": 8.75,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
           "end_of_life_failures": 6,
-          "end_of_life_warned": 0.0,
-          "end_of_life_median_lead_s": NaN,
+          "end_of_life_warned": 0.5,
+          "end_of_life_median_lead_s": 295.0,
           "precision_at_prevalence": {
             "0.005": 1.0,
             "0.02": 1.0
@@ -798,223 +2187,182 @@
               "median_delay_s": NaN
             },
             "gps_jam": {
-              "n": 4,
-              "recall": 0.0,
-              "median_delay_s": NaN
+              "n": 5,
+              "recall": 0.8,
+              "median_delay_s": 35.774474269478105
             },
             "gps_spoof": {
-              "n": 8,
-              "recall": 0.25,
-              "median_delay_s": 83.40888319916482
-            },
-            "prop_damage": {
-              "n": 9,
-              "recall": 0.1111111111111111,
-              "median_delay_s": 1.779030207051818
-            }
-          },
-          "threshold": 1.3430103480326419
-        },
-        "Tuned limits": {
-          "normal_sorties": 332,
-          "normal_alarm_rate": 0.0783132530120482,
-          "healthy_alarm_rate": 0.026402640264026403,
-          "degraded_alarm_rate": 0.6206896551724138,
-          "alarms_per_100h": 57.26259119342948,
-          "events": 22,
-          "recall": 0.7272727272727273,
-          "failure_events": 6,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 1.9124087387770885,
-          "median_lead_s": 55.25,
-          "subsystem_accuracy": 0.9375,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 56.75,
-          "precision_at_prevalence": {
-            "0.005": 0.044586201107940246,
-            "0.02": 0.15932813437312537
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 1,
-              "recall": 1.0,
-              "median_delay_s": 24.67464448713804
-            },
-            "gps_jam": {
               "n": 4,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "gps_spoof": {
-              "n": 8,
-              "recall": 0.75,
-              "median_delay_s": 24.03331969638316
+              "recall": 1.0,
+              "median_delay_s": 59.52646222025953
             },
             "prop_damage": {
-              "n": 9,
-              "recall": 1.0,
-              "median_delay_s": 1.6717700837976963
+              "n": 7,
+              "recall": 0.8571428571428571,
+              "median_delay_s": 1.86895042133645
             }
           },
-          "threshold": 1.009661769484605
+          "threshold": 3.073755414820951
         },
         "Isolation Forest": {
-          "normal_sorties": 332,
-          "normal_alarm_rate": 0.06626506024096386,
-          "healthy_alarm_rate": 0.0231023102310231,
-          "degraded_alarm_rate": 0.5172413793103449,
-          "alarms_per_100h": 48.45296177905571,
-          "events": 22,
-          "recall": 0.09090909090909091,
-          "failure_events": 6,
-          "recall_failure_events": 0.16666666666666666,
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.00784313725490196,
+          "no_fault_alarm_rate": 0.02967359050445104,
+          "healthy_alarm_rate": 0.006644518272425249,
+          "degraded_alarm_rate": 0.2222222222222222,
+          "alarms_per_100h": 5.694242883184981,
+          "events": 17,
+          "recall": 0.11764705882352941,
+          "failure_events": 4,
+          "recall_failure_events": 0.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 62.97683734709493,
-          "median_lead_s": 45.5,
+          "median_delay_s": 151.22040508627768,
+          "median_lead_s": NaN,
           "subsystem_accuracy": NaN,
           "motor_accuracy": NaN,
           "end_of_life_failures": 6,
           "end_of_life_warned": 0.3333333333333333,
-          "end_of_life_median_lead_s": 196.5,
+          "end_of_life_median_lead_s": 238.25,
           "precision_at_prevalence": {
-            "0.005": 0.006846772530418642,
-            "0.02": 0.027235438884331418
+            "0.005": 0.07009345794392524,
+            "0.02": 0.23437500000000003
           },
           "by_event": {
             "esc_desync": {
               "n": 1,
               "recall": 1.0,
-              "median_delay_s": 38.17464448713804
+              "median_delay_s": 37.742147253527605
             },
             "gps_jam": {
-              "n": 4,
+              "n": 5,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "gps_spoof": {
-              "n": 8,
+              "n": 4,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "prop_damage": {
-              "n": 9,
-              "recall": 0.1111111111111111,
-              "median_delay_s": 87.77903020705182
+              "n": 7,
+              "recall": 0.14285714285714285,
+              "median_delay_s": 264.69866291902775
             }
           },
-          "threshold": 0.6486250411637621
+          "threshold": 0.6262169147669965
         },
         "Autoencoder": {
-          "normal_sorties": 332,
-          "normal_alarm_rate": 0.07228915662650602,
-          "healthy_alarm_rate": 0.0033003300330033004,
-          "degraded_alarm_rate": 0.7931034482758621,
-          "alarms_per_100h": 52.85777648624259,
-          "events": 22,
-          "recall": 0.8181818181818182,
-          "failure_events": 6,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 2.8229808246144614,
-          "median_lead_s": 10.5,
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.04154302670623145,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.3888888888888889,
+          "alarms_per_100h": 0.0,
+          "events": 17,
+          "recall": 0.058823529411764705,
+          "failure_events": 4,
+          "recall_failure_events": 0.0,
+          "alarm_after_failure_only": 2,
+          "median_delay_s": 19.242147253527605,
+          "median_lead_s": NaN,
           "subsystem_accuracy": NaN,
           "motor_accuracy": NaN,
           "end_of_life_failures": 6,
           "end_of_life_warned": 0.5,
-          "end_of_life_median_lead_s": 238.5,
+          "end_of_life_median_lead_s": 295.0,
           "precision_at_prevalence": {
-            "0.005": 0.053814566673870766,
-            "0.02": 0.18764129615674457
+            "0.005": 1.0,
+            "0.02": 1.0
           },
           "by_event": {
             "esc_desync": {
               "n": 1,
               "recall": 1.0,
-              "median_delay_s": 5.174644487138039
+              "median_delay_s": 19.242147253527605
             },
             "gps_jam": {
-              "n": 4,
-              "recall": 0.5,
-              "median_delay_s": 22.71147948925008
+              "n": 5,
+              "recall": 0.0,
+              "median_delay_s": NaN
             },
             "gps_spoof": {
-              "n": 8,
-              "recall": 0.75,
-              "median_delay_s": 55.28331969638316
+              "n": 4,
+              "recall": 0.0,
+              "median_delay_s": NaN
             },
             "prop_damage": {
-              "n": 9,
-              "recall": 1.0,
-              "median_delay_s": 2.3822026431522545
+              "n": 7,
+              "recall": 0.0,
+              "median_delay_s": NaN
             }
           },
-          "threshold": 3.149714458083375
+          "threshold": 4.095436497660184
         },
         "NBM + CUSUM": {
-          "normal_sorties": 332,
-          "normal_alarm_rate": 0.05421686746987952,
-          "healthy_alarm_rate": 0.013201320132013201,
-          "degraded_alarm_rate": 0.4827586206896552,
-          "alarms_per_100h": 39.643332364681946,
-          "events": 22,
-          "recall": 0.8181818181818182,
-          "failure_events": 6,
+          "normal_sorties": 255,
+          "normal_alarm_rate": 0.0196078431372549,
+          "no_fault_alarm_rate": 0.03560830860534125,
+          "healthy_alarm_rate": 0.016611295681063124,
+          "degraded_alarm_rate": 0.19444444444444445,
+          "alarms_per_100h": 14.235607207962452,
+          "events": 17,
+          "recall": 0.8235294117647058,
+          "failure_events": 4,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 13.554187333257616,
-          "median_lead_s": 36.75,
+          "median_delay_s": 32.447155494357105,
+          "median_lead_s": 27.0,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": 1.0,
           "end_of_life_failures": 6,
-          "end_of_life_warned": 0.5,
-          "end_of_life_median_lead_s": 79.0,
+          "end_of_life_warned": 0.3333333333333333,
+          "end_of_life_median_lead_s": 13.0,
           "precision_at_prevalence": {
-            "0.005": 0.07048832271762208,
-            "0.02": 0.2354609929078014
+            "0.005": 0.17427385892116184,
+            "0.02": 0.4615384615384615
           },
           "by_event": {
             "esc_desync": {
               "n": 1,
               "recall": 1.0,
-              "median_delay_s": 24.67464448713804
+              "median_delay_s": 18.742147253527605
             },
             "gps_jam": {
-              "n": 4,
-              "recall": 0.5,
-              "median_delay_s": 74.71147948925008
+              "n": 5,
+              "recall": 1.0,
+              "median_delay_s": 5.641495149174261
             },
             "gps_spoof": {
-              "n": 8,
-              "recall": 0.75,
-              "median_delay_s": 37.390130079056036
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 41.02646222025953
             },
             "prop_damage": {
-              "n": 9,
-              "recall": 1.0,
-              "median_delay_s": 1.779030207051818
+              "n": 7,
+              "recall": 0.5714285714285714,
+              "median_delay_s": 226.5756164709258
             }
           },
-          "threshold": 1.5112268822043171
+          "threshold": 1.6073194047226464
         }
       },
       "prognostics": {
         "condition_based": {
           "failures_total": 6,
-          "prevented": 4,
-          "cost_per_100_flights": 8972.222222222223,
+          "prevented": 5,
+          "cost_per_100_flights": 5000.0,
           "false_removals": 0,
-          "true_removals": 4,
-          "median_lead_flights": 7.0
+          "true_removals": 5,
+          "median_lead_flights": 3.0
         },
         "fixed_interval": {
           "failures_total": 6,
           "prevented": 2,
           "cost_per_100_flights": 19666.666666666668,
           "motor_interval": 20,
-          "battery_interval": 1000000
+          "battery_interval": 1000000,
+          "swaps": 9,
+          "healthy_swaps": 7
         },
         "run_to_failure": {
           "failures_total": 6,
@@ -1023,326 +2371,14 @@
           "false_removals": 0
         },
         "alert_level": {
-          "motor1": 0.2916593667252653,
-          "motor2": 0.2916593667252653,
-          "motor3": 0.2916593667252653,
-          "motor4": 0.2916593667252653,
-          "battery": 11.630335449422581
+          "motor1": 0.351647618807093,
+          "motor2": 0.351647618807093,
+          "motor3": 0.351647618807093,
+          "motor4": 0.351647618807093,
+          "battery": 12.153908879107432
         },
         "alert_multiplier": {
-          "motor": 2.5,
-          "battery": 2.0
-        }
-      },
-      "fixed_intervals": {
-        "motor": 20,
-        "battery": 1000000
-      },
-      "runtime_s": 188.5699906349182
-    },
-    {
-      "seed": 23,
-      "split": {
-        "train": [
-          "FL-03",
-          "FL-12",
-          "FL-27",
-          "FL-22",
-          "FL-11",
-          "FL-05",
-          "FL-29",
-          "FL-17",
-          "FL-24",
-          "FL-07",
-          "FL-19",
-          "FL-26",
-          "FL-04",
-          "FL-30",
-          "FL-09"
-        ],
-        "calib": [
-          "FL-01",
-          "FL-20",
-          "FL-13",
-          "FL-21",
-          "FL-14",
-          "FL-08"
-        ],
-        "test": [
-          "FL-06",
-          "FL-18",
-          "FL-15",
-          "FL-23",
-          "FL-10",
-          "FL-28",
-          "FL-25",
-          "FL-02",
-          "FL-16"
-        ]
-      },
-      "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 339,
-          "normal_alarm_rate": 0.02064896755162242,
-          "healthy_alarm_rate": 0.0064516129032258064,
-          "degraded_alarm_rate": 0.1724137931034483,
-          "alarms_per_100h": 15.061996252431884,
-          "events": 17,
-          "recall": 0.5882352941176471,
-          "failure_events": 7,
-          "recall_failure_events": 0.7142857142857143,
-          "alarm_after_failure_only": 2,
-          "median_delay_s": 36.310283861123764,
-          "median_lead_s": 19.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 106.5,
-          "precision_at_prevalence": {
-            "0.005": 0.12522625688005615,
-            "0.02": 0.367639084697972
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "gps_jam": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 29.74991957187808
-            },
-            "gps_spoof": {
-              "n": 7,
-              "recall": 0.7142857142857143,
-              "median_delay_s": 42.93262508762575
-            },
-            "prop_damage": {
-              "n": 4,
-              "recall": 0.5,
-              "median_delay_s": 17.628033244829766
-            }
-          },
-          "threshold": 1.05362997244903
-        },
-        "Tuned limits": {
-          "normal_sorties": 339,
-          "normal_alarm_rate": 0.04424778761061947,
-          "healthy_alarm_rate": 0.01935483870967742,
-          "degraded_alarm_rate": 0.3103448275862069,
-          "alarms_per_100h": 32.27570625521118,
-          "events": 17,
-          "recall": 0.7647058823529411,
-          "failure_events": 7,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 23.726162802626277,
-          "median_lead_s": 34.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.5,
-          "end_of_life_median_lead_s": 206.0,
-          "precision_at_prevalence": {
-            "0.005": 0.07990644038294169,
-            "0.02": 0.2607383741569045
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 143.03014146921095
-            },
-            "gps_jam": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 27.74991957187808
-            },
-            "gps_spoof": {
-              "n": 7,
-              "recall": 0.8571428571428571,
-              "median_delay_s": 22.341202450712103
-            },
-            "prop_damage": {
-              "n": 4,
-              "recall": 0.5,
-              "median_delay_s": 4.378033244829766
-            }
-          },
-          "threshold": 1.0264284100936096
-        },
-        "Isolation Forest": {
-          "normal_sorties": 339,
-          "normal_alarm_rate": 0.06784660766961652,
-          "healthy_alarm_rate": 0.025806451612903226,
-          "degraded_alarm_rate": 0.5172413793103449,
-          "alarms_per_100h": 49.48941625799048,
-          "events": 17,
-          "recall": 0.11764705882352941,
-          "failure_events": 7,
-          "recall_failure_events": 0.2857142857142857,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 114.78014146921096,
-          "median_lead_s": 39.75,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.5,
-          "end_of_life_median_lead_s": 206.0,
-          "precision_at_prevalence": {
-            "0.005": 0.00863837323378394,
-            "0.02": 0.034178555225084443
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 114.78014146921096
-            },
-            "gps_jam": {
-              "n": 3,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "gps_spoof": {
-              "n": 7,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "prop_damage": {
-              "n": 4,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            }
-          },
-          "threshold": 0.641461676468712
-        },
-        "Autoencoder": {
-          "normal_sorties": 339,
-          "normal_alarm_rate": 0.05309734513274336,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.6206896551724138,
-          "alarms_per_100h": 38.73084750625342,
-          "events": 17,
-          "recall": 0.8235294117647058,
-          "failure_events": 7,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 36.60330741710665,
-          "median_lead_s": 21.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 188.75,
-          "precision_at_prevalence": {
-            "0.005": 0.07230347349177331,
-            "0.02": 0.24042553191489363
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 8.603447918007078
-            },
-            "gps_jam": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 10.249919571878081
-            },
-            "gps_spoof": {
-              "n": 7,
-              "recall": 0.7142857142857143,
-              "median_delay_s": 51.03191408727611
-            },
-            "prop_damage": {
-              "n": 4,
-              "recall": 0.75,
-              "median_delay_s": 100.89457378481649
-            }
-          },
-          "threshold": 2.3065096251214094
-        },
-        "NBM + CUSUM": {
-          "normal_sorties": 339,
-          "normal_alarm_rate": 0.02064896755162242,
-          "healthy_alarm_rate": 0.012903225806451613,
-          "degraded_alarm_rate": 0.10344827586206896,
-          "alarms_per_100h": 15.061996252431884,
-          "events": 17,
-          "recall": 0.6470588235294118,
-          "failure_events": 7,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 39.93262508762575,
-          "median_lead_s": 21.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": 1.0,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.5,
-          "end_of_life_median_lead_s": 5.5,
-          "precision_at_prevalence": {
-            "0.005": 0.1360452389638818,
-            "0.02": 0.39006276150627617
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 143.03014146921095
-            },
-            "gps_jam": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 6.088653634971422
-            },
-            "gps_spoof": {
-              "n": 7,
-              "recall": 0.7142857142857143,
-              "median_delay_s": 39.93262508762575
-            },
-            "prop_damage": {
-              "n": 4,
-              "recall": 0.25,
-              "median_delay_s": 241.18290798690828
-            }
-          },
-          "threshold": 1.862177510727667
-        }
-      },
-      "prognostics": {
-        "condition_based": {
-          "failures_total": 4,
-          "prevented": 4,
-          "cost_per_100_flights": 638.8888888888889,
-          "false_removals": 0,
-          "true_removals": 4,
-          "median_lead_flights": 6.5
-        },
-        "fixed_interval": {
-          "failures_total": 4,
-          "prevented": 2,
-          "cost_per_100_flights": 11333.333333333334,
-          "motor_interval": 20,
-          "battery_interval": 1000000
-        },
-        "run_to_failure": {
-          "failures_total": 4,
-          "prevented": 0,
-          "cost_per_100_flights": 16666.666666666668,
-          "false_removals": 0
-        },
-        "alert_level": {
-          "motor1": 0.38319669374334975,
-          "motor2": 0.38319669374334975,
-          "motor3": 0.38319669374334975,
-          "motor4": 0.38319669374334975,
-          "battery": 9.010741277399992
-        },
-        "alert_multiplier": {
-          "motor": 2.5,
+          "motor": 1.0,
           "battery": 1.5
         }
       },
@@ -1350,10 +2386,10 @@
         "motor": 20,
         "battery": 1000000
       },
-      "runtime_s": 178.71042704582214
+      "runtime_s": 175.40643882751465
     },
     {
-      "seed": 42,
+      "seed": 1005,
       "split": {
         "train": [
           "FL-03",
@@ -1393,243 +2429,322 @@
         ]
       },
       "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 342,
-          "normal_alarm_rate": 0.02046783625730994,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.15555555555555556,
-          "alarms_per_100h": 15.130273455676404,
-          "events": 14,
-          "recall": 0.35714285714285715,
-          "failure_events": 5,
-          "recall_failure_events": 0.8,
+        "Default limits, as shipped": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.032407407407407406,
+          "no_fault_alarm_rate": 0.06567164179104477,
+          "healthy_alarm_rate": 0.05194805194805195,
+          "degraded_alarm_rate": 0.2222222222222222,
+          "alarms_per_100h": 24.160031446390136,
+          "events": 20,
+          "recall": 0.8,
+          "failure_events": 11,
+          "recall_failure_events": 0.9090909090909091,
           "alarm_after_failure_only": 1,
-          "median_delay_s": 39.93060466142538,
-          "median_lead_s": 14.5,
+          "median_delay_s": 35.29986467054994,
+          "median_lead_s": 16.75,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.75,
-          "end_of_life_median_lead_s": 380.0,
-          "precision_at_prevalence": {
-            "0.005": 0.08061474636997926,
-            "0.02": 0.2625921375921376
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "gps_spoof": {
-              "n": 4,
-              "recall": 1.0,
-              "median_delay_s": 44.39575872388758
-            },
-            "prop_damage": {
-              "n": 7,
-              "recall": 0.14285714285714285,
-              "median_delay_s": 6.621996438095692
-            }
-          },
-          "threshold": 1.1367508986802022
-        },
-        "Tuned limits": {
-          "normal_sorties": 342,
-          "normal_alarm_rate": 0.06140350877192982,
-          "healthy_alarm_rate": 0.020202020202020204,
-          "degraded_alarm_rate": 0.3333333333333333,
-          "alarms_per_100h": 45.390820367029214,
-          "events": 14,
-          "recall": 0.7142857142857143,
-          "failure_events": 5,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 49.219791136248276,
-          "median_lead_s": 29.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
+          "end_of_life_failures": 5,
           "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 302.5,
+          "end_of_life_median_lead_s": 182.0,
           "precision_at_prevalence": {
-            "0.005": 0.055227206666020746,
-            "0.02": 0.1918545944126557
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 107.96459955844426
-            },
-            "gps_spoof": {
-              "n": 4,
-              "recall": 1.0,
-              "median_delay_s": 19.51141299350408
-            },
-            "prop_damage": {
-              "n": 7,
-              "recall": 0.42857142857142855,
-              "median_delay_s": 80.15126424675503
-            }
-          },
-          "threshold": 1.009185352371676
-        },
-        "Isolation Forest": {
-          "normal_sorties": 342,
-          "normal_alarm_rate": 0.043859649122807015,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.3333333333333333,
-          "alarms_per_100h": 32.42201454787801,
-          "events": 14,
-          "recall": 0.21428571428571427,
-          "failure_events": 5,
-          "recall_failure_events": 0.2,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 68.46459955844426,
-          "median_lead_s": 15.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.75,
-          "end_of_life_median_lead_s": 382.0,
-          "precision_at_prevalence": {
-            "0.005": 0.023963004484304936,
-            "0.02": 0.09066808059384943
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 68.46459955844426
-            },
-            "gps_spoof": {
-              "n": 4,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "prop_damage": {
-              "n": 7,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            }
-          },
-          "threshold": 0.6380119141819971
-        },
-        "Autoencoder": {
-          "normal_sorties": 342,
-          "normal_alarm_rate": 0.09649122807017543,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.7333333333333333,
-          "alarms_per_100h": 71.32843200533162,
-          "events": 14,
-          "recall": 0.5,
-          "failure_events": 5,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 32.93060466142538,
-          "median_lead_s": 17.0,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.75,
-          "end_of_life_median_lead_s": 382.0,
-          "precision_at_prevalence": {
-            "0.005": 0.02537845057880677,
-            "0.02": 0.09563758389261745
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 15.144445517681277
-            },
-            "gps_spoof": {
-              "n": 4,
-              "recall": 1.0,
-              "median_delay_s": 46.26141299350408
-            },
-            "prop_damage": {
-              "n": 7,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            }
-          },
-          "threshold": 2.1281694450520923
-        },
-        "NBM + CUSUM": {
-          "normal_sorties": 342,
-          "normal_alarm_rate": 0.05263157894736842,
-          "healthy_alarm_rate": 0.013468013468013467,
-          "degraded_alarm_rate": 0.3111111111111111,
-          "alarms_per_100h": 38.906417457453614,
-          "events": 14,
-          "recall": 0.6428571428571429,
-          "failure_events": 5,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 56.71587505754283,
-          "median_lead_s": 24.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": 1.0,
-          "end_of_life_failures": 4,
-          "end_of_life_warned": 0.75,
-          "end_of_life_median_lead_s": 1.5,
-          "precision_at_prevalence": {
-            "0.005": 0.05782888062225229,
-            "0.02": 0.19953325554259047
+            "0.005": 0.11035892195682717,
+            "0.02": 0.3350135711516092
           },
           "by_event": {
             "esc_desync": {
               "n": 3,
               "recall": 0.6666666666666666,
-              "median_delay_s": 92.93016028761205
+              "median_delay_s": 105.67969952070587
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 31.485345019893543
             },
             "gps_spoof": {
-              "n": 4,
-              "recall": 1.0,
-              "median_delay_s": 24.26141299350408
+              "n": 11,
+              "recall": 0.8181818181818182,
+              "median_delay_s": 39.25498400839675
             },
             "prop_damage": {
-              "n": 7,
-              "recall": 0.42857142857142855,
-              "median_delay_s": 276.9653926134113
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 13.617954911297403
             }
           },
-          "threshold": 1.5817667784109566
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.0029850746268656717,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.037037037037037035,
+          "alarms_per_100h": 0.0,
+          "events": 20,
+          "recall": 0.55,
+          "failure_events": 11,
+          "recall_failure_events": 0.8181818181818182,
+          "alarm_after_failure_only": 2,
+          "median_delay_s": 46.27754271074696,
+          "median_lead_s": 9.0,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.4,
+          "end_of_life_median_lead_s": 292.25,
+          "precision_at_prevalence": {
+            "0.005": 1.0,
+            "0.02": 1.0
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 37.81749707389932
+            },
+            "gps_spoof": {
+              "n": 11,
+              "recall": 0.8181818181818182,
+              "median_delay_s": 47.98327184923593
+            },
+            "prop_damage": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 1.209123667889447
+        },
+        "Tuned limits": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.020895522388059702,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.25925925925925924,
+          "alarms_per_100h": 0.0,
+          "events": 20,
+          "recall": 0.25,
+          "failure_events": 11,
+          "recall_failure_events": 0.2727272727272727,
+          "alarm_after_failure_only": 6,
+          "median_delay_s": 54.11645749186394,
+          "median_lead_s": 0.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.4,
+          "end_of_life_median_lead_s": 349.25,
+          "precision_at_prevalence": {
+            "0.005": 1.0,
+            "0.02": 1.0
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 159.06583368911035
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 11,
+              "recall": 0.09090909090909091,
+              "median_delay_s": 54.11645749186394
+            },
+            "prop_damage": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 7.617954911297403
+            }
+          },
+          "threshold": 3.9361136017776786
+        },
+        "Isolation Forest": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.032407407407407406,
+          "no_fault_alarm_rate": 0.0626865671641791,
+          "healthy_alarm_rate": 0.025974025974025976,
+          "degraded_alarm_rate": 0.48148148148148145,
+          "alarms_per_100h": 24.160031446390136,
+          "events": 20,
+          "recall": 0.15,
+          "failure_events": 11,
+          "recall_failure_events": 0.18181818181818182,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 94.40797718619831,
+          "median_lead_s": 40.0,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.4,
+          "end_of_life_median_lead_s": 349.25,
+          "precision_at_prevalence": {
+            "0.005": 0.022730461624807075,
+            "0.02": 0.08630793819925413
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 94.40797718619831
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 11,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "prop_damage": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 0.6293059224691114
+        },
+        "Autoencoder": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.013888888888888888,
+          "no_fault_alarm_rate": 0.0626865671641791,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.7777777777777778,
+          "alarms_per_100h": 10.354299191310059,
+          "events": 20,
+          "recall": 0.6,
+          "failure_events": 11,
+          "recall_failure_events": 1.0,
+          "alarm_after_failure_only": 0,
+          "median_delay_s": 49.29862723709503,
+          "median_lead_s": 13.5,
+          "subsystem_accuracy": NaN,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.4,
+          "end_of_life_median_lead_s": 349.25,
+          "precision_at_prevalence": {
+            "0.005": 0.17836498761354255,
+            "0.02": 0.4685466377440347
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 53.22369019202239
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            },
+            "gps_spoof": {
+              "n": 11,
+              "recall": 0.8181818181818182,
+              "median_delay_s": 48.75498400839675
+            },
+            "prop_damage": {
+              "n": 3,
+              "recall": 0.0,
+              "median_delay_s": NaN
+            }
+          },
+          "threshold": 2.0834450199505747
+        },
+        "NBM + CUSUM": {
+          "normal_sorties": 216,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.0029850746268656717,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.037037037037037035,
+          "alarms_per_100h": 0.0,
+          "events": 20,
+          "recall": 0.45,
+          "failure_events": 11,
+          "recall_failure_events": 0.36363636363636365,
+          "alarm_after_failure_only": 2,
+          "median_delay_s": 104.40797718619831,
+          "median_lead_s": 3.75,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": 1.0,
+          "end_of_life_failures": 5,
+          "end_of_life_warned": 0.4,
+          "end_of_life_median_lead_s": 1.5,
+          "precision_at_prevalence": {
+            "0.005": 1.0,
+            "0.02": 1.0
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 158.06583368911035
+            },
+            "gps_jam": {
+              "n": 3,
+              "recall": 0.6666666666666666,
+              "median_delay_s": 163.06749707389932
+            },
+            "gps_spoof": {
+              "n": 11,
+              "recall": 0.18181818181818182,
+              "median_delay_s": 95.20861861783052
+            },
+            "prop_damage": {
+              "n": 3,
+              "recall": 1.0,
+              "median_delay_s": 5.92024169103712
+            }
+          },
+          "threshold": 2.8640433591417978
         }
       },
       "prognostics": {
         "condition_based": {
-          "failures_total": 4,
-          "prevented": 4,
-          "cost_per_100_flights": 763.8888888888889,
+          "failures_total": 5,
+          "prevented": 3,
+          "cost_per_100_flights": 8902.777777777777,
           "false_removals": 1,
-          "true_removals": 4,
-          "median_lead_flights": 7.5
+          "true_removals": 3,
+          "median_lead_flights": 6.0
         },
         "fixed_interval": {
-          "failures_total": 4,
-          "prevented": 3,
-          "cost_per_100_flights": 7166.666666666667,
+          "failures_total": 5,
+          "prevented": 2,
+          "cost_per_100_flights": 15500.0,
           "motor_interval": 20,
-          "battery_interval": 1000000
+          "battery_interval": 1000000,
+          "swaps": 9,
+          "healthy_swaps": 7
         },
         "run_to_failure": {
-          "failures_total": 4,
+          "failures_total": 5,
           "prevented": 0,
-          "cost_per_100_flights": 16666.666666666668,
+          "cost_per_100_flights": 20833.333333333332,
           "false_removals": 0
         },
         "alert_level": {
-          "motor1": 0.42922942524480756,
-          "motor2": 0.42922942524480756,
-          "motor3": 0.42922942524480756,
-          "motor4": 0.42922942524480756,
-          "battery": 11.549943741118652
+          "motor1": 0.25095109699759455,
+          "motor2": 0.25095109699759455,
+          "motor3": 0.25095109699759455,
+          "motor4": 0.25095109699759455,
+          "battery": 16.78709442847174
         },
         "alert_multiplier": {
-          "motor": 1.5,
+          "motor": 1.0,
           "battery": 2.0
         }
       },
@@ -1637,10 +2752,10 @@
         "motor": 20,
         "battery": 1000000
       },
-      "runtime_s": 193.90174055099487
+      "runtime_s": 193.48432064056396
     },
     {
-      "seed": 101,
+      "seed": 1006,
       "split": {
         "train": [
           "FL-03",
@@ -1680,252 +2795,306 @@
         ]
       },
       "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 340,
-          "normal_alarm_rate": 0.020588235294117647,
-          "healthy_alarm_rate": 0.01238390092879257,
-          "degraded_alarm_rate": 0.17647058823529413,
-          "alarms_per_100h": 14.92351697550056,
+        "Default limits, as shipped": {
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.09025270758122744,
+          "no_fault_alarm_rate": 0.11764705882352941,
+          "healthy_alarm_rate": 0.10397553516819572,
+          "degraded_alarm_rate": 0.46153846153846156,
+          "alarms_per_100h": 66.20738359454599,
           "events": 17,
-          "recall": 0.7058823529411765,
-          "failure_events": 5,
+          "recall": 0.6470588235294118,
+          "failure_events": 4,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 33.588525500917825,
-          "median_lead_s": 14.5,
+          "median_delay_s": 26.372367220373775,
+          "median_lead_s": 33.25,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
           "end_of_life_failures": 3,
           "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 96.5,
+          "end_of_life_median_lead_s": 147.5,
           "precision_at_prevalence": {
-            "0.005": 0.14696876913655849,
-            "0.02": 0.411663807890223
+            "0.005": 0.034774371733126384,
+            "0.02": 0.12763907506702413
           },
           "by_event": {
             "esc_desync": {
-              "n": 1,
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 98.27485497799655
+            },
+            "gps_jam": {
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 25.616947498066253
+            },
+            "gps_spoof": {
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 66.62742243440937
+            },
+            "prop_damage": {
+              "n": 7,
+              "recall": 0.42857142857142855,
+              "median_delay_s": 1.9734001653638416
+            }
+          },
+          "threshold": 1.0
+        },
+        "Default limits, rescaled": {
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.0036101083032490976,
+          "no_fault_alarm_rate": 0.0058823529411764705,
+          "healthy_alarm_rate": 0.0030581039755351682,
+          "degraded_alarm_rate": 0.07692307692307693,
+          "alarms_per_100h": 2.6482953437818395,
+          "events": 17,
+          "recall": 0.5294117647058824,
+          "failure_events": 4,
+          "recall_failure_events": 0.75,
+          "alarm_after_failure_only": 1,
+          "median_delay_s": 35.33012569122549,
+          "median_lead_s": 21.5,
+          "subsystem_accuracy": 1.0,
+          "motor_accuracy": NaN,
+          "end_of_life_failures": 3,
+          "end_of_life_warned": 1.0,
+          "end_of_life_median_lead_s": 36.5,
+          "precision_at_prevalence": {
+            "0.005": 0.42426820966643974,
+            "0.02": 0.7495490078171978
+          },
+          "by_event": {
+            "esc_desync": {
+              "n": 2,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "gps_jam": {
-              "n": 7,
-              "recall": 0.8571428571428571,
-              "median_delay_s": 27.07907687764208
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 28.116947498066253
             },
             "gps_spoof": {
-              "n": 6,
-              "recall": 0.8333333333333334,
-              "median_delay_s": 40.13550810187792
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 80.62742243440937
             },
             "prop_damage": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 2.3616974260128814
+              "n": 7,
+              "recall": 0.2857142857142857,
+              "median_delay_s": 24.21261434473675
             }
           },
-          "threshold": 1.0403707099703154
+          "threshold": 1.0886158465784819
         },
         "Tuned limits": {
-          "normal_sorties": 340,
-          "normal_alarm_rate": 0.03823529411764706,
-          "healthy_alarm_rate": 0.02476780185758514,
-          "degraded_alarm_rate": 0.29411764705882354,
-          "alarms_per_100h": 27.715102954501038,
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.008823529411764706,
+          "healthy_alarm_rate": 0.0,
+          "degraded_alarm_rate": 0.23076923076923078,
+          "alarms_per_100h": 0.0,
           "events": 17,
-          "recall": 0.8235294117647058,
-          "failure_events": 5,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 29.432514079765923,
-          "median_lead_s": 32.5,
+          "recall": 0.5882352941176471,
+          "failure_events": 4,
+          "recall_failure_events": 0.5,
+          "alarm_after_failure_only": 2,
+          "median_delay_s": 30.711435120665442,
+          "median_lead_s": 1.5,
           "subsystem_accuracy": 1.0,
           "motor_accuracy": NaN,
           "end_of_life_failures": 3,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 90.5,
+          "end_of_life_warned": 0.3333333333333333,
+          "end_of_life_median_lead_s": 150.0,
           "precision_at_prevalence": {
-            "0.005": 0.09766306243460063,
-            "0.02": 0.3053435114503817
+            "0.005": 1.0,
+            "0.02": 1.0
           },
           "by_event": {
             "esc_desync": {
-              "n": 1,
-              "recall": 1.0,
-              "median_delay_s": 0.0892276861350183
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 132.77485497799654
             },
             "gps_jam": {
-              "n": 7,
-              "recall": 0.7142857142857143,
-              "median_delay_s": 33.38998432080547
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 40.36152777575873
             },
             "gps_spoof": {
-              "n": 6,
-              "recall": 1.0,
-              "median_delay_s": 23.570847252432145
+              "n": 4,
+              "recall": 0.25,
+              "median_delay_s": 104.62742243440937
             },
             "prop_damage": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 26.86268209085364
+              "n": 7,
+              "recall": 0.7142857142857143,
+              "median_delay_s": 1.9734001653638416
             }
           },
-          "threshold": 1.0141377426085998
+          "threshold": 3.6213380066603635
         },
         "Isolation Forest": {
-          "normal_sorties": 340,
-          "normal_alarm_rate": 0.06764705882352941,
-          "healthy_alarm_rate": 0.05263157894736842,
-          "degraded_alarm_rate": 0.35294117647058826,
-          "alarms_per_100h": 49.03441291950184,
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.020588235294117647,
+          "healthy_alarm_rate": 0.0030581039755351682,
+          "degraded_alarm_rate": 0.46153846153846156,
+          "alarms_per_100h": 0.0,
           "events": 17,
           "recall": 0.058823529411764705,
-          "failure_events": 5,
-          "recall_failure_events": 0.0,
+          "failure_events": 4,
+          "recall_failure_events": 0.25,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 106.08922768613502,
-          "median_lead_s": NaN,
+          "median_delay_s": 105.27485497799655,
+          "median_lead_s": 28.5,
           "subsystem_accuracy": NaN,
           "motor_accuracy": NaN,
           "end_of_life_failures": 3,
           "end_of_life_warned": 0.3333333333333333,
-          "end_of_life_median_lead_s": 207.0,
+          "end_of_life_median_lead_s": 150.0,
           "precision_at_prevalence": {
-            "0.005": 0.004350663476180119,
-            "0.02": 0.01743679163034002
+            "0.005": 1.0,
+            "0.02": 1.0
           },
           "by_event": {
             "esc_desync": {
-              "n": 1,
-              "recall": 1.0,
-              "median_delay_s": 106.08922768613502
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 105.27485497799655
             },
             "gps_jam": {
-              "n": 7,
+              "n": 4,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "gps_spoof": {
-              "n": 6,
+              "n": 4,
               "recall": 0.0,
               "median_delay_s": NaN
             },
             "prop_damage": {
-              "n": 3,
+              "n": 7,
               "recall": 0.0,
               "median_delay_s": NaN
             }
           },
-          "threshold": 0.6230005373546467
+          "threshold": 0.641084342992446
         },
         "Autoencoder": {
-          "normal_sorties": 340,
-          "normal_alarm_rate": 0.052941176470588235,
-          "healthy_alarm_rate": 0.018575851393188854,
-          "degraded_alarm_rate": 0.7058823529411765,
-          "alarms_per_100h": 38.37475793700144,
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.0,
+          "no_fault_alarm_rate": 0.023529411764705882,
+          "healthy_alarm_rate": 0.0030581039755351682,
+          "degraded_alarm_rate": 0.5384615384615384,
+          "alarms_per_100h": 0.0,
           "events": 17,
-          "recall": 0.7647058823529411,
-          "failure_events": 5,
+          "recall": 0.47058823529411764,
+          "failure_events": 4,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 10.198287841773208,
-          "median_lead_s": 16.5,
+          "median_delay_s": 66.49989482739157,
+          "median_lead_s": 19.0,
           "subsystem_accuracy": NaN,
           "motor_accuracy": NaN,
           "end_of_life_failures": 3,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 182.0,
+          "end_of_life_warned": 0.6666666666666666,
+          "end_of_life_median_lead_s": 136.75,
           "precision_at_prevalence": {
-            "0.005": 0.0676730869338886,
-            "0.02": 0.2276707530647986
+            "0.005": 1.0,
+            "0.02": 1.0
           },
           "by_event": {
             "esc_desync": {
-              "n": 1,
+              "n": 2,
               "recall": 1.0,
-              "median_delay_s": 43.08922768613502
+              "median_delay_s": 11.278414051615961
             },
             "gps_jam": {
-              "n": 7,
-              "recall": 0.8571428571428571,
-              "median_delay_s": 8.70635478262355
+              "n": 4,
+              "recall": 0.5,
+              "median_delay_s": 83.60124645579964
             },
             "gps_spoof": {
-              "n": 6,
-              "recall": 0.8333333333333334,
-              "median_delay_s": 40.010255318264825
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 81.12742243440937
             },
             "prop_damage": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 6.361697426012881
+              "n": 7,
+              "recall": 0.14285714285714285,
+              "median_delay_s": 105.95182852410966
             }
           },
-          "threshold": 1.6234287178877336
+          "threshold": 2.5600864091010194
         },
         "NBM + CUSUM": {
-          "normal_sorties": 340,
-          "normal_alarm_rate": 0.0058823529411764705,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.11764705882352941,
-          "alarms_per_100h": 4.26386199300016,
+          "normal_sorties": 277,
+          "normal_alarm_rate": 0.021660649819494584,
+          "no_fault_alarm_rate": 0.026470588235294117,
+          "healthy_alarm_rate": 0.021406727828746176,
+          "degraded_alarm_rate": 0.15384615384615385,
+          "alarms_per_100h": 15.889772062691035,
           "events": 17,
-          "recall": 0.6470588235294118,
-          "failure_events": 5,
+          "recall": 0.5882352941176471,
+          "failure_events": 4,
           "recall_failure_events": 1.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": 22.198287841773208,
-          "median_lead_s": 10.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "median_delay_s": 39.90649154410338,
+          "median_lead_s": 36.0,
+          "subsystem_accuracy": 0.9,
+          "motor_accuracy": 1.0,
           "end_of_life_failures": 3,
           "end_of_life_warned": 0.3333333333333333,
           "end_of_life_median_lead_s": 1.5,
           "precision_at_prevalence": {
-            "0.005": 0.3559870550161812,
-            "0.02": 0.6918238993710693
+            "0.005": 0.12007976417548119,
+            "0.02": 0.35659114315139034
           },
           "by_event": {
             "esc_desync": {
-              "n": 1,
-              "recall": 0.0,
-              "median_delay_s": NaN
+              "n": 2,
+              "recall": 0.5,
+              "median_delay_s": 132.27485497799654
             },
             "gps_jam": {
-              "n": 7,
-              "recall": 0.8571428571428571,
-              "median_delay_s": 17.88161900152167
+              "n": 4,
+              "recall": 1.0,
+              "median_delay_s": 5.09582673349211
             },
             "gps_spoof": {
-              "n": 6,
-              "recall": 0.8333333333333334,
-              "median_delay_s": 44.13550810187792
+              "n": 4,
+              "recall": 0.75,
+              "median_delay_s": 50.62742243440937
             },
             "prop_damage": {
-              "n": 3,
-              "recall": 0.0,
-              "median_delay_s": NaN
+              "n": 7,
+              "recall": 0.2857142857142857,
+              "median_delay_s": 261.4203126628896
             }
           },
-          "threshold": 2.356524203394897
+          "threshold": 1.4455842723239933
         }
       },
       "prognostics": {
         "condition_based": {
           "failures_total": 3,
-          "prevented": 3,
-          "cost_per_100_flights": 638.8888888888889,
-          "false_removals": 1,
+          "prevented": 2,
+          "cost_per_100_flights": 4680.555555555556,
+          "false_removals": 0,
           "true_removals": 3,
-          "median_lead_flights": 3.0
+          "median_lead_flights": 6.0
         },
         "fixed_interval": {
           "failures_total": 3,
           "prevented": 1,
           "cost_per_100_flights": 11333.333333333334,
-          "motor_interval": 20,
-          "battery_interval": 1000000
+          "motor_interval": 25,
+          "battery_interval": 1000000,
+          "swaps": 9,
+          "healthy_swaps": 8
         },
         "run_to_failure": {
           "failures_total": 3,
@@ -1934,323 +3103,11 @@
           "false_removals": 0
         },
         "alert_level": {
-          "motor1": 0.24911457373742352,
-          "motor2": 0.24911457373742352,
-          "motor3": 0.24911457373742352,
-          "motor4": 0.24911457373742352,
-          "battery": 12.292498830589945
-        },
-        "alert_multiplier": {
-          "motor": 1.0,
-          "battery": 2.0
-        }
-      },
-      "fixed_intervals": {
-        "motor": 20,
-        "battery": 1000000
-      },
-      "runtime_s": 207.7238359451294
-    },
-    {
-      "seed": 2024,
-      "split": {
-        "train": [
-          "FL-03",
-          "FL-12",
-          "FL-27",
-          "FL-22",
-          "FL-11",
-          "FL-05",
-          "FL-29",
-          "FL-17",
-          "FL-24",
-          "FL-07",
-          "FL-19",
-          "FL-26",
-          "FL-04",
-          "FL-30",
-          "FL-09"
-        ],
-        "calib": [
-          "FL-01",
-          "FL-20",
-          "FL-13",
-          "FL-21",
-          "FL-14",
-          "FL-08"
-        ],
-        "test": [
-          "FL-06",
-          "FL-18",
-          "FL-15",
-          "FL-23",
-          "FL-10",
-          "FL-28",
-          "FL-25",
-          "FL-02",
-          "FL-16"
-        ]
-      },
-      "detection": {
-        "Autopilot limits": {
-          "normal_sorties": 334,
-          "normal_alarm_rate": 0.05688622754491018,
-          "healthy_alarm_rate": 0.021505376344086023,
-          "degraded_alarm_rate": 0.23636363636363636,
-          "alarms_per_100h": 42.27963901594759,
-          "events": 20,
-          "recall": 0.6,
-          "failure_events": 9,
-          "recall_failure_events": 0.8888888888888888,
-          "alarm_after_failure_only": 1,
-          "median_delay_s": 39.1604611881357,
-          "median_lead_s": 16.75,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 1.0,
-          "end_of_life_median_lead_s": 164.25,
-          "precision_at_prevalence": {
-            "0.005": 0.050334053348068515,
-            "0.02": 0.17712568499204526
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 42.814958159588116
-            },
-            "gps_jam": {
-              "n": 5,
-              "recall": 0.8,
-              "median_delay_s": 28.818914678940573
-            },
-            "gps_spoof": {
-              "n": 9,
-              "recall": 0.7777777777777778,
-              "median_delay_s": 44.90208465015536
-            },
-            "prop_damage": {
-              "n": 3,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            }
-          },
-          "threshold": 1.035005910905599
-        },
-        "Tuned limits": {
-          "normal_sorties": 334,
-          "normal_alarm_rate": 0.059880239520958084,
-          "healthy_alarm_rate": 0.0035842293906810036,
-          "degraded_alarm_rate": 0.34545454545454546,
-          "alarms_per_100h": 44.50488317468167,
-          "events": 20,
-          "recall": 0.75,
-          "failure_events": 9,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 39.275144639312515,
-          "median_lead_s": 12.5,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 0.6666666666666666,
-          "end_of_life_median_lead_s": 164.25,
-          "precision_at_prevalence": {
-            "0.005": 0.05921285900011819,
-            "0.02": 0.20357578220235678
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 83.65632355056866
-            },
-            "gps_jam": {
-              "n": 5,
-              "recall": 0.8,
-              "median_delay_s": 32.56891467894057
-            },
-            "gps_spoof": {
-              "n": 9,
-              "recall": 0.7777777777777778,
-              "median_delay_s": 45.40208465015536
-            },
-            "prop_damage": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 4.262106698592149
-            }
-          },
-          "threshold": 1.0283789062174358
-        },
-        "Isolation Forest": {
-          "normal_sorties": 334,
-          "normal_alarm_rate": 0.09880239520958084,
-          "healthy_alarm_rate": 0.010752688172043012,
-          "degraded_alarm_rate": 0.5454545454545454,
-          "alarms_per_100h": 73.43305723822476,
-          "events": 20,
-          "recall": 0.15,
-          "failure_events": 9,
-          "recall_failure_events": 0.2222222222222222,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 122.9976889415492,
-          "median_lead_s": 9.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 0.6666666666666666,
-          "end_of_life_median_lead_s": 164.25,
-          "precision_at_prevalence": {
-            "0.005": 0.007571292560184975,
-            "0.02": 0.0300521864315278
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 89.15632355056866
-            },
-            "gps_jam": {
-              "n": 5,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "gps_spoof": {
-              "n": 9,
-              "recall": 0.0,
-              "median_delay_s": NaN
-            },
-            "prop_damage": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 330.96494563241185
-            }
-          },
-          "threshold": 0.6546009088027988
-        },
-        "Autoencoder": {
-          "normal_sorties": 334,
-          "normal_alarm_rate": 0.10179640718562874,
-          "healthy_alarm_rate": 0.0,
-          "degraded_alarm_rate": 0.6181818181818182,
-          "alarms_per_100h": 75.65830139695885,
-          "events": 20,
-          "recall": 0.6,
-          "failure_events": 9,
-          "recall_failure_events": 0.5555555555555556,
-          "alarm_after_failure_only": 1,
-          "median_delay_s": 15.551918655669624,
-          "median_lead_s": 6.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 0.6666666666666666,
-          "end_of_life_median_lead_s": 164.25,
-          "precision_at_prevalence": {
-            "0.005": 0.028766651355075792,
-            "0.02": 0.10737248178311189
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 1.0,
-              "median_delay_s": 8.4976889415492
-            },
-            "gps_jam": {
-              "n": 5,
-              "recall": 1.0,
-              "median_delay_s": 13.042508054265795
-            },
-            "gps_spoof": {
-              "n": 9,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 89.9347690018118
-            },
-            "prop_damage": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 0.4649456324118262
-            }
-          },
-          "threshold": 3.9063580463282523
-        },
-        "NBM + CUSUM": {
-          "normal_sorties": 334,
-          "normal_alarm_rate": 0.029940119760479042,
-          "healthy_alarm_rate": 0.010752688172043012,
-          "degraded_alarm_rate": 0.12727272727272726,
-          "alarms_per_100h": 22.252441587340837,
-          "events": 20,
-          "recall": 0.75,
-          "failure_events": 9,
-          "recall_failure_events": 1.0,
-          "alarm_after_failure_only": 0,
-          "median_delay_s": 44.40553469567078,
-          "median_lead_s": 7.0,
-          "subsystem_accuracy": 1.0,
-          "motor_accuracy": 0.6666666666666666,
-          "end_of_life_failures": 6,
-          "end_of_life_warned": 0.6666666666666666,
-          "end_of_life_median_lead_s": 1.5,
-          "precision_at_prevalence": {
-            "0.005": 0.11180540058022763,
-            "0.02": 0.33828494260634706
-          },
-          "by_event": {
-            "esc_desync": {
-              "n": 3,
-              "recall": 0.6666666666666666,
-              "median_delay_s": 97.15632355056866
-            },
-            "gps_jam": {
-              "n": 5,
-              "recall": 1.0,
-              "median_delay_s": 5.5457777369588825
-            },
-            "gps_spoof": {
-              "n": 9,
-              "recall": 0.7777777777777778,
-              "median_delay_s": 47.90208465015536
-            },
-            "prop_damage": {
-              "n": 3,
-              "recall": 0.3333333333333333,
-              "median_delay_s": 0.4649456324118262
-            }
-          },
-          "threshold": 2.006679394679263
-        }
-      },
-      "prognostics": {
-        "condition_based": {
-          "failures_total": 6,
-          "prevented": 6,
-          "cost_per_100_flights": 1277.7777777777778,
-          "false_removals": 2,
-          "true_removals": 6,
-          "median_lead_flights": 7.0
-        },
-        "fixed_interval": {
-          "failures_total": 6,
-          "prevented": 4,
-          "cost_per_100_flights": 11333.333333333334,
-          "motor_interval": 20,
-          "battery_interval": 1000000
-        },
-        "run_to_failure": {
-          "failures_total": 6,
-          "prevented": 0,
-          "cost_per_100_flights": 25000.0,
-          "false_removals": 0
-        },
-        "alert_level": {
-          "motor1": 0.25001829860864844,
-          "motor2": 0.25001829860864844,
-          "motor3": 0.25001829860864844,
-          "motor4": 0.25001829860864844,
-          "battery": 9.023569238052469
+          "motor1": 0.32933113408829706,
+          "motor2": 0.32933113408829706,
+          "motor3": 0.32933113408829706,
+          "motor4": 0.32933113408829706,
+          "battery": 11.74854061392336
         },
         "alert_multiplier": {
           "motor": 1.0,
@@ -2258,10 +3115,10 @@
         }
       },
       "fixed_intervals": {
-        "motor": 20,
+        "motor": 25,
         "battery": 1000000
       },
-      "runtime_s": 215.07262468338013
+      "runtime_s": 186.83785009384155
     }
   ]
 }
