@@ -63,10 +63,25 @@ def test_event_metrics_delay_lead_and_early_alarms():
     out = evaluate_detections(p, feat, flights, threshold=1.0)
     ev = out.set_index("flight_id").loc["ev"]
     assert ev.detected and ev.delay_s == 30 and ev.lead_s == 30
-    assert ev.false_alarm  # pre-onset alarm is not credited as detection
-    s = summarise(out, n_boot=50)
-    assert s["event_recall"] == 1.0 and s["healthy_false_alarm_rate"] == 0.0
-    assert s["caught_before_failure"] == 1.0
+    assert ev.alarm_before_onset  # pre-onset alarm is not credited as detection
+    s = summarise(out)
+    assert s["recall"] == 1.0 and s["normal_alarm_rate"] == 0.0
+    assert s["recall_failure_events"] == 1.0
+
+
+def test_alarm_after_failure_is_not_a_detection():
+    feat, flights = _toy(event_onset=100.0, failure=160.0)
+    p = np.zeros(len(feat))
+    p[(feat.flight_id == "ev") & (feat.t_s >= 165)] = 5  # only after the aircraft is lost
+    out = evaluate_detections(p, feat, flights, threshold=1.0).set_index("flight_id")
+    assert not out.loc["ev", "detected"] and out.loc["ev", "alarm_after_failure_only"]
+
+
+def test_precision_at_low_prevalence_is_dominated_by_false_alarms():
+    from flightline.evaluate import precision_at
+
+    assert precision_at(1.0, 0.02, 0.5) > 0.95
+    assert precision_at(1.0, 0.02, 0.005) < 0.25
 
 
 def test_threshold_detector_flags_low_cell_voltage(small_features):
