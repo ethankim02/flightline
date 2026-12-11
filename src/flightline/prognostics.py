@@ -70,17 +70,24 @@ class PrognosticsPolicy:
     watch_frac: float = 0.5  # projections only count above this fraction of the alert level
     alert_level: dict | None = None  # per-component, set by calibrate()
 
-    def calibrate(self, hi_healthy: pd.DataFrame, quantile: float = 0.995) -> PrognosticsPolicy:
-        """Base alert level = high quantile of the smoothed HI on healthy flights.
+    def calibrate(
+        self, hi_normal: pd.DataFrame, quantile: float = 0.995, pool_motors: bool = True
+    ) -> PrognosticsPolicy:
+        """Base alert level = high quantile of the smoothed HI on normal flights.
 
-        The four motors are interchangeable parts, so they share one level
-        pooled over all of them; a separate level per motor position would be
-        estimated from a quarter of the data and mostly fit noise.
+        The four motors are interchangeable parts, so by default they share one
+        level pooled over all of them; a separate level per motor position is
+        estimated from a quarter of the data (`pool_motors=False`, kept for the
+        ablation).
         """
-        sm = self._smooth(hi_healthy)
-        motor = float(np.nanquantile(sm[MOTOR_COMPONENTS].to_numpy().ravel(), quantile))
+        sm = self._smooth(hi_normal)
+        if pool_motors:
+            motor = float(np.nanquantile(sm[MOTOR_COMPONENTS].to_numpy().ravel(), quantile))
+            levels = {c: motor for c in MOTOR_COMPONENTS}
+        else:
+            levels = {c: float(np.nanquantile(sm[c], quantile)) for c in MOTOR_COMPONENTS}
         battery = float(np.nanquantile(sm["battery"], quantile))
-        self.base_level_ = {**{c: motor for c in MOTOR_COMPONENTS}, "battery": battery}
+        self.base_level_ = {**levels, "battery": battery}
         self.alert_level = dict(self.base_level_)
         return self
 
@@ -170,125 +177,230 @@ class PrognosticsPolicy:
 def defect_truth(flights: pd.DataFrame) -> pd.DataFrame:
     """Which part on which flight carried a developing defect (ground truth)."""
     rows = []
-    for _, r in flights.iterrows():
+    for r in flights.itertuples(index=False):
         if r.motor_wear > 0 and pd.notna(r.worn_motor):
-            rows.append((r.flight_id, f"motor{int(r.worn_motor) + 1}", r.motor_wear))
+            rows.append((r.flight_id, r.airframe_id, r.flight_idx, f"motor{int(r.worn_motor) + 1}"))
         if r.battery_severity > 0:
-            rows.append((r.flight_id, "battery", r.battery_severity))
-    return pd.DataFrame(rows, columns=["flight_id", "component", "severity"])
+            rows.append((r.flight_id, r.airframe_id, r.flight_idx, "battery"))
+    return pd.DataFrame(rows, columns=["flight_id", "airframe_id", "flight_idx", "component"])
+
+
+def end_of_life_failures(flights: pd.DataFrame) -> pd.DataFrame:
+    """Failures caused by wear, with the flight their defect started (NaN if none was planted)."""
+    truth = defect_truth(flights)
+    fails = flights[flights.event.isin(["motor_failure", "battery_brownout"])]
+    rows = []
+    for f in fails.itertuples(index=False):
+        comp = "battery" if f.event == "battery_brownout" else f"motor{int(f.event_motor) + 1}"
+        d = truth[(truth.airframe_id == f.airframe_id) & (truth.component == comp)]
+        d = d[d.flight_idx <= f.flight_idx]
+        rows.append(
+            {
+                "airframe_id": f.airframe_id,
+                "flight_id": f.flight_id,
+                "component": comp,
+                "failure_flight": int(f.flight_idx),
+                "defect_start": float(d.flight_idx.min()) if len(d) else np.nan,
+            }
+        )
+    cols = ["airframe_id", "flight_id", "component", "failure_flight", "defect_start"]
+    return pd.DataFrame(rows, columns=cols)
 
 
 @dataclass
 class CostModel:
-    """Illustrative costs in USD. The ranking of policies is what matters, and
-    the README shows it is stable across a wide range of these numbers."""
+    """Illustrative costs in USD. The README shows how the ranking of policies
+    moves as the cost of a failure changes."""
 
     unplanned_failure: float = 15_000  # airframe damage, lost payload, incident review, missed SLA
     planned_motor: float = 450  # motor + labour + half-day downtime
     planned_battery: float = 700  # pack + disposal
     fixed_interval_motor_set: float = 1_200  # swap all four motors on schedule
 
+    def part(self, component: str) -> float:
+        return self.planned_battery if component == "battery" else self.planned_motor
 
-def score_policy(status: pd.DataFrame, flights: pd.DataFrame, cost: CostModel, cooldown: int = 5) -> dict:
+
+def _totals(per_af: pd.DataFrame, **extra) -> dict:
+    n = int(per_af.n_flights.sum())
+    return {
+        "failures_total": int(per_af.failures.sum()),
+        "prevented": int(per_af.prevented.sum()),
+        "cost_per_100_flights": float(100 * per_af.cost.sum() / n) if n else np.nan,
+        **extra,
+        "per_airframe": per_af,
+    }
+
+
+def score_policy(status: pd.DataFrame, flights: pd.DataFrame, cost: CostModel, cooldown: int = 6) -> dict:
     """Replay maintenance decisions against what actually happened.
 
-    A defect is *prevented* if the right part is flagged (schedule or ground)
-    after the defect started and before the failure flight. A flag on a part
-    with no defect at that time is a false removal. After any flag, that part
-    is assumed replaced, so further flags on it within `cooldown` flights are
-    ignored.
+    Every flag is a part removal and is charged at that part's price.
+      * A flag on a part that is carrying a defect is a true removal. The part
+        is gone, so later flags on the same defect are not new removals. If the
+        defect would have ended in a failure on a later flight, that failure is
+        prevented and not charged.
+      * A flag on a healthy part is a false removal. The new part needs
+        `cooldown` flights before its health indicator exists again (the HI
+        reference window), so flags inside that window are not new removals.
+    Failures that were not prevented cost a full unplanned failure.
+
+    The replay is open loop: the simulator does not know a part was swapped,
+    so its telemetry after a true removal still shows the old part. That is
+    why later flags on the same defect are ignored rather than charged.
     """
     truth = defect_truth(flights)
-    flights.set_index("flight_id")
-    flagged = status[status.status != "ok"].sort_values(["airframe_id", "flight_idx"])
     truth_key = set(zip(truth.flight_id, truth.component))
+    eol = end_of_life_failures(flights)
+    flagged = status[status.status != "ok"].sort_values(["airframe_id", "component", "flight_idx"])
 
-    # Failures caused by progressive defects (the ones prognostics can prevent)
-    fail = flights[flights.event.isin(["motor_failure", "battery_brownout"])]
-    outcomes = []
-    for _, f in fail.iterrows():
-        comp = "battery" if f.event == "battery_brownout" else f"motor{int(f.event_motor) + 1}"
-        before = flights[(flights.airframe_id == f.airframe_id) & (flights.flight_idx < f.flight_idx)]
-        defect_flights = truth[(truth.component == comp) & truth.flight_id.isin(before.flight_id)]
-        hits = flagged[(flagged.component == comp) & flagged.flight_id.isin(defect_flights.flight_id)]
-        first = hits.flight_idx.min() if len(hits) else np.nan
-        outcomes.append(
+    caught: dict[tuple, int] = {}  # (airframe, component) -> flight of the first true removal
+    removals = []
+    for (af, comp), grp in flagged.groupby(["airframe_id", "component"], sort=False):
+        blocked_until = -1
+        fails = eol[(eol.airframe_id == af) & (eol.component == comp)].sort_values("failure_flight")
+        for r in grp.itertuples(index=False):
+            if r.flight_idx <= blocked_until:
+                continue
+            true = (r.flight_id, comp) in truth_key
+            if true:
+                later = fails[fails.failure_flight > r.flight_idx]
+                if len(later):
+                    f = later.iloc[0]
+                    caught.setdefault((af, comp, f.failure_flight), r.flight_idx)
+                    blocked_until = f.failure_flight
+                else:  # defect that has not failed yet: the part is out, ignore the rest
+                    d = truth[(truth.airframe_id == af) & (truth.component == comp)]
+                    blocked_until = int(d.flight_idx.max())
+            else:
+                blocked_until = r.flight_idx + cooldown - 1
+            removals.append((af, comp, r.flight_idx, true, blocked_until))
+    removals = pd.DataFrame(
+        removals, columns=["airframe_id", "component", "flight_idx", "true", "replaced_until"]
+    )
+
+    outcomes = eol.copy()
+    first = [caught.get((r.airframe_id, r.component, r.failure_flight)) for r in eol.itertuples()]
+    outcomes["first_flag_flight"] = pd.array(first, dtype="Float64")
+    outcomes["prevented"] = outcomes.first_flag_flight.notna().astype(bool)
+    outcomes["lead_flights"] = outcomes.failure_flight - outcomes.first_flag_flight
+
+    rows = []
+    for af, grp in flights.groupby("airframe_id"):
+        rem = removals[removals.airframe_id == af]
+        out = outcomes[outcomes.airframe_id == af]
+        c = sum(cost.part(x) for x in rem.component) + (~out.prevented).sum() * cost.unplanned_failure
+        rows.append(
             {
-                "flight_id": f.flight_id,
-                "component": comp,
-                "failure_flight": int(f.flight_idx),
-                "first_flag_flight": first,
-                "prevented": bool(len(hits)),
-                "lead_flights": (f.flight_idx - first) if len(hits) else np.nan,
+                "airframe_id": af,
+                "n_flights": len(grp),
+                "failures": len(out),
+                "prevented": int(out.prevented.sum()),
+                "true_removals": int(rem["true"].sum()),
+                "false_removals": int((~rem["true"]).sum()),
+                "cost": float(c),
             }
         )
-    outcomes = pd.DataFrame(outcomes)
-
-    false_flags = 0
-    last_flag: dict[tuple, int] = {}
-    for _, r in flagged.iterrows():
-        key = (r.airframe_id, r.component)
-        if key in last_flag and r.flight_idx - last_flag[key] < cooldown:
-            continue
-        last_flag[key] = r.flight_idx
-        if (r.flight_id, r.component) not in truth_key:
-            false_flags += 1
-
-    n_flights = len(flights)
-    n_prev = int(outcomes.prevented.sum()) if len(outcomes) else 0
-    n_fail = len(outcomes) - n_prev
-    planned = sum(
-        cost.planned_battery if c == "battery" else cost.planned_motor
-        for c in (outcomes[outcomes.prevented].component if len(outcomes) else [])
+    per_af = pd.DataFrame(rows)
+    lead = outcomes.loc[outcomes.prevented, "lead_flights"].astype(float)
+    return _totals(
+        per_af,
+        false_removals=int(per_af.false_removals.sum()),
+        true_removals=int(per_af.true_removals.sum()),
+        median_lead_flights=float(lead.median()) if len(lead) else np.nan,
+        outcomes=outcomes,
+        removals=removals,
     )
-    false_cost = false_flags * cost.planned_motor
-    total = n_fail * cost.unplanned_failure + planned + false_cost
-    return {
-        "failures_total": len(outcomes),
-        "prevented": n_prev,
-        "median_lead_flights": float(outcomes.lead_flights.median()) if n_prev else np.nan,
-        "false_removals": int(false_flags),
-        "cost_per_100_flights": 100 * total / n_flights,
-        "outcomes": outcomes,
-    }
+
+
+def flown_on_removed_part(removals: pd.DataFrame, flights: pd.DataFrame) -> pd.Series:
+    """Flight ids that, under the policy, would have flown with a new part instead.
+
+    The replay is open loop, so these sorties still carry the old defect in the
+    telemetry. Under the policy the defective part was already out.
+    """
+    out = set()
+    for r in removals[removals["true"]].itertuples(index=False):
+        m = (flights.airframe_id == r.airframe_id) & flights.flight_idx.between(
+            r.flight_idx + 1, r.replaced_until
+        )
+        out |= set(flights.loc[m, "flight_id"])
+    return pd.Series(sorted(out), dtype=object)
 
 
 def score_run_to_failure(flights: pd.DataFrame, cost: CostModel) -> dict:
-    n_fail = int(flights.event.isin(["motor_failure", "battery_brownout"]).sum())
-    return {
-        "failures_total": n_fail,
-        "prevented": 0,
-        "false_removals": 0,
-        "cost_per_100_flights": 100 * n_fail * cost.unplanned_failure / len(flights),
-    }
+    eol = end_of_life_failures(flights)
+    per_af = (
+        flights.groupby("airframe_id")
+        .size()
+        .rename("n_flights")
+        .to_frame()
+        .join(eol.groupby("airframe_id").size().rename("failures"))
+        .fillna({"failures": 0})
+        .reset_index()
+    )
+    per_af["failures"] = per_af.failures.astype(int)
+    per_af["prevented"] = 0
+    per_af["cost"] = per_af.failures * cost.unplanned_failure
+    return _totals(per_af, false_removals=0)
 
 
-def score_fixed_interval(flights: pd.DataFrame, cost: CostModel, interval: int) -> dict:
-    """Replace motors and pack every `interval` flights since the last swap.
+NEVER = 10**6
 
-    With part-intrinsic defects, a scheduled swap before the failure flight
-    prevents it. Failures that happen first still cost a full failure.
+
+def score_fixed_interval(
+    flights: pd.DataFrame, cost: CostModel, motor_interval: int, battery_interval: int
+) -> dict:
+    """Swap the motor set every `motor_interval` flights and the pack every
+    `battery_interval` flights since it was installed (a repair also counts as
+    an install).
+
+    A failure is prevented only if a scheduled swap lands after the defect
+    started and no later than the failure flight; a part swapped before its
+    defect began is replaced by one that will wear out the same way.
     """
-    fails = flights[flights.event.isin(["motor_failure", "battery_brownout"])]
-    total, prevented = 0.0, 0
-    for af, grp in flights.groupby("airframe_id"):
-        n = len(grp)
-        swaps = n // interval
-        total += swaps * (cost.fixed_interval_motor_set + cost.planned_battery)
-        for _, f in fails[fails.airframe_id == af].iterrows():
-            # defect began at the first flight with severity > 0 for that part
-            col = "battery_severity" if f.event == "battery_brownout" else "motor_wear"
-            del col
-            # Generous to this baseline: any scheduled swap before the failure
-            # flight counts as preventing it.
-            if any(k * interval < f.flight_idx for k in range(1, swaps + 1)):
-                prevented += 1
-            else:
-                total += cost.unplanned_failure
-    return {
-        "failures_total": len(fails),
-        "prevented": prevented,
-        "false_removals": None,
-        "interval": interval,
-        "cost_per_100_flights": 100 * total / len(flights),
-    }
+    eol = end_of_life_failures(flights)
+    rows = []
+    for af, grp in flights.sort_values("flight_idx").groupby("airframe_id"):
+        swaps = {"motor": [], "battery": []}
+        age = {"motor": 0, "battery": 0}
+        interval = {"motor": motor_interval, "battery": battery_interval}
+        fails = eol[eol.airframe_id == af]
+        prevented = 0
+        c = 0.0
+        for f in grp.itertuples(index=False):
+            for part in ("motor", "battery"):
+                if age[part] >= interval[part]:
+                    swaps[part].append(f.flight_idx)
+                    c += cost.fixed_interval_motor_set if part == "motor" else cost.planned_battery
+                    age[part] = 0
+            here = fails[fails.failure_flight == f.flight_idx]
+            for x in here.itertuples(index=False):
+                part = "battery" if x.component == "battery" else "motor"
+                start = x.defect_start if not np.isnan(x.defect_start) else x.failure_flight
+                if any(start < w <= x.failure_flight for w in swaps[part]):
+                    prevented += 1
+                else:
+                    c += cost.unplanned_failure
+                    age[part] = -1  # replaced after the failure; becomes 0 below
+            age["motor"] += 1
+            age["battery"] += 1
+        rows.append(
+            {
+                "airframe_id": af,
+                "n_flights": len(grp),
+                "failures": len(fails),
+                "prevented": prevented,
+                "cost": c,
+            }
+        )
+    return _totals(pd.DataFrame(rows), motor_interval=motor_interval, battery_interval=battery_interval)
+
+
+def best_fixed_interval(flights: pd.DataFrame, cost: CostModel, grid=(10, 15, 20, 25, 30, NEVER)):
+    """Intervals with the lowest cost on `flights` (use the training airframes)."""
+    best = min(
+        ((m, b) for m in grid for b in grid),
+        key=lambda mb: score_fixed_interval(flights, cost, *mb)["cost_per_100_flights"],
+    )
+    return best

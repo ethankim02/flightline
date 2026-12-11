@@ -3,6 +3,7 @@ import pandas as pd
 
 from flightline.prognostics import (
     COMPONENTS,
+    NEVER,
     CostModel,
     PrognosticsPolicy,
     score_fixed_interval,
@@ -77,8 +78,9 @@ def test_policy_scoring_prevented_and_costs():
     assert r["cost_per_100_flights"] == 100 * cost.planned_motor / 30
     rtf = score_run_to_failure(fl, cost)
     assert rtf["cost_per_100_flights"] == 100 * cost.unplanned_failure / 30
-    fixed = score_fixed_interval(fl, cost, 10)
-    assert fixed["prevented"] == 1
+    fixed = score_fixed_interval(fl, cost, 10, NEVER)
+    assert fixed["prevented"] == 1  # swap at flight 20 lands inside the defect (11..25)
+    assert score_fixed_interval(fl, cost, 30, NEVER)["prevented"] == 0
 
 
 def test_flag_on_healthy_part_is_false_removal():
@@ -94,3 +96,35 @@ def test_flag_on_healthy_part_is_false_removal():
     )
     r = score_policy(st, fl, CostModel())
     assert r["false_removals"] == 1 and r["prevented"] == 0
+
+
+def _flags(rows):
+    return pd.DataFrame(
+        [
+            {
+                "flight_id": f"A-{i:03d}",
+                "airframe_id": "A",
+                "flight_idx": i,
+                "component": c,
+                "status": "ground",
+            }
+            for i, c in rows
+        ]
+    )
+
+
+def test_every_false_removal_is_charged_at_its_part_price():
+    fl = _flights()
+    cost = CostModel()
+    # battery flag on a healthy pack, then motor4 flagged twice: inside and after the cooldown
+    st = _flags([(1, "battery"), (2, "motor4"), (4, "motor4"), (9, "motor4")])
+    r = score_policy(st, fl, cost, cooldown=6)
+    assert r["false_removals"] == 3
+    expected = cost.planned_battery + 2 * cost.planned_motor + cost.unplanned_failure
+    assert r["cost_per_100_flights"] == 100 * expected / 30
+
+
+def test_repeat_flags_on_a_removed_defect_are_not_new_removals():
+    fl = _flights()
+    r = score_policy(_flags([(15, "motor2"), (21, "motor2"), (24, "motor2")]), fl, CostModel())
+    assert r["true_removals"] == 1 and r["false_removals"] == 0 and r["prevented"] == 1
