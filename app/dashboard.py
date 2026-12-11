@@ -2,7 +2,7 @@
 
     streamlit run app/dashboard.py
 
-Reads the outputs of `python -m flightline.pipeline` (artifacts/seed_7/) or,
+Reads the outputs of `python -m flightline.pipeline` (artifacts/seed_1001/) or,
 if those are missing, the small bundled sample in demo/.
 """
 
@@ -18,7 +18,7 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = [ROOT / "artifacts" / "seed_7", ROOT / "demo"]
+CANDIDATES = [ROOT / "artifacts" / "seed_1001", ROOT / "demo"]
 COMPONENT_LABEL = {**{f"motor{j}": f"Motor {j}" for j in range(1, 5)}, "battery": "Battery pack"}
 CHANNEL_COMPONENT = {
     **{f"cmd_diff{j}": f"Motor {j}" for j in range(1, 5)},
@@ -212,7 +212,7 @@ with tab_replay:
     lim_t = d.t_s[d.limits_score > thresholds["limits_threshold"]]
     m1, m2, m3 = st.columns(3)
     m1.metric("Model alarm", f"{alarm_t.iloc[0]:.0f} s" if len(alarm_t) else "none")
-    m2.metric("Fixed-limit alarm", f"{lim_t.iloc[0]:.0f} s" if len(lim_t) else "none")
+    m2.metric("Tuned-limit alarm", f"{lim_t.iloc[0]:.0f} s" if len(lim_t) else "none")
     if len(alarm_t):
         ch = d.nbm_channel[d.nbm_score > thr].iloc[0]
         m3.metric("Suspected component", CHANNEL_COMPONENT.get(ch, ch))
@@ -244,7 +244,7 @@ with tab_replay:
     if len(alarm_t):
         fig.add_vline(x=alarm_t.iloc[0], line_color="crimson", annotation_text="model alarm")
     if len(lim_t):
-        fig.add_vline(x=lim_t.iloc[0], line_color="orange", annotation_text="fixed limit")
+        fig.add_vline(x=lim_t.iloc[0], line_color="orange", annotation_text="tuned limit")
     if show_truth and info.event != "none":
         fig.add_vline(
             x=info.event_onset_s, line_color="black", line_dash="dash", annotation_text=f"onset: {info.event}"

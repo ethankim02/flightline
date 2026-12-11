@@ -1,6 +1,6 @@
 """Cut a small sample out of a pipeline run so the dashboard works right after cloning.
 
-    python scripts/make_demo.py      # reads artifacts/seed_7, writes demo/
+    python scripts/make_demo.py      # reads artifacts/seed_1001, writes demo/
 
 Keeps a handful of held-out airframes that between them show each kind of
 problem (a wearing motor, an ageing pack, GPS trouble, prop damage) plus one
@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "artifacts" / "seed_7"
+SRC = ROOT / "artifacts" / "seed_1001"
 DST = ROOT / "demo"
 N_AIRFRAMES = 5
 ROUND = {

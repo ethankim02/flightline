@@ -1,10 +1,13 @@
 """End-to-end experiment: simulate -> features -> detectors -> evaluation -> prognostics.
 
-    python -m flightline.pipeline --seeds 7 11 23 42 101 2024 --out artifacts
+    python -m flightline.pipeline          # holdout fleets -> artifacts/, results/metrics.json
+    python -m flightline.pipeline --dev    # development fleets -> artifacts/dev/, results/dev/
 
-Writes per-seed outputs under artifacts/seed_<n>/ and results/metrics.json:
-pooled numbers over all seeds with 95 % intervals from resampling airframes.
-The first seed's outputs also feed the dashboard.
+Every design choice (detector settings, alarm levels, which variants to keep)
+was made on the development fleets. The holdout fleets use seeds that were
+not simulated until the configuration was frozen, and are the numbers quoted
+in the README. Pooled numbers carry 95 % intervals from resampling airframes.
+The first seed's outputs also feed the dashboard and the figures.
 """
 
 from __future__ import annotations
@@ -80,6 +83,10 @@ DASHBOARD_COLS = [
     "esc3_temp_c",
     "esc4_temp_c",
 ]
+
+
+DEV_SEEDS = [7, 11, 23, 42, 101, 2024]
+HOLDOUT_SEEDS = [1001, 1002, 1003, 1004, 1005, 1006]
 
 
 def make_detectors(seed: int):
@@ -332,14 +339,17 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[7, 11, 23, 42, 101, 2024])
-    ap.add_argument("--out", default="artifacts")
-    ap.add_argument("--results", default="results/metrics.json")
+    ap.add_argument("--dev", action="store_true", help="development fleets instead of the holdout")
+    ap.add_argument("--seeds", type=int, nargs="+", default=None)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--results", default=None)
     ap.add_argument(
         "--aggregate-only", action="store_true", help="re-pool saved per-seed outputs without rerunning"
     )
     args = ap.parse_args(argv)
-    out = Path(args.out)
+    args.seeds = args.seeds or (DEV_SEEDS if args.dev else HOLDOUT_SEEDS)
+    out = Path(args.out or ("artifacts/dev" if args.dev else "artifacts"))
+    args.results = args.results or ("results/dev/metrics.json" if args.dev else "results/metrics.json")
     if args.aggregate_only:
         results = [load_seed(out / f"seed_{s}") for s in args.seeds]
     else:
