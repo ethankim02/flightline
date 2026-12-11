@@ -48,3 +48,33 @@ def test_missing_topics_become_nan_not_errors():
     df = topics_to_frame(topics)
     assert df.gps_hdop.isna().all()
     assert df.esc1_temp_c.isna().all()
+
+
+def test_dshot_outputs_are_detected_and_scaled():
+    topics = _topics()
+    topics["actuator_outputs"] = topics["actuator_outputs"] * 0 + 600.0  # DShot hover value
+    df = topics_to_frame(topics)
+    assert abs(df.motor1_cmd.median() - 600 / 1999) < 1e-6
+
+
+def test_actuator_motors_preferred_over_outputs():
+    topics = _topics()
+    idx = topics["actuator_outputs"].index
+    topics["actuator_motors"] = pd.DataFrame(
+        {f"control[{j}]": np.full(len(idx), 0.42) for j in range(4)}, index=idx
+    )
+    df = topics_to_frame(topics)
+    assert abs(df.motor2_cmd.median() - 0.42) < 1e-9
+
+
+def test_gps_test_ratio_from_innovation_topic_takes_the_worse_axis():
+    from flightline.io.ulog import add_gps_test_ratio
+
+    topics = _topics()
+    idx = topics["battery_status"].index
+    topics["estimator_innovation_test_ratios"] = pd.DataFrame(
+        {"gps_hpos[0]": np.full(len(idx), 0.3), "gps_hpos[1]": np.full(len(idx), 0.7)}, index=idx
+    )
+    add_gps_test_ratio(topics)
+    df = topics_to_frame(topics)
+    assert abs(df.gps_innov_ratio.median() - 0.7) < 1e-9
