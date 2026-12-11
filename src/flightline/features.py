@@ -119,3 +119,71 @@ def window_features(df: pd.DataFrame, seconds: float = 10.0) -> pd.DataFrame:
     for c in WINDOW_CONTEXT:
         out[c] = df[c]
     return pd.DataFrame(out, index=df.index)
+
+
+def _trend_forecast(y: np.ndarray, n: int) -> np.ndarray:
+    """One-step-ahead forecast from a Theil-Sen line through the previous `n` rows.
+
+    y has one row per flight (in order) and one column per channel. Row t of the
+    result uses rows t-n..t-1 only. With fewer than 3 earlier flights it falls
+    back to their median.
+    """
+    out = np.full(y.shape, np.nan)
+    for t in range(1, len(y)):
+        w = y[max(0, t - n) : t]
+        if len(w) < 3:
+            out[t] = np.nanmedian(w, axis=0)
+            continue
+        i, j = np.triu_indices(len(w), 1)
+        slope = np.nanmedian((w[j] - w[i]) / (j - i)[:, None], axis=0)
+        x = np.arange(len(w))[:, None]
+        intercept = np.nanmedian(w - slope * x, axis=0)
+        out[t] = intercept + slope * len(w)
+    return out
+
+
+def recent_baseline(
+    values: pd.DataFrame,
+    df: pd.DataFrame,
+    n_flights: int = 5,
+    by_phase: bool = True,
+    method: str = "median",
+):
+    """Each airframe's recent normal for every column of `values`, row-aligned with `df`.
+
+    For each flight (and phase, if `by_phase`), the baseline comes from the same
+    airframe's previous `n_flights` flights in the same repair epoch, never from
+    the flight itself:
+      * "median": their median. Removes airframe offsets; a part that keeps
+        wearing still drifts away from it.
+      * "trend": a robust straight line through them, extrapolated one flight.
+        Also absorbs slow wear, so what is left is what changed *today*. The
+        wear itself is tracked by the prognostics module instead.
+    The first flight of an epoch has no history; its baseline is NaN and the
+    caller decides the fallback.
+    """
+    keys = [df.flight_id.to_numpy()] + ([df.phase.to_numpy()] if by_phase else [])
+    per = values.groupby(keys, sort=False).median()
+    per.index.names = ["flight_id", "phase"] if by_phase else ["flight_id"]
+    meta = df.groupby("flight_id", sort=False)[["airframe_id", "flight_idx", "maint_epoch"]].first()
+    per = per.join(meta, on="flight_id")
+    group = ["airframe_id", "maint_epoch", "phase"] if by_phase else ["airframe_id", "maint_epoch"]
+    per = per.sort_values([*group, "flight_idx"])
+    cols = list(values.columns)
+    if method == "median":
+        base = per.groupby(group)[cols].transform(
+            lambda x: x.shift(1).rolling(n_flights, min_periods=1).median()
+        )
+    elif method == "trend":
+        base = per[cols].copy()
+        for _, ix in per.groupby(group).indices.items():
+            base.iloc[ix] = _trend_forecast(per[cols].to_numpy()[ix], n_flights)
+    else:
+        raise ValueError(method)
+    if by_phase:
+        idx = pd.MultiIndex.from_arrays(keys)
+    else:
+        idx = pd.Index(keys[0])
+    out = base.reindex(idx)
+    out.index = df.index
+    return out

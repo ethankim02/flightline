@@ -46,7 +46,7 @@ def test_training_rows_exclude_incidents_and_other_airframes(small_features):
     rows = training_rows(feat, flights, ["FL-01", "FL-02"], max_flight_idx=6)
     used = flights[flights.flight_id.isin(rows.flight_id.unique())]
     assert set(used.airframe_id) <= {"FL-01", "FL-02"}
-    assert (used.event == "none").all()
+    assert used.failure_kind.isna().all()  # no logged incidents; quiet faults may stay in
     assert (used.flight_idx < 6).all()
 
 
@@ -59,7 +59,7 @@ def test_baseline_uses_only_earlier_flights(small_features):
     late = feat2.flight_idx >= 5
     feat2.loc[late, "vibe_x"] += 50
     b2 = det.flight_baselines(feat2)
-    meta = feat.groupby("flight_id").flight_idx.first()
-    early = meta[meta <= 5].index  # flight 5's baseline uses flights 0-4 only
-    pd.testing.assert_frame_equal(b1.loc[early], b2.loc[early])
-    assert not np.allclose(b1.loc[meta[meta == 6].index, "vibe_x"], b2.loc[meta[meta == 6].index, "vibe_x"])
+    early = feat.flight_idx <= 5  # flight 5's baseline uses flights 0-4 only
+    pd.testing.assert_frame_equal(b1[early], b2[early])
+    f6 = feat.flight_idx == 6
+    assert not np.allclose(b1.loc[f6, "vibe_x"], b2.loc[f6, "vibe_x"])

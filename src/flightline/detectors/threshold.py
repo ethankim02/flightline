@@ -2,8 +2,15 @@
 
 Each rule has a limit in physical units, taken from PX4 / ArduPilot defaults
 or common practice. The score is the worst ratio of value to limit across
-rules, so score >= 1 means at least one limit is broken. Calibration may move
-the alarm level away from 1.0; that is the "tuned thresholds" variant.
+rules, so score >= 1 means at least one limit is broken.
+
+Two variants:
+  * "Autopilot limits": the defaults, with one shared alarm level chosen on
+    the calibration airframes like every other detector.
+  * "Tuned limits": each rule's limit is first moved to the level where that
+    rule alone would alarm on budget / n_rules of normal calibration sorties.
+    This is what a careful ops team would do with a spreadsheet and a month of
+    logs, and it is the fair rule-based baseline.
 """
 
 from __future__ import annotations
@@ -11,6 +18,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from ..sim.vehicle import DT
 from .base import Detector
 
 # (column, limit, direction) ; direction +1 means "too high is bad"
@@ -28,13 +36,32 @@ DEFAULT_LIMITS = [
 
 
 class ThresholdDetector(Detector):
-    name = "Fixed limits"
-
-    def __init__(self, limits=None):
+    def __init__(self, limits=None, tuned: bool = False, persist_s: float = 2.0):
         self.limits = limits or DEFAULT_LIMITS
+        self.tuned = tuned
+        self.persist_s = persist_s
+        self.scale_ = pd.Series(1.0, index=[c for c, _, _ in self.limits])
+
+    @property
+    def name(self) -> str:
+        return "Tuned limits" if self.tuned else "Autopilot limits"
 
     def fit(self, df: pd.DataFrame) -> ThresholdDetector:
-        return self  # nothing to learn: that is the point of this baseline
+        return self
+
+    def calibrate(self, df: pd.DataFrame, normal_flights, budget: float) -> ThresholdDetector:
+        """Per-rule limits from normal calibration sorties (tuned variant only)."""
+        if not self.tuned:
+            return self
+        keep = df.flight_id.isin(set(normal_flights)).to_numpy()
+        d = df[keep]
+        r = self.ratios(d, scaled=False)
+        k = max(round(self.persist_s / DT), 1)
+        fid = d.flight_id.to_numpy()
+        persistent = r.groupby(fid, sort=False).transform(lambda x: x.rolling(k, min_periods=k).min())
+        per_flight = persistent.groupby(fid).max()
+        self.scale_ = per_flight.quantile(1 - budget / len(self.limits)).clip(lower=1e-6)
+        return self
 
     def _channels(self, df: pd.DataFrame) -> pd.DataFrame:
         x = pd.DataFrame(index=df.index)
@@ -53,12 +80,12 @@ class ThresholdDetector(Detector):
                 x[col] = df[col]
         return x
 
-    def ratios(self, df: pd.DataFrame) -> pd.DataFrame:
+    def ratios(self, df: pd.DataFrame, scaled: bool = True) -> pd.DataFrame:
         x = self._channels(df)
         r = pd.DataFrame(index=df.index)
         for col, lim, sign in self.limits:
             r[col] = x[col] / lim if sign > 0 else lim / x[col].clip(lower=1e-3)
-        return r
+        return r / self.scale_ if scaled else r
 
     def score(self, df: pd.DataFrame) -> np.ndarray:
         return self.ratios(df).max(axis=1).to_numpy()

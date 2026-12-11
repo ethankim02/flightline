@@ -24,7 +24,7 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from ..features import MOTORS, PHASES
+from ..features import MOTORS, PHASES, recent_baseline
 from .base import Detector
 
 PHASE_COLS = [f"phase_{p}" for p in PHASES]
@@ -120,19 +120,37 @@ class NBMCusumDetector(Detector):
         self,
         channels=None,
         k: float = 0.5,
-        shewhart_alpha: float = 0.3,
+        shewhart_alpha: float | None = 0.3,
         baseline_flights: int = 5,
+        baseline: str = "phase",
+        baseline_method: str = "trend",
+        ref_quantile: float = 0.99,
+        use_model: bool = True,
         seed: int = 0,
     ):
+        """`baseline`: "phase" (default), "flight" or "none". `baseline_method`:
+        "trend" (default) projects the airframe's last few flights one step ahead
+        with a Theil-Sen line, so slow wear is absorbed into the expected value
+        instead of piling up in the CUSUM; "median" holds it flat. `shewhart_alpha=None`
+        turns the Shewhart path off and `use_model=False` replaces the LightGBM
+        models with a constant (the training median); both exist for ablations."""
         self.channels = channels or default_channels()
         self.k = k
         self.shewhart_alpha = shewhart_alpha
         self.baseline_flights = baseline_flights
+        self.baseline = baseline
+        self.baseline_method = baseline_method
+        self.ref_quantile = ref_quantile
+        self.use_model = use_model
         self.seed = seed
 
     # -- fitting -----------------------------------------------------------------
     def fit(self, df: pd.DataFrame) -> NBMCusumDetector:
         self.models_: dict[str, lgb.LGBMRegressor] = {}
+        self.medians_ = df[[c.target for c in self.channels]].median()
+        if not self.use_model:
+            self.calibrate(df)
+            return self
         for ch in self.channels:
             m = lgb.LGBMRegressor(
                 n_estimators=250,
@@ -171,56 +189,47 @@ class NBMCusumDetector(Detector):
         # wanders slowly with satellite geometry) cannot dominate the max.
         fid = df.flight_id.to_numpy()
         cus = self._cusums(df, res)
-        self.cusum_ref_ = cus.groupby(fid).max().quantile(0.99).clip(lower=1.0)
-        shw = self._shewhart(df, res)
-        self.shewhart_ref_ = shw.groupby(fid).max().quantile(0.99).clip(lower=1.0)
+        self.cusum_ref_ = cus.groupby(fid).max().quantile(self.ref_quantile).clip(lower=1.0)
+        if self.shewhart_alpha is not None:
+            shw = self._shewhart(df, res)
+            self.shewhart_ref_ = shw.groupby(fid).max().quantile(self.ref_quantile).clip(lower=1.0)
         return self
 
     def _raw_residuals(self, df: pd.DataFrame) -> pd.DataFrame:
         r = {}
         for ch in self.channels:
-            r[ch.target] = df[ch.target].to_numpy() - self.models_[ch.target].predict(df[list(ch.context)])
+            if self.use_model:
+                pred = self.models_[ch.target].predict(df[list(ch.context)])
+            else:
+                pred = self.medians_[ch.target]
+            r[ch.target] = df[ch.target].to_numpy() - pred
         return pd.DataFrame(r, index=df.index)
 
     def flight_baselines(self, df: pd.DataFrame, raw: pd.DataFrame | None = None) -> pd.DataFrame:
-        """Each airframe's recent normal: median residual over its previous N flights.
+        """Each airframe's recent normal residual, row-aligned with `df`.
 
         Airframes differ (CG, motor batch) and parts age slowly. Judging a flight
         against the same vehicle's last few sorties removes both, so the
         in-flight detector reacts to *changes*, while the slow drift itself is
         tracked separately by the prognostics module. Only earlier flights are
-        used (shift(1)), so no flight ever sees its own data or the future.
-        After a logged repair the baseline starts over.
+        used, and a logged repair starts the baseline over.
 
         The baseline is kept per flight phase: an off-centre CG loads one motor
         harder in the climb than in the hover, and the ESCs are still warming up
         during the climb, so one number per flight leaves a phase-shaped
         residual that the CUSUM would slowly add up.
-
-        Returns one row per (flight_id, phase).
         """
         raw = self._raw_residuals(df) if raw is None else raw
-        keys = [df.flight_id.to_numpy(), df.phase.to_numpy()]
-        per = raw.groupby(keys, sort=False).median()
-        per.index.names = ["flight_id", "phase"]
-        meta = df.groupby("flight_id", sort=False)[["airframe_id", "flight_idx", "maint_epoch"]].first()
-        per = per.join(meta, on="flight_id").sort_values(["airframe_id", "phase", "flight_idx"])
-        cols = [c.target for c in self.channels]
-        # A repair resets the baseline: the new motor or pack has its own normal.
-        base = (
-            per.groupby(["airframe_id", "maint_epoch", "phase"])[cols]
-            .transform(lambda x: x.shift(1).rolling(self.baseline_flights, min_periods=1).median())
-            .fillna(0.0)
+        if self.baseline == "none":
+            return pd.DataFrame(0.0, index=df.index, columns=raw.columns)
+        base = recent_baseline(
+            raw, df, self.baseline_flights, by_phase=self.baseline == "phase", method=self.baseline_method
         )
-        return base
+        return base.fillna(0.0)
 
     def _centred_residuals(self, df: pd.DataFrame) -> pd.DataFrame:
         raw = self._raw_residuals(df)
-        base = self.flight_baselines(df, raw)
-        idx = pd.MultiIndex.from_arrays([df.flight_id.to_numpy(), df.phase.to_numpy()])
-        b = base.reindex(idx).fillna(0.0)
-        b.index = df.index
-        return raw - b
+        return raw - self.flight_baselines(df, raw)
 
     # -- scoring -----------------------------------------------------------------
     def residuals(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -259,6 +268,8 @@ class NBMCusumDetector(Detector):
         """Per-channel score; 1.0 = the 99th-percentile healthy flight on that channel."""
         res = self._centred_residuals(df)
         cus = self._cusums(df, res) / self.cusum_ref_
+        if self.shewhart_alpha is None:
+            return cus
         shw = self._shewhart(df, res) / self.shewhart_ref_
         return np.maximum(cus, shw)
 
