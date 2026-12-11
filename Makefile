@@ -1,4 +1,4 @@
-.PHONY: install test lint pipeline figures demo app
+.PHONY: install test lint pipeline ablations figures demo app
 
 install:
 	pip install -e ".[app,ulog,dev]"
@@ -9,10 +9,13 @@ test:
 lint:
 	ruff check src tests scripts app
 
-pipeline:            ## simulate 3 fleets, train, evaluate (~10 min on a laptop)
-	python -m flightline.pipeline --seeds 7 11 23
+pipeline:            ## simulate 6 fleets, train, evaluate (~30 min on 4 cores)
+	python -m flightline.pipeline
 
-figures: 
+ablations:           ## 3 fleets, one piece removed at a time
+	python scripts/ablations.py
+
+figures:
 	python scripts/make_figures.py
 
 demo:                ## refresh the small sample the dashboard ships with

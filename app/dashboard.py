@@ -96,7 +96,7 @@ with tab_fleet:
                     if len(worst) and np.isfinite(worst.flights_to_alert.iloc[0])
                     else "–"
                 ),
-                "In-flight alarms": int((alarms.detected | alarms.false_alarm).sum()),
+                "In-flight alarms": int(alarms.any_alarm.sum()),
                 "Hard failures": int(fl.failure_kind.notna().sum()),
             }
         )
@@ -192,7 +192,7 @@ with tab_replay:
     c1, c2 = st.columns([1, 2])
     af = c1.selectbox("Airframe", airframes, key="replay_af")
     fl = flights[flights.airframe_id == af].copy()
-    alarmed = set(det[(det.detector == "NBM + CUSUM") & (det.detected | det.false_alarm)].flight_id)
+    alarmed = set(det[(det.detector == "NBM + CUSUM") & det.any_alarm].flight_id)
     fl["label"] = fl.apply(
         lambda r: (
             r.flight_id
@@ -267,16 +267,19 @@ with tab_models:
         rows = [
             {
                 "Detector": name,
-                "Event recall": f"{m['event_recall']['mean']:.0%}",
-                "Healthy sorties with a false alarm": f"{m['healthy_false_alarm_rate']['mean']:.1%}",
-                "Median delay (s)": f"{m['median_delay_s']['mean']:.0f}",
-                "Caught before failure": f"{m['caught_before_failure']['mean']:.0%}",
+                "In-flight faults caught": f"{m['recall']:.0%}",
+                "Normal sorties with an alarm": f"{m['normal_alarm_rate']:.1%}",
+                "…with condition-based maintenance": f"{m['normal_alarm_rate_with_maintenance']:.1%}",
+                "Median delay (s)": f"{m['median_delay_s']:.0f}",
             }
             for name, m in agg.items()
         ]
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        n_fleets = len(json.loads(metrics_path.read_text())["aggregate"]["seeds"])
         st.caption(
-            "Mean over 3 simulated fleets; every detector calibrated to a 2 % false-alarm budget on separate airframes."
+            f"Test airframes of {n_fleets} simulated fleets pooled. Every detector's alarm level is set "
+            "to a 2 % budget on separate calibration airframes. A fault counts only if the alarm "
+            "comes before the aircraft is lost."
         )
     fig = go.Figure()
     for name, grp in curves.groupby("detector"):
@@ -284,8 +287,8 @@ with tab_models:
     fig.add_vline(x=0.02, line_dash="dash", annotation_text="2 % budget")
     fig.update_layout(
         height=420,
-        xaxis_title="share of healthy sorties with a false alarm",
-        yaxis_title="event recall",
+        xaxis_title="share of normal sorties with an alarm",
+        yaxis_title="in-flight faults caught before loss",
         xaxis_range=[0, 0.2],
     )
     st.plotly_chart(fig, width="stretch")

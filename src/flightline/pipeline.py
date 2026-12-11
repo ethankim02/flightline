@@ -1,9 +1,10 @@
 """End-to-end experiment: simulate -> features -> detectors -> evaluation -> prognostics.
 
-    python -m flightline.pipeline --seeds 7 11 23 --out artifacts
+    python -m flightline.pipeline --seeds 7 11 23 42 101 2024 --out artifacts
 
-Writes per-seed outputs under artifacts/seed_<n>/ and a combined
-results/metrics.json. The first seed's outputs also feed the dashboard.
+Writes per-seed outputs under artifacts/seed_<n>/ and results/metrics.json:
+pooled numbers over all seeds with 95 % intervals from resampling airframes.
+The first seed's outputs also feed the dashboard.
 """
 
 from __future__ import annotations
@@ -18,8 +19,11 @@ import pandas as pd
 
 from .detectors import AutoencoderDetector, IsolationForestDetector, NBMCusumDetector, ThresholdDetector
 from .evaluate import (
+    DETECTION_STATS,
     calibrate_threshold,
+    cluster_bootstrap,
     evaluate_detections,
+    normal_flights,
     operating_curve,
     persistent_score,
     split_airframes,
@@ -30,7 +34,9 @@ from .features import build_features, maintenance_epochs
 from .prognostics import (
     CostModel,
     PrognosticsPolicy,
+    best_fixed_interval,
     flight_residual_medians,
+    flown_on_removed_part,
     health_indicators,
     score_fixed_interval,
     score_policy,
@@ -38,7 +44,9 @@ from .prognostics import (
 )
 from .sim import FleetConfig, simulate_fleet
 
-TARGET_FALSE_ALARM = 0.02  # share of healthy sorties allowed to raise any alarm
+TARGET_FALSE_ALARM = 0.02  # share of normal sorties allowed to raise any alarm
+STRICT_FALSE_ALARM = 0.005  # a stricter budget, e.g. for an alarm that aborts the mission
+POLICIES = ["condition_based", "fixed_interval", "run_to_failure"]
 DASHBOARD_COLS = [
     "airframe_id",
     "flight_id",
@@ -68,81 +76,107 @@ DASHBOARD_COLS = [
 def make_detectors(seed: int):
     return [
         ThresholdDetector(),
+        ThresholdDetector(tuned=True),
         IsolationForestDetector(seed=seed),
         AutoencoderDetector(seed=seed),
         NBMCusumDetector(seed=seed),
     ]
 
 
-def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool = False, log=print) -> dict:
-    t0 = time.time()
-    out_dir.mkdir(parents=True, exist_ok=True)
+def prepare(seed: int, split_seed: int = 0):
+    """Simulate one fleet and build features. Shared with scripts/ablations.py."""
     tel, flights = simulate_fleet(FleetConfig(seed=seed))
     feat = build_features(tel, flights)
     del tel
     flights["maint_epoch"] = maintenance_epochs(flights)
     sp = split_airframes(flights.airframe_id.unique(), seed=split_seed)
-    log(f"[seed {seed}] simulated {len(flights)} flights, {len(feat):,} rows ({time.time() - t0:.0f}s)")
+    return feat, flights, sp
 
+
+def run_detector(det, feat, flights, sp, seed: int):
+    """Fit, calibrate on calib airframes, score test airframes. Returns (per-flight table, extras)."""
     train = training_rows(feat, flights, sp.train)
     calib = feat[feat.airframe_id.isin(sp.calib)]
     test = feat[feat.airframe_id.isin(sp.test)]
-    calib_healthy = flights[flights.airframe_id.isin(sp.calib) & (flights.condition == "healthy")].flight_id
+    calib_normal = normal_flights(flights, sp.calib)
+    det.fit(train)
+    if isinstance(det, NBMCusumDetector):
+        det.calibrate(calib, calib_normal)
+    if isinstance(det, ThresholdDetector):
+        det.calibrate(calib, calib_normal, TARGET_FALSE_ALARM)
+    pc = persistent_score(det.score(calib), calib.flight_id)
+    thr = calibrate_threshold(pc, calib.flight_id, calib_normal, TARGET_FALSE_ALARM)
+    thr_strict = calibrate_threshold(pc, calib.flight_id, calib_normal, STRICT_FALSE_ALARM)
+    pt = persistent_score(det.score(test), test.flight_id)
+    explain = det.explain(test)
+    out = evaluate_detections(pt, test, flights, thr, explain)
+    strict = evaluate_detections(pt, test, flights, thr_strict)
+    out["detected_strict"] = strict.detected.to_numpy()
+    out["any_alarm_strict"] = strict.any_alarm.to_numpy()
+    out["seed"] = seed
+    return out, {"threshold": thr, "threshold_strict": thr_strict, "pscore": pt, "test": test}
+
+
+def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool = False, log=print) -> dict:
+    t0 = time.time()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    feat, flights, sp = prepare(seed, split_seed)
+    log(f"[seed {seed}] simulated {len(flights)} flights, {len(feat):,} rows ({time.time() - t0:.0f}s)")
     test_flights = flights[flights.airframe_id.isin(sp.test)]
 
     detection, curves, per_flight, scores = {}, [], [], {}
     for det in make_detectors(seed):
         t1 = time.time()
-        det.fit(train)
-        if isinstance(det, NBMCusumDetector):
-            det.calibrate(calib, calib_healthy)
-        pc = persistent_score(det.score(calib), calib.flight_id)
-        thr = calibrate_threshold(pc, calib.flight_id, calib_healthy, TARGET_FALSE_ALARM)
-        raw = det.score(test)
-        pt = persistent_score(raw, test.flight_id)
-        out = evaluate_detections(pt, test, flights, thr, det.explain(test))
-        summ = summarise(out, seed=seed)
-        summ["threshold"] = thr
+        out, extra = run_detector(det, feat, flights, sp, seed)
+        summ = summarise(out)
+        summ["threshold"] = extra["threshold"]
         detection[det.name] = summ
-        curves.append(operating_curve(pt, test, flights).assign(detector=det.name))
+        curves.append(operating_curve(extra["pscore"], extra["test"], flights).assign(detector=det.name))
         per_flight.append(out.assign(detector=det.name))
-        scores[det.name] = (pt, thr)
+        scores[det.name] = (extra["pscore"], extra["threshold"])
         log(
-            f"  {det.name:<17} recall {summ['event_recall']:.2f}  FA {summ['healthy_false_alarm_rate']:.3f}"
-            f"  delay {summ['median_delay_s']:.0f}s  ({time.time() - t1:.0f}s)"
+            f"  {det.name:<17} recall {summ['recall']:.2f}  alarms on normal sorties "
+            f"{summ['normal_alarm_rate']:.3f}  delay {summ['median_delay_s']:.0f}s  ({time.time() - t1:.0f}s)"
         )
         if isinstance(det, NBMCusumDetector):
             nbm = det
+    test = extra["test"]
 
     # --- prognostics ----------------------------------------------------------
     pf = flight_residual_medians(nbm, feat)
     hi = health_indicators(pf)
     cost = CostModel()
-    policy = PrognosticsPolicy().calibrate(hi[hi.index.isin(calib_healthy)])
+    calib_normal = normal_flights(flights, sp.calib)
+    policy = PrognosticsPolicy().calibrate(hi[hi.index.isin(set(calib_normal))])
     policy.tune(hi[hi.airframe_id.isin(sp.calib)], flights[flights.airframe_id.isin(sp.calib)], cost)
     status = policy.run(hi[hi.airframe_id.isin(sp.test)])
     cbm = score_policy(status, test_flights, cost)
-    # Fixed interval: choose the best interval on the *training* airframes.
-    train_flights = flights[flights.airframe_id.isin(sp.train)]
-    grid = [5, 8, 10, 12, 15, 20, 25, 30]
-    best_n = min(grid, key=lambda n: score_fixed_interval(train_flights, cost, n)["cost_per_100_flights"])
-    prognostics = {
-        "condition_based": {k: v for k, v in cbm.items() if k != "outcomes"},
-        "fixed_interval": score_fixed_interval(test_flights, cost, best_n),
-        "run_to_failure": score_run_to_failure(test_flights, cost),
-        "alert_level": policy.alert_level,
-        "alert_multiplier": policy.multiplier_,
-    }
+    # Fixed intervals are chosen on the *training* airframes.
+    intervals = best_fixed_interval(flights[flights.airframe_id.isin(sp.train)], cost)
+    fixed = score_fixed_interval(test_flights, cost, *intervals)
+    rtf = score_run_to_failure(test_flights, cost)
+    per_af = pd.concat(
+        [x["per_airframe"].assign(policy=name, seed=seed) for name, x in zip(POLICIES, [cbm, fixed, rtf])]
+    )
+    prognostics = {name: _strip(x) for name, x in zip(POLICIES, [cbm, fixed, rtf])}
+    prognostics["alert_level"] = policy.alert_level
+    prognostics["alert_multiplier"] = policy.multiplier_
     log(
         f"  prognostics: prevented {cbm['prevented']}/{cbm['failures_total']}, "
-        f"lead {cbm['median_lead_flights']} flights, false removals {cbm['false_removals']}"
+        f"lead {cbm['median_lead_flights']} flights, false removals {cbm['false_removals']}, "
+        f"fixed intervals {intervals}"
     )
+
+    # Sorties that the maintenance policy would have flown on a new part.
+    replaced = set(flown_on_removed_part(cbm["removals"], test_flights))
+    per_flight = [t.assign(flown_on_removed_part=t.flight_id.isin(replaced)) for t in per_flight]
 
     # --- save -----------------------------------------------------------------
     pd.concat(curves).to_csv(out_dir / "operating_curves.csv", index=False)
     pd.concat(per_flight).to_csv(out_dir / "detections.csv", index=False)
     status.to_csv(out_dir / "maintenance_status.csv", index=False)
     cbm["outcomes"].to_csv(out_dir / "prognostics_outcomes.csv", index=False)
+    per_af.to_csv(out_dir / "maintenance_cost_by_airframe.csv", index=False)
     flights.to_parquet(out_dir / "flights.parquet", index=False)
     hi.reset_index(names="flight_id").to_parquet(out_dir / "health_indicators.parquet", index=False)
     if keep_dashboard:
@@ -150,13 +184,13 @@ def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool
         nb_scores = nbm.channel_scores(test)
         dash["nbm_score"] = scores["NBM + CUSUM"][0]
         dash["nbm_channel"] = nb_scores.idxmax(axis=1).to_numpy()
-        dash["limits_score"] = scores["Fixed limits"][0]
+        dash["limits_score"] = scores["Autopilot limits"][0]
         for c in dash.select_dtypes("float64").columns:
             dash[c] = dash[c].astype("float32")
         dash.to_parquet(out_dir / "dashboard_telemetry.parquet", index=False, compression="zstd")
         thresholds = {
             "nbm_threshold": scores["NBM + CUSUM"][1],
-            "limits_threshold": scores["Fixed limits"][1],
+            "limits_threshold": scores["Autopilot limits"][1],
         }
         (out_dir / "thresholds.json").write_text(json.dumps(thresholds, indent=2))
     result = {
@@ -164,10 +198,27 @@ def run_seed(seed: int, out_dir: Path, split_seed: int = 0, keep_dashboard: bool
         "split": {"train": sp.train, "calib": sp.calib, "test": sp.test},
         "detection": detection,
         "prognostics": prognostics,
+        "fixed_intervals": {"motor": intervals[0], "battery": intervals[1]},
         "runtime_s": time.time() - t0,
     }
     (out_dir / "metrics.json").write_text(json.dumps(result, indent=2, default=_json))
+    result["_per_flight"] = pd.concat(per_flight)
+    result["_per_airframe_cost"] = per_af
+    result["_outcomes"] = cbm["outcomes"].assign(seed=seed)
     return result
+
+
+def load_seed(seed_dir: Path) -> dict:
+    """A run_seed() result rebuilt from the files it wrote."""
+    r = json.loads((seed_dir / "metrics.json").read_text())
+    r["_per_flight"] = pd.read_csv(seed_dir / "detections.csv")
+    r["_per_airframe_cost"] = pd.read_csv(seed_dir / "maintenance_cost_by_airframe.csv")
+    r["_outcomes"] = pd.read_csv(seed_dir / "prognostics_outcomes.csv").assign(seed=r["seed"])
+    return r
+
+
+def _strip(x: dict) -> dict:
+    return {k: v for k, v in x.items() if k not in ("per_airframe", "outcomes", "removals")}
 
 
 def _json(o):
@@ -178,66 +229,81 @@ def _json(o):
     return str(o)
 
 
-def aggregate(results: list[dict]) -> dict:
-    """Mean and range across seeds for the headline numbers."""
+def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
+    """Pool every seed's test airframes and report 95 % intervals from resampling airframes."""
+    det = pd.concat([r["_per_flight"] for r in results], ignore_index=True)
     agg: dict = {"seeds": [r["seed"] for r in results], "detection": {}, "prognostics": {}}
-    keys = [
-        "event_recall",
-        "healthy_false_alarm_rate",
-        "median_delay_s",
-        "caught_before_failure",
-        "median_lead_s",
-        "isolation_accuracy",
-        "false_alarms_per_100h",
-    ]
-    for name in results[0]["detection"]:
-        agg["detection"][name] = {}
-        for k in keys:
-            vals = np.array([r["detection"][name][k] for r in results], dtype=float)
-            agg["detection"][name][k] = {
-                "mean": float(np.nanmean(vals)),
-                "min": float(np.nanmin(vals)),
-                "max": float(np.nanmax(vals)),
-            }
-        events = {}
-        for r in results:
-            for ev, d in r["detection"][name]["by_event"].items():
-                e = events.setdefault(ev, {"n": 0, "detected": 0.0, "delays": []})
-                e["n"] += d["n"]
-                e["detected"] += d["recall"] * d["n"]
-                e["delays"].append(d["median_delay_s"])
-        agg["detection"][name]["by_event"] = {
-            ev: {
-                "n": e["n"],
-                "recall": e["detected"] / e["n"],
-                "median_delay_s": float(np.nanmedian(e["delays"])),
-            }
-            for ev, e in events.items()
-        }
-    for pol in ["condition_based", "fixed_interval", "run_to_failure"]:
-        rows = [r["prognostics"][pol] for r in results]
+    for name, t in det.groupby("detector", sort=False):
+        s = summarise(t)
+        for k, fn in DETECTION_STATS.items():
+            s[f"{k}_ci"] = cluster_bootstrap(t, fn, n_boot=n_boot)
+        kept = t[(t.event == "none") & ~t.flown_on_removed_part]
+        s["normal_alarm_rate_with_maintenance"] = float(kept.any_alarm.mean())
+        s["normal_alarm_rate_with_maintenance_ci"] = cluster_bootstrap(
+            t[~t.flown_on_removed_part], DETECTION_STATS["normal_alarm_rate"], n_boot=n_boot
+        )
+        s["degraded_alarm_rate_with_maintenance"] = float(kept[kept.condition == "degraded"].any_alarm.mean())
+        s["recall_strict"] = float(t[t.inflight_event].detected_strict.mean())
+        s["normal_alarm_rate_strict"] = float(t[t.event == "none"].any_alarm_strict.mean())
+        s["per_seed_normal_alarm_rate"] = [
+            float(g[g.event == "none"].any_alarm.mean()) for _, g in t.groupby("seed")
+        ]
+        agg["detection"][name] = s
+
+    cost = pd.concat([r["_per_airframe_cost"] for r in results], ignore_index=True)
+    wide = cost.pivot_table(index=["seed", "airframe_id"], columns="policy", values="cost").reset_index()
+    n = cost[cost.policy == "run_to_failure"].set_index(["seed", "airframe_id"]).n_flights
+    wide["n_flights"] = wide.set_index(["seed", "airframe_id"]).index.map(n)
+
+    def per100(pol):
+        return lambda t: 100 * t[pol].sum() / t.n_flights.sum()
+
+    for pol in POLICIES:
+        c = cost[cost.policy == pol]
         agg["prognostics"][pol] = {
-            "failures_total": int(sum(x["failures_total"] for x in rows)),
-            "prevented": int(sum(x["prevented"] for x in rows)),
-            "cost_per_100_flights": float(np.mean([x["cost_per_100_flights"] for x in rows])),
+            "failures_total": int(c.failures.sum()),
+            "prevented": int(c.prevented.sum()),
+            "cost_per_100_flights": float(100 * c.cost.sum() / c.n_flights.sum()),
+            "cost_per_100_flights_ci": cluster_bootstrap(wide, per100(pol), n_boot=n_boot),
         }
-        if pol == "condition_based":
-            agg["prognostics"][pol]["false_removals"] = int(sum(x["false_removals"] for x in rows))
-            agg["prognostics"][pol]["median_lead_flights"] = float(
-                np.nanmedian([x["median_lead_flights"] for x in rows])
-            )
+    cb = agg["prognostics"]["condition_based"]
+    c = cost[cost.policy == "condition_based"]
+    cb["false_removals"] = int(c.false_removals.sum())
+    cb["true_removals"] = int(c.true_removals.sum())
+    leads = pd.concat([r["_outcomes"] for r in results], ignore_index=True)
+    prevented = leads[leads.prevented.astype(bool)]
+    cb["median_lead_flights"] = float(prevented.lead_flights.astype(float).median())
+    cb["median_lead_flights_motor"] = float(
+        prevented[prevented.component.str.startswith("motor")].lead_flights.astype(float).median()
+    )
+    cb["median_lead_flights_battery"] = float(
+        prevented[prevented.component == "battery"].lead_flights.astype(float).median()
+    )
+    cb["saving_vs_fixed_per_100_ci"] = cluster_bootstrap(
+        wide,
+        lambda t: 100 * (t.fixed_interval.sum() - t.condition_based.sum()) / t.n_flights.sum(),
+        n_boot=n_boot,
+    )
+    agg["fixed_intervals"] = [r["fixed_intervals"] for r in results]
     return agg
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[7, 11, 23])
+    ap.add_argument("--seeds", type=int, nargs="+", default=[7, 11, 23, 42, 101, 2024])
     ap.add_argument("--out", default="artifacts")
     ap.add_argument("--results", default="results/metrics.json")
+    ap.add_argument(
+        "--aggregate-only", action="store_true", help="re-pool saved per-seed outputs without rerunning"
+    )
     args = ap.parse_args(argv)
     out = Path(args.out)
-    results = [run_seed(s, out / f"seed_{s}", keep_dashboard=(i == 0)) for i, s in enumerate(args.seeds)]
-    summary = {"aggregate": aggregate(results), "per_seed": results}
+    if args.aggregate_only:
+        results = [load_seed(out / f"seed_{s}") for s in args.seeds]
+    else:
+        results = [run_seed(s, out / f"seed_{s}", keep_dashboard=(i == 0)) for i, s in enumerate(args.seeds)]
+    per_seed = [{k: v for k, v in r.items() if not k.startswith("_")} for r in results]
+    summary = {"aggregate": aggregate(results), "per_seed": per_seed}
     Path(args.results).parent.mkdir(parents=True, exist_ok=True)
     Path(args.results).write_text(json.dumps(summary, indent=2, default=_json))
     print(f"wrote {args.results}")
