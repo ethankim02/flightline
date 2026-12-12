@@ -24,7 +24,7 @@
         "median_delay_s": 34.31094577260872,
         "median_lead_s": 19.5,
         "subsystem_accuracy": 0.8709677419354839,
-        "motor_accuracy": NaN,
+        "motor_accuracy": null,
         "motor_isolation_n": 0,
         "alarm_before_onset_rate": 0.07142857142857142,
         "end_of_life": {
@@ -183,7 +183,7 @@
         "median_delay_s": 36.67760761255077,
         "median_lead_s": 17.0,
         "subsystem_accuracy": 0.9230769230769231,
-        "motor_accuracy": NaN,
+        "motor_accuracy": null,
         "motor_isolation_n": 0,
         "alarm_before_onset_rate": 0.023809523809523808,
         "end_of_life": {
@@ -342,7 +342,7 @@
         "median_delay_s": 17.758460593083043,
         "median_lead_s": 28.0,
         "subsystem_accuracy": 0.8955223880597015,
-        "motor_accuracy": NaN,
+        "motor_accuracy": null,
         "motor_isolation_n": 0,
         "alarm_before_onset_rate": 0.08333333333333333,
         "end_of_life": {
@@ -500,8 +500,8 @@
         "alarm_after_failure_only": 2,
         "median_delay_s": 108.51750447767498,
         "median_lead_s": 25.25,
-        "subsystem_accuracy": NaN,
-        "motor_accuracy": NaN,
+        "subsystem_accuracy": null,
+        "motor_accuracy": null,
         "motor_isolation_n": 0,
         "alarm_before_onset_rate": 0.10714285714285714,
         "end_of_life": {
@@ -546,7 +546,7 @@
             "n": 24,
             "n_failed": 3,
             "recall": 0.0,
-            "median_delay_s": NaN
+            "median_delay_s": null
           }
         },
         "recall_ci": [
@@ -659,8 +659,8 @@
         "alarm_after_failure_only": 0,
         "median_delay_s": 20.462047797636814,
         "median_lead_s": 28.0,
-        "subsystem_accuracy": NaN,
-        "motor_accuracy": NaN,
+        "subsystem_accuracy": null,
+        "motor_accuracy": null,
         "motor_isolation_n": 0,
         "alarm_before_onset_rate": 0.09523809523809523,
         "end_of_life": {
@@ -1052,8 +1052,8 @@
           12500.0,
           25000.0
         ],
-        "median_lead_flights_motor": NaN,
-        "median_lead_flights_battery": NaN,
+        "median_lead_flights_motor": null,
+        "median_lead_flights_battery": null,
         "prevented_motor": "0/14",
         "prevented_battery": "0/12"
       }
@@ -1150,7 +1150,7 @@
           "median_delay_s": 39.56995057261423,
           "median_lead_s": 17.0,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -1195,7 +1195,7 @@
               "n": 2,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 1.0
@@ -1215,7 +1215,7 @@
           "median_delay_s": 40.06995057261423,
           "median_lead_s": 17.0,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -1260,7 +1260,7 @@
               "n": 2,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 1.0292720621413112
@@ -1280,7 +1280,7 @@
           "median_delay_s": 25.715585210663733,
           "median_lead_s": 22.5,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -1344,8 +1344,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 108.51750447767498,
           "median_lead_s": 28.0,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.14285714285714285,
           "end_of_life": {
@@ -1409,8 +1409,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 39.21558521066373,
           "median_lead_s": 7.0,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -1455,7 +1455,7 @@
               "n": 2,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 1.9735772672862821
@@ -1483,7 +1483,7 @@
               "n": 1,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 1,
@@ -1534,7 +1534,7 @@
           "removals_total": 3,
           "defective_removals": 0,
           "useless_removals": 3,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "model_motors_ir_packs": {
           "failures_total": 2,
@@ -1570,7 +1570,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.9151701169848612,
@@ -1647,7 +1647,7 @@
           "median_delay_s": 36.438945776218446,
           "median_lead_s": 15.25,
           "subsystem_accuracy": 0.8125,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.1,
           "end_of_life": {
@@ -1712,7 +1712,7 @@
           "median_delay_s": 36.3601444700962,
           "median_lead_s": 14.75,
           "subsystem_accuracy": 0.8666666666666667,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.05,
           "end_of_life": {
@@ -1777,7 +1777,7 @@
           "median_delay_s": 14.098820438832348,
           "median_lead_s": 35.5,
           "subsystem_accuracy": 0.8,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.2,
           "end_of_life": {
@@ -1785,7 +1785,7 @@
               "n": 1,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 2,
@@ -1841,8 +1841,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 130.2527703756674,
           "median_lead_s": 22.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.1,
           "end_of_life": {
@@ -1850,7 +1850,7 @@
               "n": 1,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 2,
@@ -1875,19 +1875,19 @@
               "n": 4,
               "n_failed": 1,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_spoof": {
               "n": 9,
               "n_failed": 8,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "prop_damage": {
               "n": 5,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 0.6348195516518969
@@ -1906,8 +1906,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 23.355680466130593,
           "median_lead_s": 27.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.2,
           "end_of_life": {
@@ -1915,7 +1915,7 @@
               "n": 1,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 2,
@@ -1980,7 +1980,7 @@
               "n": 1,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 2,
@@ -2067,7 +2067,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.34306803619210385,
@@ -2144,7 +2144,7 @@
           "median_delay_s": 35.97772913901639,
           "median_lead_s": 34.0,
           "subsystem_accuracy": 0.7142857142857143,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.1,
           "end_of_life": {
@@ -2209,7 +2209,7 @@
           "median_delay_s": 35.97772913901639,
           "median_lead_s": 32.0,
           "subsystem_accuracy": 0.7142857142857143,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.1,
           "end_of_life": {
@@ -2236,7 +2236,7 @@
               "n": 1,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 1,
@@ -2274,7 +2274,7 @@
           "median_delay_s": 1.9928877643071417,
           "median_lead_s": 41.5,
           "subsystem_accuracy": 0.7777777777777778,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.2,
           "end_of_life": {
@@ -2282,7 +2282,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 4,
@@ -2301,7 +2301,7 @@
               "n": 1,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 1,
@@ -2336,10 +2336,10 @@
           "failure_events": 5,
           "recall_failure_events": 0.0,
           "alarm_after_failure_only": 0,
-          "median_delay_s": NaN,
-          "median_lead_s": NaN,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "median_delay_s": null,
+          "median_lead_s": null,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.4,
           "end_of_life": {
@@ -2347,7 +2347,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 4,
@@ -2403,8 +2403,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 2.2529820735132517,
           "median_lead_s": 108.75,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.2,
           "end_of_life": {
@@ -2412,7 +2412,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 4,
@@ -2431,7 +2431,7 @@
               "n": 1,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 1,
@@ -2477,7 +2477,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             },
             "motor_failure": {
               "n": 4,
@@ -2564,7 +2564,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.3508945017634524,
@@ -2641,7 +2641,7 @@
           "median_delay_s": 29.997432065334237,
           "median_lead_s": 20.75,
           "subsystem_accuracy": 0.8181818181818182,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.125,
           "end_of_life": {
@@ -2700,7 +2700,7 @@
           "median_delay_s": 39.024909537995796,
           "median_lead_s": 6.5,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -2721,7 +2721,7 @@
               "n": 3,
               "n_failed": 1,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 3,
@@ -2739,7 +2739,7 @@
               "n": 5,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 1.3846115790767948
@@ -2759,7 +2759,7 @@
           "median_delay_s": 40.51520579621541,
           "median_lead_s": 3.0,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -2780,13 +2780,13 @@
               "n": 3,
               "n_failed": 1,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 3,
               "n_failed": 2,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_spoof": {
               "n": 5,
@@ -2798,7 +2798,7 @@
               "n": 5,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 5.971082957382383
@@ -2817,8 +2817,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 150.4195411041452,
           "median_lead_s": 22.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0625,
           "end_of_life": {
@@ -2845,19 +2845,19 @@
               "n": 3,
               "n_failed": 2,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_spoof": {
               "n": 5,
               "n_failed": 5,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "prop_damage": {
               "n": 5,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 0.653048900420511
@@ -2876,8 +2876,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 20.533196234165842,
           "median_lead_s": 41.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -2910,13 +2910,13 @@
               "n": 5,
               "n_failed": 5,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "prop_damage": {
               "n": 5,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 7.770721146146174
@@ -3025,7 +3025,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.6244455418494592,
@@ -3102,7 +3102,7 @@
           "median_delay_s": 29.84803661898124,
           "median_lead_s": 26.5,
           "subsystem_accuracy": 0.9166666666666666,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.05263157894736842,
           "end_of_life": {
@@ -3167,7 +3167,7 @@
           "median_delay_s": 35.57960574234221,
           "median_lead_s": 26.5,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -3232,7 +3232,7 @@
           "median_delay_s": 10.380324359807275,
           "median_lead_s": 48.5,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -3294,10 +3294,10 @@
           "failure_events": 7,
           "recall_failure_events": 0.0,
           "alarm_after_failure_only": 2,
-          "median_delay_s": NaN,
-          "median_lead_s": NaN,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "median_delay_s": null,
+          "median_lead_s": null,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -3324,7 +3324,7 @@
               "n": 4,
               "n_failed": 1,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             },
             "gps_jam": {
               "n": 3,
@@ -3361,8 +3361,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 26.62108835214542,
           "median_lead_s": 9.5,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.05263157894736842,
           "end_of_life": {
@@ -3522,7 +3522,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.6058598655726501,
@@ -3599,7 +3599,7 @@
           "median_delay_s": 33.62682079021209,
           "median_lead_s": 20.0,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -3658,7 +3658,7 @@
           "median_delay_s": 35.56487363239761,
           "median_lead_s": 18.25,
           "subsystem_accuracy": 1.0,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.0,
           "end_of_life": {
@@ -3697,7 +3697,7 @@
               "n": 2,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 1.0191042148006628
@@ -3717,7 +3717,7 @@
           "median_delay_s": 13.630748650000982,
           "median_lead_s": 41.25,
           "subsystem_accuracy": 0.9166666666666666,
-          "motor_accuracy": NaN,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.08333333333333333,
           "end_of_life": {
@@ -3725,7 +3725,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             }
           },
           "precision_at_prevalence": {
@@ -3774,9 +3774,9 @@
           "recall_failure_events": 0.0,
           "alarm_after_failure_only": 0,
           "median_delay_s": 51.75504913727184,
-          "median_lead_s": NaN,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "median_lead_s": null,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.08333333333333333,
           "end_of_life": {
@@ -3784,7 +3784,7 @@
               "n": 3,
               "warned": 0,
               "alarmed_too_late": 0,
-              "median_lead_s": NaN
+              "median_lead_s": null
             }
           },
           "precision_at_prevalence": {
@@ -3815,7 +3815,7 @@
               "n": 2,
               "n_failed": 0,
               "recall": 0.0,
-              "median_delay_s": NaN
+              "median_delay_s": null
             }
           },
           "threshold": 0.6374431088651922
@@ -3834,8 +3834,8 @@
           "alarm_after_failure_only": 0,
           "median_delay_s": 35.93098162315397,
           "median_lead_s": 11.25,
-          "subsystem_accuracy": NaN,
-          "motor_accuracy": NaN,
+          "subsystem_accuracy": null,
+          "motor_accuracy": null,
           "motor_isolation_n": 0,
           "alarm_before_onset_rate": 0.08333333333333333,
           "end_of_life": {
@@ -3983,7 +3983,7 @@
           "removals_total": 0,
           "defective_removals": 0,
           "useless_removals": 0,
-          "median_lead_flights": NaN
+          "median_lead_flights": null
         },
         "alert_level": {
           "motor1": 0.20499342585510819,
