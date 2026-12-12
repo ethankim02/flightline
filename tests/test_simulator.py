@@ -75,3 +75,15 @@ def test_gps_spoof_raises_innovation_until_rejection():
     before = df[df.t_s < 100].gps_innov_ratio.mean()
     assert out["failure_kind"] == "nav_failure"
     assert df[df.t_s > out["failure_s"] - 5].gps_innov_ratio.mean() > 3 * before
+
+
+def test_motor_split_varies_between_sorties_like_real_flights():
+    # Real Crazyflie flights (results/real/crazypad.json) put the
+    # flight-to-flight sd of the steady command ratio at 2.3-3.3 %.
+    ratios = []
+    for seed in range(30):
+        tel, _ = _flight(seed=seed)
+        steady = tel[tel.phase.isin(["cruise_out", "cruise_back", "hover"])]
+        log_cmd = np.log(steady[[f"motor{j}_cmd" for j in range(1, 5)]].to_numpy())
+        ratios.append(np.median(log_cmd[:, 0] - log_cmd[:, 1:].mean(axis=1)))
+    assert 0.015 < np.std(ratios) < 0.04

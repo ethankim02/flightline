@@ -30,6 +30,9 @@ RHO = 1.2
 N_MOTORS = 4
 CELLS = 6
 DT = 0.5  # seconds between log rows (2 Hz)
+# Per-sortie spread in the motor split (see simulate_flight).
+SORTIE_CG_SD = 0.008  # share of total thrust, about 3 % of a motor's 0.25
+SORTIE_EFF_SD = 0.025  # log efficiency
 
 # Motor arm angles for an X-quad, used to project per-motor vibration onto x/y.
 ARM_ANGLES = np.deg2rad([45, 135, 225, 315])
@@ -201,11 +204,20 @@ def simulate_flight(
     total_thrust = np.sqrt(lift_needed**2 + drag**2)
     tilt_deg = np.rad2deg(np.arctan2(drag, lift_needed))
 
-    # Thrust split: CG offset plus control noise; desync / failures redistribute.
-    share = 0.25 + frame.cg_offset[None, :] + rng.normal(0, 0.004, (n, N_MOTORS))
+    # Thrust split: airframe CG offset, where the payload and pack sat on this
+    # sortie, plus control noise; desync / failures redistribute.
+    # The per-sortie terms are sized from real flights: across healthy
+    # CrazyPAD flights of one airframe the steady motor-command ratio moves by
+    # 2-3 % (sd) from flight to flight (results/real/crazypad.json,
+    # normal_within_airframe_sd). Without them the simulator gave 0.07 %.
+    sortie_cg = rng.normal(0, SORTIE_CG_SD, N_MOTORS)
+    share = 0.25 + frame.cg_offset[None, :] + sortie_cg[None, :] + rng.normal(0, 0.004, (n, N_MOTORS))
     share = share / share.sum(axis=1, keepdims=True)
 
-    motor_eff = frame.motor_eff * (1 - 0.20 * np.clip(health.motor_wear, 0, 1))
+    # Props come off for transport and go back on; each mount and blade nick is
+    # a little different.
+    sortie_eff = np.exp(rng.normal(0, SORTIE_EFF_SD, N_MOTORS))
+    motor_eff = frame.motor_eff * sortie_eff * (1 - 0.20 * np.clip(health.motor_wear, 0, 1))
     eff = np.tile(motor_eff, (n, 1))
     vibe_extra = np.zeros((n, N_MOTORS))
     vibe_extra += 28.0 * np.clip(health.motor_wear, 0, 1) ** 1.3
