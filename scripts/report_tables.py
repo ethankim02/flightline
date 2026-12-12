@@ -293,10 +293,65 @@ def numbers() -> dict[str, str]:
     n["real.pair_alarms_two_sided"] = str(sum(x["alarms_two_sided"] for x in pair))
     sd = real["normal_within_airframe_sd"]
     n["real.sd_range"] = f"{100 * min(sd.values()):.1f} to {100 * max(sd.values()):.1f} %"
+
+    hold = load("results/metrics.json")["aggregate"]
+    dev = load("results/dev/metrics.json")["aggregate"]
+    short = {
+        "nbm": "NBM + CUSUM",
+        "tuned": "Tuned limits",
+        "rescaled": "Fixed limits, rescaled",
+        "ae": "Autoencoder",
+    }
+    for key, name in short.items():
+        d = hold["detection"][name]
+        n[f"sim.{key}_eq2"] = pct(d["recall_at_alarm_rate"]["0.02"]["recall"])
+        n[f"sim.{key}_eq2_dev"] = pct(dev["detection"][name]["recall_at_alarm_rate"]["0.02"]["recall"])
+        n[f"sim.{key}_eq05"] = pct(d["recall_at_alarm_rate"]["0.005"]["recall"])
+        n[f"sim.{key}_fa"] = pct(d["normal_alarm_rate"], 1)
+        n[f"sim.{key}_desync"] = pct(d["by_event"]["esc_desync"]["recall"])
+        n[f"sim.{key}_prec_0001"] = pct(d["precision_at_prevalence"]["0.001"], 1)
+    nbm = hold["detection"]["NBM + CUSUM"]
+    n["sim.events"] = str(nbm["events"])
+    n["sim.nbm_motor"] = (
+        f"{round(nbm['motor_accuracy'] * nbm['motor_isolation_n'])} of {nbm['motor_isolation_n']}"
+    )
+    n["sim.nbm_delay"] = f"{nbm['median_delay_s']:.0f} s"
+    eol = nbm["end_of_life"]["motor_failure"]
+    n["sim.nbm_eol_motor"] = f"{eol['warned']} of {eol['n']}"
+    n["sim.nbm_eol_late"] = str(eol["alarmed_too_late"])
+    pr = hold["prognostics"]
+    best, age, rtf = pr["model_motors_ir_packs"], pr["fixed_motors_ir_packs"], pr["run_to_failure"]
+    n["sim.cost_best"] = k(best["cost_per_100_flights"])
+    n["sim.cost_age"] = k(age["cost_per_100_flights"])
+    n["sim.cost_rtf"] = k(rtf["cost_per_100_flights"])
+    n["sim.removals_best"] = str(best["removals"])
+    n["sim.removals_age"] = str(age["removals"])
+
+    abl_path = ROOT / "results/ablations.json"
+    if abl_path.exists():
+        abl = json.loads(abl_path.read_text())
+        det = abl["detection"]
+        rows = {
+            "full": "NBM + CUSUM (full)",
+            "nolgb": "no LightGBM (constant expected value)",
+            "nobase": "no airframe baseline",
+            "flat": "flat baseline (median, no trend)",
+            "combo": "tuned limits + NBM, max of the two",
+            "noreview": "NBM + CUSUM, no replay review before calibration",
+        }
+        for key, name in rows.items():
+            n[f"abl.{key}_eq2"] = pct(det[name]["recall_at_2pct"])
+            n[f"abl.{key}_fa"] = pct(det[name]["normal_alarm_rate"], 1)
+            n[f"abl.{key}_worn"] = pct(det[name]["degraded_alarm_rate"])
+        pol = abl["prognostics"]
+        n["abl.policy_full_cost"] = k(pol["full policy"]["cost_per_100_flights"])
+        n["abl.policy_notrend_cost"] = k(pol["no trend (level crossing only)"]["cost_per_100_flights"])
+        n["abl.policy_nocost_cost"] = k(pol["no cost tuning (99.5th pct level)"]["cost_per_100_flights"])
     return n
 
 
-BLOCK = re.compile(r"(<!-- table:([\w-]+) -->\n)(.*?)(\n<!-- /table -->)", re.S)
+# A block may be empty in a fresh draft, so the newlines are not part of the match.
+BLOCK = re.compile(r"(<!-- table:([\w-]+) -->)(.*?)(<!-- /table -->)", re.S)
 NUM = re.compile(r"(<!--n:([\w.-]+)-->)(.*?)(<!--/n-->)")
 
 
@@ -305,7 +360,7 @@ def render(readme: str, tabs: dict[str, str], nums: dict[str, str] | None = None
         name = m.group(2)
         if name not in tabs:
             raise KeyError(f"README has a block for unknown table {name!r}")
-        return m.group(1) + tabs[name] + m.group(4)
+        return m.group(1) + "\n" + tabs[name] + "\n" + m.group(4)
 
     def sub_num(m):
         key = m.group(2)

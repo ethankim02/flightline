@@ -229,7 +229,7 @@
           "n": 2,
           "n_failed": 0,
           "recall": 0.0,
-          "median_delay_s": null
+          "median_delay_s": NaN
         },
         "gps_jam": {
           "n": 8,
@@ -288,7 +288,7 @@
           "n": 13,
           "n_failed": 3,
           "recall": 0.0,
-          "median_delay_s": null
+          "median_delay_s": NaN
         }
       }
     },
@@ -352,7 +352,7 @@
           "n": 2,
           "n_failed": 0,
           "recall": 0.0,
-          "median_delay_s": null
+          "median_delay_s": NaN
         },
         "gps_jam": {
           "n": 8,
@@ -434,7 +434,7 @@
           "n": 2,
           "n_failed": 0,
           "recall": 0.0,
-          "median_delay_s": null
+          "median_delay_s": NaN
         },
         "gps_jam": {
           "n": 8,
@@ -516,7 +516,7 @@
           "n": 2,
           "n_failed": 0,
           "recall": 0.0,
-          "median_delay_s": null
+          "median_delay_s": NaN
         },
         "gps_jam": {
           "n": 8,

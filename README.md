@@ -1,138 +1,196 @@
 # flightline
 
-Fault detection and predictive maintenance for a fleet of delivery drones, from the telemetry the autopilot already logs.
+Finding failing propellers, motors and batteries on delivery drones from the telemetry the autopilot already logs, and turning that into in-flight alerts and maintenance work orders.
 
-An operator running a few dozen airframes a day has two questions:
+Two kinds of evidence, kept apart on purpose:
 
-1. **In flight:** is something going wrong right now, and which part is it?
-2. **Between sorties:** which airframe needs which part swapped before it flies again?
+- **Real flights.** <!--n:real.flights-->222<!--/n--> flights of two Crazyflie quadrotors from the public CrazyPAD dataset, with propellers cut shorter, taped or weighted. The question is narrow: does a weak rotor show up in the motor commands, on real hardware, without any labelled faults to learn from? On one airframe it does, cleanly; on the other it is much weaker, and some defects don't show up at all.
+- **A simulated fleet.** No public dataset follows dozens of airframes over months of sorties with parts wearing out and a maintenance log, so the fleet-scale questions (which detector to alarm on, when to pull a part, what it costs) are answered on a simulator. Those numbers say how the methods compare on the simulator, not what a real fleet would see.
 
-flightline answers both from motor commands, ESC temperatures, vibration, battery voltage and current, GPS quality and attitude error. It covers the whole loop: a simulated fleet with realistic wear, six detectors held to the same alarm budget, a maintenance policy that turns slow drift into work orders, a cost model, and a small ops dashboard.
+![Real flights: motor command against propeller damage](reports/figures/crazypad_cuts.png)
 
-The short version of the results: **for in-flight alarms, a set of autopilot-style rules with per-rule levels beat every learned model I tried**, including the one this project was built around. The learned model earns its place on the maintenance side, where it prevents 22 of 27 wear failures at about a third of the cost of a fixed replacement schedule.
+## Real flights: damaged propellers (CrazyPAD)
 
-![Detection at equal alarm rates](reports/figures/operating_curves.png)
+[CrazyPAD](https://github.com/AerialRoboticsUUST/CrazyPAD) (Masalimov et al., *Data* 2024, [doi:10.3390/data9060079](https://doi.org/10.3390/data9060079), MIT licence) has short scripted flights (take off, fly 2 m, land; 26 s at 100 Hz) on two Crazyflie 2.1 airframes, E8 and E9. <!--n:real.normal-->12<!--/n--> are flown with normal propellers; the rest with one of the defects below. The reader for the logs (`io/crazyflie.py`) is written from the format description, and three files in the dataset's motor folder that hold controller variables instead are skipped.
 
-## Results
+**Method.** The feature is the one the fleet pipeline is built on: each motor's command against the mean of the other three, on a log scale (`cmd_diff`). A weak rotor needs more command for the same thrust, and anything that loads all four motors (mass, wind, battery voltage) cancels. Per flight I take the median over the steady part (above 0.4 m, vertical speed under 0.1 m/s). Each airframe's reference is the mean of its own normal flights, and the spread is the pooled standard deviation of normal flights around their airframe's mean, <!--n:real.sd_range-->2.3 to 3.3 %<!--/n--> of command depending on the motor. Normal flights are scored leave-one-out. A flight alarms when a motor sits more than 4 spreads above its reference, a level fixed before scoring any defect flight; the motor furthest above is the suspect.
 
-Each fleet is 30 airframes × 40 sorties. Models are trained on 15 airframes, their alarm levels are set on 6 others, and they are scored on the 9 they have never seen. Intervals are 95 % bootstrap intervals that resample whole airframes, since sorties on one airframe are not independent.
+<!-- table:real -->
+| Condition (CrazyPAD, real flights) | Flights | Alarmed at 4 spreads | Separation from normal flights (AUC) |
+|---|---|---|---|
+| Normal propellers | 12 | 0 | |
+| Propeller cut shorter | 171 | 53 | 0.88 |
+| Mass taped next to a motor | 12 | 6 | 0.91 |
+| Mass hung on a 63 cm string | 12 | 0 | 0.62 |
+| Tape stuck on a blade | 15 | 0 | 0.33 |
+<!-- /table -->
 
-**Development and holdout.** Every setting in this repo (detector parameters, alarm levels, which variants to keep) was chosen on six development fleets, seeds 7, 11, 23, 42, 101 and 2024. The numbers below come from six new fleets, seeds 1001 to 1006, which were simulated once, after the configuration was frozen in commit `b7b7c59`. The development numbers are in [`results/dev/metrics.json`](results/dev/metrics.json); they tell the same story, with every detector a few points better.
+- **No false alarms, but only 12 normal flights to show it.** The highest normal score is <!--n:real.normal_zmax-->2.5<!--/n--> spreads. Twelve flights can't pin down a false-alarm rate; they can only say the level isn't obviously too low.
+- **A cut propeller pushes its motor's command up, in proportion to the cut.** On E8, every flight with 3.5 mm or more removed alarms, and the motor 3 ratio rises <!--n:real.slope_E8-->4.1 %<!--/n--> per mm removed (Spearman ρ = <!--n:real.rho_E8-->0.94<!--/n-->). On E9 the same cuts move it far less (<!--n:real.slope_E9-->1.8 %<!--/n--> per mm, ρ = <!--n:real.rho_E9-->0.60<!--/n-->), and the 4 mm cut it should catch most easily doesn't alarm at all: two folders with the same nominal cut give different ratios, which points at session-to-session drift or a labelling slip I can't resolve from the data.
+- **The suspect is the right motor in <!--n:real.named-->52 of 53<!--/n--> alarms.**
+- **What it can't see.** Tape on a blade and a mass swinging on a string change the command ratio by less than normal flights differ from each other. A mass taped next to a motor is caught in half the flights: weight W3 next to motor 3 and weight W1 next to motors 3 and 4, not W1 next to one motor.
+- **The attitude and vibration channels separate less well.** Separating cut-propeller flights from normal ones, the roll-angle spread scores an AUC of <!--n:real.auc_roll_sd_deg-->0.77<!--/n--> and vertical acceleration <!--n:real.auc_acc_z_sd_g-->0.63<!--/n-->, against <!--n:real.auc_z_max-->0.88<!--/n--> for the command ratio. These logs are the 100 Hz state estimate, which filters out the rotor-frequency vibration (hundreds of Hz) a cut blade makes, so this is not a fair test of vibration monitoring; a raw high-rate IMU log would be.
 
-All tables are printed by `python scripts/report_tables.py` from `results/metrics.json`.
+<!-- table:real-cuts -->
+| mm removed from motor 3's propeller | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5 | 5.5 | 6 | 6.5 | 7 | 7.5 | 8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8 | 0/3 | 0/6 | 0/3 | 0/6 | 0/3 | 3/6 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| E9 |  | 0/6 | 0/3 | 0/3 | 0/3 | 3/6 | 1/3 | 0/6 |  |  |  |  |  |  |  |  |
+<!-- /table -->
 
-### In-flight detection
+E9's series with *both* motor 1 and motor 2 cut (<!--n:real.pair_flights-->81<!--/n--> flights) is mostly missed by the one-sided test (<!--n:real.pair_alarms-->15<!--/n--> alarms), because two weak rotors push the other two motors' ratios *down* more than they push their own up. A two-sided test (|z| > 4) catches <!--n:real.pair_alarms_two_sided-->77<!--/n--> of them with still <!--n:real.two_sided_normal_alarms-->0<!--/n--> normal alarms, but I added it after seeing this, and the series is caught even at 1 mm, mostly through motor 4. All of it was flown as one progression with no normal flights from the same session, so I can't separate the cut from a shift between sessions. I've kept the one-sided test as the result.
 
-89 in-flight faults on the test airframes: 27 prop damage, 12 ESC desync, 29 GPS spoofing, 21 GPS jamming. A fault counts as caught only if an alarm fires between its onset and the moment it ends the flight.
+**What this does and doesn't show.** It is two small airframes, one scripted manoeuvre and a dozen normal flights. It shows that the load-invariant command ratio carries a real, dose-dependent signal for a weak rotor, and that it has to be referenced per airframe (E8's and E9's normal ratios differ by more than the smaller cuts). It doesn't show a false-alarm rate, or that the simulator's wear model is right: a cut blade is a step change, not slow bearing wear.
 
-A **normal sortie** has no fault of any kind and no part within 10 sorties of failing. That is the same definition used to set the alarm levels, so the second column is measured on the same kind of sortie the budget was set on.
+To rebuild: clone CrazyPAD at commit `5448265`, then `python scripts/crazypad.py --data <clone>/data`. The per-flight table is kept in [`results/real`](results/real) (with the dataset's licence), so `python scripts/crazypad.py --from-csv` reproduces the numbers without the 200 MB of logs.
 
-#### At equal alarm rates
+## Simulated fleet: which alarm, and when to pull a part
 
-The fair comparison sets every detector's level so that the same share of normal test sorties alarm, then counts faults caught. Each seed gives a step function (one step per normal sortie), so these are operating points a detector can actually reach, averaged over the six fleets. The interval is shown for the 2 % column.
+Each fleet is 30 airframes flying 40 sorties each. Models train on 15 airframes, alarm levels are set on 6 others, and everything is scored on the 9 left over. Intervals are 95 % bootstrap intervals that resample whole airframes. Every setting was chosen on six development fleets; the six holdout fleets (seeds 2001 to 2006) were simulated once, after that, and the tables below are from them. The holdout has <!--n:sim.events-->84<!--/n--> in-flight faults on its test airframes.
 
-| Faults caught when this share of normal sorties alarm | 0.5 % | 2 % | 5 % | 10 % |
+![Faults caught against the share of normal sorties that alarm](reports/figures/operating_curves.png)
+
+### In-flight alarms at the same alarm rate
+
+The fair comparison gives every detector the same share of normal sorties to alarm on, then counts faults caught between onset and the moment the fault ends the flight.
+
+<!-- table:equal-rate -->
+| Faults caught when this share of normal sorties alarms | 0.5 % | 2 % | 5 % | 10 % |
 |---|---|---|---|---|
-| **Tuned limits** | **93 %** | **93 %** [84, 98] | **94 %** | **94 %** |
-| Autoencoder (window features) | 62 % | 79 % [67, 88] | 88 % | 92 % |
-| Default limits (PX4 / ArduPilot values) | 70 % | 73 % [62, 83] | 73 % | 80 % |
-| Normal-behaviour model + CUSUM | 49 % | 70 % [54, 81] | 80 % | 85 % |
-| Isolation Forest (window features) | 7 % | 9 % [4, 17] | 11 % | 12 % |
+| NBM + CUSUM | 65 % | 86 % [70, 92] | 90 % | 92 % |
+| Tuned limits | 44 % | 73 % [55, 91] | 92 % | 93 % |
+| Fixed limits (either row) | 65 % | 68 % [54, 79] | 70 % | 73 % |
+| Autoencoder | 54 % | 57 % [48, 77] | 73 % | 86 % |
+| Isolation Forest | 5 % | 9 % [2, 16] | 9 % | 11 % |
+<!-- /table -->
 
-The tuned limits are the same nine autopilot checks (vibration, HDOP, EKF test ratio, attitude error, motor saturation, ESC temperature, cell voltage), each divided by its median per-sortie peak on normal calibration sorties so that they share one scale. That one step takes the rules from 73 % to 93 %. At the 2 % rate they are first or tied for first on all six fleets.
+- **The normal-behaviour model is the strongest alarm on the holdout**, <!--n:sim.nbm_eq2-->86 %<!--/n--> at 2 % (<!--n:sim.nbm_eq2_dev-->91 %<!--/n--> on the development fleets). It predicts each channel from the flight's context with one LightGBM per channel, then runs a CUSUM on what's left against the airframe's own recent sorties.
+- **The tuned rules were level with it in development and fell back on the holdout**, from <!--n:sim.tuned_eq2_dev-->90 %<!--/n--> to <!--n:sim.tuned_eq2-->73 %<!--/n-->, with the widest interval in the table. At 0.5 % they catch <!--n:sim.tuned_eq05-->44 %<!--/n-->, against <!--n:sim.nbm_eq05-->65 %<!--/n--> for the model.
 
-#### At the levels set on the calibration airframes
+<!-- table:dev-vs-holdout -->
+| Detector | Caught at 2 % alarms, development | Caught at 2 % alarms, holdout |
+|---|---|---|
+| Fixed limits (either row) | 65 % | 68 % |
+| Tuned limits | 90 % | 73 % |
+| Isolation Forest | 3 % | 9 % |
+| Autoencoder | 61 % | 57 % |
+| NBM + CUSUM | 91 % | 86 % |
+<!-- /table -->
 
-Equal-rate numbers move the threshold on the test airframes, which a real operator can't do. This is what happens when each level is set to give 2 % alarms on the calibration airframes and then left alone:
+### At the levels set on the calibration airframes
 
-| Detector | Faults caught | Normal sorties with an alarm | Median time to alarm | Names the subsystem |
+An operator can't move the threshold on airframes it hasn't seen. Here each level is set for 2 % on the calibration airframes and left alone.
+
+<!-- table:detection -->
+| Detector | Faults caught | Normal sorties with an alarm | Median time to alarm | Right motor named |
 |---|---|---|---|---|
-| Default limits, as shipped (alarm at 1.0, no calibration) | 74 % [65, 84] | 5.9 % [4.4, 7.4] | 33 s | 97 % |
-| Default limits, rescaled (one shared level, 1.0 to 1.35) | 61 % [52, 71] | 0.5 % [0.1, 0.9] | 38 s | 98 % |
-| Tuned limits | 58 % [45, 71] | 0.2 % [0.0, 0.5] | 35 s | 100 % |
-| Isolation Forest | 11 % [6, 17] | 2.2 % [1.2, 3.5] | 93 s | n/a |
-| Autoencoder | 55 % [42, 69] | 0.8 % [0.3, 1.5] | 37 s | n/a |
-| **Normal-behaviour model + CUSUM** | **64 %** [51, 76] | 2.2 % [1.3, 3.0] | 30 s | 98 %, right motor 88 % |
+| Fixed limits, as set | 74 % [63, 85] | 15.0 % [12.4, 17.8] | 34 s | n/a |
+| Fixed limits, rescaled | 62 % [51, 72] | 3.7 % [2.4, 5.2] | 37 s | n/a |
+| Tuned limits | 80 % [68, 89] | 5.7 % [3.0, 8.6] | 18 s | n/a |
+| Isolation Forest | 6 % [1, 12] | 3.1 % [1.6, 4.8] | 109 s | n/a |
+| Autoencoder | 71 % [60, 82] | 5.0 % [2.5, 7.9] | 20 s | n/a |
+| NBM + CUSUM | 87 % [80, 94] | 5.4 % [4.0, 7.2] | 5 s | 23 of 28 |
+<!-- /table -->
 
-The rules and the autoencoder land far below their 2 % budget and give up recall for it; the model and the Isolation Forest land close to it. The cause is in the calibration data. An operator can only exclude sorties with a logged incident, so the "normal" calibration sorties include faults nobody noticed: GPS spoofing that never pushed the EKF over its limit, a nicked prop that didn't crash. With about 150 calibration sorties, the 2 % level is set by the top three, and those are often exactly these unlogged faults. In one development fleet, four of the five highest-scoring calibration sorties for the tuned rules were unlogged GPS spoofing or jamming. The rules react to GPS faults most sharply, so their level is pushed up the most, and on two holdout fleets they caught 25 % and 45 % at their calibrated level against 90 % and 100 % at an equal rate. The autoencoder had the same failure on one fleet (6 % against 59 %).
-
-So the levels don't carry over well from six calibration airframes, for any method. The fix I'd make in practice is cheap: before freezing a level, have someone look at the handful of calibration sorties that set it. That's a review of three or four replays, not a labelling project. I haven't built it, because I'd be designing it after seeing the holdout.
+- **No level holds its budget.** The model alarms on <!--n:sim.nbm_fa-->5.4 %<!--/n--> of normal holdout sorties and the tuned rules on <!--n:sim.tuned_fa-->5.7 %<!--/n-->, against the 2 % they were set for. Six calibration airframes give a few hundred normal sorties, so a 2 % level rests on the top handful, and the replay review of the top ten removes the faults hiding there but not the sampling noise. A real fleet would recalibrate on its own first weeks.
+- **What that means in the hangar.** At a realistic fault rate of 1 in 1,000 sorties, <!--n:sim.nbm_prec_0001-->1.6 %<!--/n--> of the model's alarms are real (precision table below). That's normal for in-flight anomaly alarms and it's why the alarm here is a prompt to look at the replay, not an automatic land-now.
+- **It names the right motor in <!--n:sim.nbm_motor-->23 of 28<!--/n--> propeller and ESC faults**, with a median of <!--n:sim.nbm_delay-->5 s<!--/n--> from onset to alarm. Vibration usually crosses first and only says "propulsion"; the motor comes from how far each motor's command ratio has moved since earlier in the same flight. Against the airframe's earlier sorties it was close to a guess, because the sortie-to-sortie spread (calibrated to the real flights) is as big as a chipped blade.
 
 <p>
 <img src="reports/figures/delay_by_event.png" width="49%">
 <img src="reports/figures/gps_spoof_replay.png" width="49%">
 </p>
 
-| Caught at the calibrated level | n | Tuned limits | Autoencoder | NBM + CUSUM |
-|---|---|---|---|---|
-| Prop damage | 27 | **78 %** | 26 % | 41 % |
-| ESC desync | 12 | 58 % | **100 %** | 75 % |
-| GPS spoofing | 29 | 48 % | **69 %** | 66 % |
-| GPS jamming | 21 | 48 % | 48 % | **86 %** |
+<!-- table:by-event -->
+| In-flight fault | Sorties (ended in a loss) | Fixed limits | Tuned limits | Autoencoder | NBM + CUSUM |
+|---|---|---|---|---|---|
+| prop damage | 24 (3) | 46 %, 13 s | 79 %, 2 s | 46 %, 7 s | 92 %, 2 s |
+| esc desync | 12 (5) | 50 %, 79 s | 42 %, 109 s | 92 %, 18 s | 50 %, 88 s |
+| gps spoof | 33 (28) | 91 %, 40 s | 94 %, 24 s | 70 %, 41 s | 91 %, 29 s |
+| gps jam | 15 (6) | 100 %, 29 s | 80 %, 17 s | 100 %, 9 s | 100 %, 4 s |
+<!-- /table -->
 
-What this says:
-
-- **Ship the tuned rules first.** They rank faults best, they are explainable line by line, and they need a month of normal logs, not a model. Prop damage, the most common in-flight fault, is where they are strongest: a nicked prop is a vibration spike, and a vibration limit is the right tool for it.
-- **The normal-behaviour model is not the better alarm.** It has the highest recall of the detectors that keep to the budget at their calibrated levels, but at equal rates it is behind the rules and the autoencoder. Two things it does that they don't: it names the right one of four motors 88 % of the time, and it alarms less on sorties flown with a worn part (29 % of them against 35 % for the rules and 62 % for the autoencoder), because its per-airframe baseline follows slow wear and leaves that to the maintenance side.
-- **That design has a cost.** Because the baseline follows wear, when the model does alarm on a worn part that fails in flight, it is a median 2 s ahead; the rules, when they alarm, are about 4 minutes ahead. Each warns on a bit over half of these failures. It's the maintenance policy that is supposed to catch those, and it does for 22 of 27; five worn parts reached failure with neither the policy nor the model's in-flight alarm catching them in time.
-- **I tried combining them.** Taking the larger of the rules' and the model's normalised scores caught 90 % at 2 % on three development fleets, against 94 % for the rules alone: the faults the model catches, the rules mostly catch too, and sharing the budget costs the rules more than the model adds. It's in the ablations, not the main table.
-- **The Isolation Forest isn't competitive.** It scores anything unusual, and wind is the most unusual thing in the data.
-
-**What an alarm does.** At these rates an alarm is an operator alert: hold, look at the replay, decide whether to bring the aircraft home. If 2 % of sorties had a real in-flight fault, a bit over a third of the model's alarms at its calibrated level would be real (86 % for the tuned rules, which alarm far less often). An automatic return would need a stricter tier; at 0.5 % on the calibration airframes the model keeps 20 % of faults (`recall_strict` in `results/metrics.json`).
-
-### Maintenance decisions
-
-27 wear failures on the test airframes (worn motors and ageing packs). The health indicators come from the normal-behaviour model's residuals.
-
-| Policy | Failures prevented | Parts swapped that would not have failed | Cost per 100 sorties |
+<!-- table:precision -->
+| Share of sorties with an in-flight fault | 0.1 % | 0.5 % | 2 % |
 |---|---|---|---|
-| **Condition-based (this project)** | **22 / 27** | **8** | **$4.3k** [1.5, 7.2] |
-| Best fixed replacement interval | 15 / 27 | 66 of 81 swaps | $12.2k [8.2, 16.4] |
-| Run to failure | 0 / 27 | 0 | $18.8k [12.5, 25.0] |
+| Fixed limits, as set | 0.5 % | 2.4 % | 9.1 % |
+| Tuned limits | 1.4 % | 6.6 % | 22.3 % |
+| Autoencoder | 1.4 % | 6.7 % | 22.5 % |
+| NBM + CUSUM | 1.6 % | 7.5 % | 24.7 % |
+<!-- /table -->
 
-The fixed interval is picked per fleet on the training airframes from a grid (every 10 to 30 sorties, or never). It came out at motors every 20 or 25 sorties, and packs never on five fleets and every 10 sorties on one. A fixed interval prevents failures by swapping a lot of good parts: 66 of its 81 swaps were parts that would not have failed. Against it the condition-based policy saves $5.1k to $11.3k per 100 sorties (95 % interval).
+- **ESC desync is where the autoencoder wins** (<!--n:sim.ae_desync-->92 %<!--/n--> against <!--n:sim.nbm_desync-->50 %<!--/n-->): a one-second stall is gone before a CUSUM builds up, while a window feature sees it at once.
 
-Worn motors are flagged a median 12 sorties before they would have failed. Packs give much less warning, a median 3 sorties, because resistance climbs fast once a pack starts to go. Every removal is charged at the part's price whether or not the part was bad.
+### Parts at the end of their life
+
+<!-- table:end-of-life -->
+| Detector | Motor failures warned | Pack brownouts warned |
+|---|---|---|
+| Fixed limits, as set | 14 of 14, 297 s ahead | 12 of 12, 169 s ahead |
+| Fixed limits, rescaled | 10 of 14, 368 s ahead | 12 of 12, 146 s ahead |
+| Tuned limits | 10 of 14, 368 s ahead | 2 of 12, 388 s ahead |
+| Isolation Forest | 11 of 14, 342 s ahead | 3 of 12, 282 s ahead |
+| Autoencoder | 13 of 14, 342 s ahead (1 more under 10 s) | 4 of 12, 272 s ahead |
+| NBM + CUSUM | 6 of 14, 368 s ahead (8 more under 10 s) | 2 of 12, 124 s ahead |
+<!-- /table -->
+
+The model warns on only <!--n:sim.nbm_eol_motor-->6 of 14<!--/n--> motors before they fail in flight, and alarms on <!--n:sim.nbm_eol_late-->8<!--/n--> more with under 10 s to spare. That's by design: its baseline follows the airframe's recent sorties, so slow wear isn't an in-flight alarm. Catching wear is the maintenance policy's job.
+
+### Maintenance
+
+<!-- table:maintenance -->
+| Policy | Motor failures prevented | Pack failures prevented | Parts removed (no use) | Cost per 100 sorties |
+|---|---|---|---|---|
+| Health indicators for motors and packs | 12 of 14 | 6 of 12 | 68 (36) | $7.4k [3.8, 11.6] |
+| Health indicators for motors, charger reading for packs | 12 of 14 | 10 of 12 | 62 (28) | $4.4k [2.2, 7.2] |
+| Motors by age, packs by charger reading | 10 of 14 | 10 of 12 | 224 (199) | $9.2k [6.1, 13.3] |
+| Motors by age, packs by cycle count | 10 of 14 | 12 of 12 | 264 (237) | $9.1k [7.0, 11.8] |
+| Run to failure | 0 of 14 | 0 of 12 | 0 (0) | $18.1k [12.5, 25.0] |
+<!-- /table -->
+
+Pulling motors on their health indicator and retiring packs on the charger's resistance reading costs <!--n:sim.cost_best-->$4.4k<!--/n--> per 100 sorties, against <!--n:sim.cost_age-->$9.2k<!--/n--> for replacing motors by age and <!--n:sim.cost_rtf-->$18.1k<!--/n--> for flying to failure. It does that with <!--n:sim.removals_best-->62<!--/n--> part removals where the age schedule needs <!--n:sim.removals_age-->224<!--/n-->. Costs are illustrative ($15,000 per in-flight failure, $450 per planned motor swap, $700 per pack) and set in `prognostics.CostModel`. The ranking doesn't depend on the $15,000: the health-indicator policy is cheapest at every failure price from $2,000 to $50,000.
 
 <p>
 <img src="reports/figures/motor_health.png" width="49%">
 <img src="reports/figures/cost_sensitivity.png" width="49%">
 </p>
 
-The ranking holds for any cost of an unplanned failure from $2k to $50k (right). The alert level was tuned at the $15k default and not re-tuned for the sweep.
-
 ### Ablations
 
-Three development fleets (seeds 7, 11, 23), same splits. Each row takes one piece out. "Recall at 2 %" sets every row to the same alarm rate on normal test sorties, so it compares ranking; the worn-part column is the share of sorties flown on a part within 10 sorties of failing that raised an in-flight alarm. Full table with intervals: [`results/ablations.md`](results/ablations.md).
+Three development fleets, one piece removed at a time.
 
-| Variant | Faults caught at its calibrated level | Normal sorties with an alarm | Recall at 2 % | Alarms on worn-part sorties |
+<!-- table:ablation-detection -->
+| Variant (development fleets 7, 11, 23) | Caught | Normal sorties with an alarm | Caught at 2 % alarms | Worn-part sorties with an alarm |
 |---|---|---|---|---|
-| **Normal-behaviour model, full** | 77 % | 1.7 % | 81 % | 29 % |
-| no LightGBM (predict a constant) | 73 % | 3.5 % | 75 % | 50 % |
-| no per-airframe baseline | 81 % | 3.9 % | 86 % | 75 % |
-| flat baseline (median, no projection) | 81 % | 0.9 % | **88 %** | 73 % |
-| baseline per sortie instead of per phase | 77 % | 1.3 % | 82 % | **15 %** |
-| CUSUM only, no Shewhart check | 73 % | 1.7 % | 77 % | 18 % |
-| **Tuned limits, as in the main table** | 71 % | 0.0 % | **92 %** | 33 % |
-| tuned limits, budget split evenly across rules | 77 % | 1.8 % | 79 % | 57 % |
-| tuned limits + model, larger of the two scores | 79 % | 0.9 % | 88 % | 37 % |
+| NBM + CUSUM (full) | 92 % | 2.7 % | 93 % | 11 % |
+| no LightGBM (constant expected value) | 92 % | 3.7 % | 93 % | 19 % |
+| no airframe baseline | 82 % | 9.1 % | 77 % | 57 % |
+| one baseline per flight phase | 92 % | 3.1 % | 93 % | 15 % |
+| flat baseline (median, no trend) | 92 % | 5.5 % | 85 % | 43 % |
+| no Shewhart (CUSUM only) | 90 % | 2.7 % | 91 % | 10 % |
+| Isolation Forest, no centring | 2 % | 2.0 % | 4 % | 32 % |
+| Autoencoder, centred | 65 % | 1.1 % | 76 % | 28 % |
+| tuned limits (as in the main table) | 82 % | 2.3 % | 92 % | 39 % |
+| tuned limits, budget split evenly across rules | 80 % | 2.9 % | 82 % | 30 % |
+| tuned limits + NBM, max of the two | 90 % | 3.1 % | 95 % | 36 % |
+| NBM + CUSUM, no replay review before calibration | 90 % | 1.1 % | 93 % | 5 % |
+| tuned limits, no replay review before calibration | 82 % | 1.1 % | 92 % | 31 % |
+<!-- /table -->
 
-| Maintenance policy variant | Failures prevented | False removals | Cost per 100 sorties |
+<!-- table:ablation-policy -->
+| Maintenance variant | Failures prevented | Parts removed (no use) | Cost per 100 sorties |
 |---|---|---|---|
-| **Full policy** | 13 / 15 | 1 | $3.5k |
-| One alert level per motor position | 13 / 15 | 1 | $3.5k |
-| No trend (act only when the level is crossed) | 13 / 15 | 3 | $3.6k |
-| No cost tuning (99.5th percentile level) | 13 / 15 | 63 | $6.8k |
+| full policy | 10 of 15 | 24 (10) | $8.3k |
+| one level per motor position | 10 of 15 | 28 (15) | $8.5k |
+| no trend (level crossing only) | 10 of 15 | 18 (5) | $7.9k |
+| no cost tuning (99.5th pct level) | 11 of 15 | 35 (17) | $7.5k |
+<!-- /table -->
 
-What the detector rows show is a trade, not a free win:
-
-- **The per-airframe baseline and its projection cost in-flight recall on purpose.** Without them the model catches 5 to 7 points more at 2 %, but it also alarms on three quarters of the sorties flown on a part that is wearing out. Those alarms are true in a sense, but the operator can't act on them mid-flight, and the maintenance policy already has them. The baseline hands slow wear to the maintenance side; the cost is the 2 s warning on end-of-life failures noted above.
-- **LightGBM is worth having**: 6 points of recall and the worn-part alarms drop from 50 % to 29 %.
-- **The Shewhart check** buys 4 points and 10 s, at the price of more alarms on worn parts.
-- **A baseline per sortie looks slightly better than per phase on both counts** on these fleets. Per-phase was added early to fix one airframe with an off-centre CG, before the baseline was projected. I only reran this ablation after the configuration was frozen and the holdout had been run, so I've left the default alone; switching it now would need a fresh holdout to report honestly.
-- **Combining rules and model** doesn't beat the rules alone, and **splitting the rules' budget evenly** costs 13 points.
-
-On the maintenance side the one thing that matters is tuning the alert level on cost; pooling the motors and the trend rule are small. The ablations of the generic models (Isolation Forest without centring, autoencoder with centring) are in the full table; both are worse than the versions in the main table.
+- **The airframe's own baseline is what makes the model work.** Without it the model catches <!--n:abl.nobase_eq2-->77 %<!--/n--> at 2 % instead of <!--n:abl.full_eq2-->93 %<!--/n-->, and alarms on <!--n:abl.nobase_worn-->57 %<!--/n--> of sorties flown on a worn part instead of <!--n:abl.full_worn-->11 %<!--/n-->. Dropping the trend in that baseline costs less (<!--n:abl.flat_eq2-->85 %<!--/n-->, worn-part alarms <!--n:abl.flat_worn-->43 %<!--/n-->).
+- **LightGBM adds little.** A constant expected value catches the same <!--n:abl.nolgb_eq2-->93 %<!--/n-->; the model's job is lowering false alarms (<!--n:abl.full_fa-->2.7 %<!--/n--> against <!--n:abl.nolgb_fa-->3.7 %<!--/n--> at the calibrated level) and worn-part alarms (<!--n:abl.full_worn-->11 %<!--/n--> against <!--n:abl.nolgb_worn-->19 %<!--/n-->).
+- **The replay review didn't measurably help on these fleets** (<!--n:abl.noreview_eq2-->93 %<!--/n--> at 2 % without it). I've kept it because it costs ten replays and guards against the case that broke the rules' calibration in an earlier version, but I can't show it pays here.
+- **Taking the larger of the rules' and the model's scores** reaches <!--n:abl.combo_eq2-->95 %<!--/n-->, a point or two over the model alone, within noise.
+- **The maintenance policy's extra parts don't earn their keep yet.** On these fleets the plain level crossing (<!--n:abl.policy_notrend_cost-->$7.9k<!--/n--> per 100 sorties) and an untuned 99.5th-percentile level (<!--n:abl.policy_nocost_cost-->$7.5k<!--/n-->) cost no more than the full policy (<!--n:abl.policy_full_cost-->$8.3k<!--/n-->); the intervals overlap. With 15 failures on three fleets this can't separate them.
 
 ### Real flights (CrazyPAD)
 
@@ -165,131 +223,83 @@ These are 26-second indoor flights on 27 g airframes, so they test the signal, n
 
 ## How it works
 
-### 1. Simulated fleet (`src/flightline/sim`)
+### Simulated fleet (`sim/`)
 
-Each sortie is an out-and-back delivery: climb, cruise, descend, hover drop, return. A light physics model produces telemetry at 2 Hz:
+Each sortie is an out-and-back delivery (climb, cruise, descend, hover drop, return) logged at 2 Hz, the rate a fleet's telemetry link sends home, not the autopilot's own fault-detection rate. A light physics model gives thrust from momentum theory, drag, gusty wind, a LiPo pack with internal resistance and an RC branch, per-motor efficiency, ESC heating, vibration, attitude error, GPS satellites, HDOP, the EKF innovation test ratio and the receiver's jamming indicator. Airframes differ (mass, CG offset, motor batch), and every sortie has its own payload (0 to 2.5 kg), wind (up to 10 m/s) and temperature. Where the payload sits and how the props went back on change from sortie to sortie too, and that spread is sized from the real flights: on CrazyPAD a healthy airframe's command ratio moves by <!--n:real.sd_range-->2.3 to 3.3 %<!--/n--> from flight to flight. The first version of the simulator moved it by 0.07 %, which made every command-based detector look far better than it could be; it now moves by about 2.4 % (`tests/test_simulator.py` holds it between 1.5 and 4 %).
 
-- thrust from momentum theory, drag from airspeed, payload and gusty wind
-- a LiPo pack with an open-circuit voltage curve, internal resistance and an RC branch, so voltage sags under load and recovers
-- per-motor efficiency, ESC heating (first-order thermal model), vibration from rotor imbalance, attitude error
-- GPS satellites, HDOP and the EKF innovation test ratio
-
-Airframes differ (mass, CG offset, motor batch) and every sortie has new conditions (payload 0 to 2.5 kg, wind up to 10 m/s, ambient roughly 5 to 40 °C), so "unusual" can't be learned from raw values.
-
-| Fault | Rate | Model | Ends in |
-|---|---|---|---|
-| Motor bearing wear | 25 % of airframes | efficiency falls over 12 to 25 sorties | motor failure in flight |
-| Battery ageing | 20 % of airframes | resistance up, capacity down | brownout under load, emerging from the physics |
-| Prop damage | 2.0 % of sorties | one rotor loses up to 12 % efficiency and gains a 1×-rev imbalance | loss of control if severe |
-| ESC desync | 0.6 % of sorties | ~1 s stalls on one motor, more frequent over time, until the ESC quits after 1 to 4 min | loss of control |
-| GPS spoofing | 2.0 % of sorties | position walked off at 3 to 8 cm/s, slow enough to stay inside the EKF gate for a while | navigation failure (test ratio > 1 for 5 s) |
-| GPS jamming | 1.2 % of sorties | satellites drop and HDOP climbs over 40 s | navigation failure |
-
-At most one in-flight event per sortie, so labels are unambiguous. After a hard failure the airframe is repaired and starts a new maintenance epoch. Ground truth lives only in the flights table, never in the telemetry.
-
-### 2. Features (`features.py`)
-
-All features are causal (trailing windows inside one flight). The useful ones are physics ratios that cancel load:
-
-- `cmd_diff{j}`: log of motor j's command relative to the mean of the other three. A worn motor needs more command for the same thrust; payload and wind move all four together and cancel.
-- `esc_diff{j}`: the same comparison for ESC temperature rise above ambient.
-- `r_apparent_mohm`: apparent pack resistance, (OCV(state of charge) − V) / I. Raw voltage depends on current and charge; resistance is what ageing changes.
-
-### 3. Rule baselines (`detectors/threshold.py`)
-
-Nine checks with PX4 / ArduPilot default levels; the score is the worst value-to-limit ratio.
-
-- **As shipped:** alarm when any ratio passes 1. No calibration, so it is the one row whose alarm rate isn't set by the budget.
-- **Rescaled:** the same score with one shared alarm level set on the calibration airframes, like every other detector. The level lands between 1.0 and 1.35, so this is no longer what the autopilot ships.
-- **Tuned:** each ratio is first divided by its median per-sortie peak on normal calibration sorties, then one shared level is set. On the development fleets, the median and the 90th percentile gave the same recall; the 99th percentile was worse, and so was giving each rule an equal share of the budget, which spends as much of it on a rule that never fires as on one that fires every sortie.
-
-### 4. Detector: normal-behaviour model + CUSUM (`detectors/nbm.py`)
-
-Borrowed from wind-turbine condition monitoring: predict what each channel *should* read, then watch the residual.
-
-1. **One LightGBM per channel** (16 channels) predicts the channel from operating context: payload, airspeed, climb rate, ambient temperature, total command, flight phase. Trained on early, fault-free sorties of the training airframes.
-2. **Per-airframe, per-phase baseline.** Each residual is compared with what this airframe did in the same phase over its last 5 sorties, projected one sortie ahead with a Theil–Sen line. The projection matters: a flat median lags a slowly wearing motor, and the in-flight detector then alarms on wear that the maintenance side already tracks. Only sorties that have landed are used, and the baseline restarts after a repair.
-3. **Standardise** with robust (MAD) scales from the tuning airframes. In-sample residuals of a boosted model are too small and make every new airframe look broken.
-4. **Two tests per channel.** A one-sided CUSUM accumulates small persistent shifts (slow GPS drag, a warming ESC). A Shewhart check on a ~2 s EWMA catches steps (prop strike, desync). Each is divided by its 99th-percentile value on normal sorties, so all 16 channels get the same false-alarm share and none dominates.
-5. **Alarm** when the worst channel stays above threshold for 2 s. That channel names the suspect part.
-
-### 5. Prognostics (`prognostics.py`)
-
-1. **Health indicator per part per sortie:** steady-flight median residual against the first 6 sorties after the last repair. Motor HI = drift in command ratio + drift in ESC temperature ratio. Battery HI = drift in apparent resistance.
-2. **Trend:** EWMA across sorties, then a Theil–Sen slope over the last 6.
-3. **Decision:** *ground* if the HI is past the alert level; *schedule* if it's past half the level, the lower edge of the 90 % slope interval is above zero, and the projection crosses within 3 sorties.
-4. **Alert level:** the four motors share one level (they're the same part; per-position levels are fit on a quarter of the data). Its multiplier is whichever gives the lowest maintenance cost on the tuning airframes, so the level reflects what a missed failure costs against an unneeded swap.
-
-### 6. Evaluation (`evaluate.py`)
-
-- Split by **airframe**, never by row or sortie.
-- Scored per **event**. A fault counts as caught only if the alarm fires between onset and the moment the failure ends the flight; an alarm after the crash isn't a detection. An alarm before onset counts against the detector.
-- "Normal" excludes sorties within 10 of a failure on the same airframe, so a detector isn't tuned on, or penalised for, wear it's right to notice. For **calibration** that's all an operator can know, so unlogged faults stay in. For **scoring**, normal also means no fault of any kind. `results/metrics.json` also reports the rate on every no-fault sortie and on healthy parts only.
-- Every detector gets the same budget on the calibration airframes; the realised rate on test airframes is reported, not assumed. Recall at equal rates is reported separately and labelled as moving the threshold on the test set.
-- Settings are chosen on development fleets only; the holdout fleets are run once (see Results).
-- `tests/test_leakage.py` checks the leakage rules: features don't change when future samples change, flights don't bleed into each other, splits are disjoint, baselines only use earlier sorties.
-
-## What didn't work, and what changed
-
-| Problem | Fix | Effect |
+| Fault | How often | What happens |
 |---|---|---|
-| Motor command differences grew with payload | log ratios against the other three motors | load-invariant |
-| Battery voltage residuals were mostly load and charge | apparent internal resistance | battery drift became visible |
-| An airframe with an off-centre CG alarmed on every sortie | baseline per flight phase | false alarms on that fleet 12.1 % → 2.5 % |
-| CUSUM needed ~30 s to react to a prop strike | Shewhart check on a short EWMA | prop-damage delay 31 s → 2 s |
-| First scoring counted alarms after a crash as detections | score only before the failure | recall fell from 100 % to 72 %; the first number was flattering |
-| Compared only against default autopilot limits | added per-rule tuned limits | the model went from "best" to "second on alarms, first on maintenance" |
-| Tuned limits split the budget evenly across rules | scale each rule by its median normal peak | rules at 2 % alarms 83 % → 94 % (dev) |
-| Alarm rate was counted on every no-fault sortie, but the level was set on sorties without worn parts | count both on the same definition, report the others separately | the model's apparent lead at equal rates disappeared |
-| Every number came from the fleets the settings were tuned on | froze the configuration, ran six new fleets once | same ranking at equal rates; at the calibrated levels the rules, the model and the autoencoder lost 9 to 17 points |
-| Flat baseline lagged slow wear | Theil–Sen projected baseline | alarms on worn-part sorties 58 % → 24 % (dev) |
-| Separate alert level per motor, fixed percentile | one pooled level, multiplier picked by cost | false part removals 59 → 5 (dev) |
-| Isolation Forest and autoencoder on centred features | autoencoder on raw window features | autoencoder 48 % → 72 % recall (dev) |
+| Motor bearing wear | onset by motor age, Weibull (shape 3, scale 95 sorties) | efficiency falls over 12 to 23 sorties, then the motor fails in flight |
+| Pack ageing | onset by pack cycles, Weibull (shape 3, scale 85) | resistance up, capacity down, until the pack browns out under load |
+| Prop damage | 2 % of sorties | one rotor loses efficiency and gains a 1×-rev imbalance; a bad chip ends with the blade letting go |
+| ESC desync | 0.6 % | ~1 s stalls on one motor, more often over time, until the ESC quits |
+| GPS spoofing | 2 % | position walked off at 2.5 to 8 cm/s, slow enough to stay inside the EKF gate for a while |
+| GPS jamming | 1.2 % | satellites drop and HDOP climbs; a deep one loses the fix (under 4 satellites for 5 s) |
+
+These rates are **enriched**: about 5 % of sorties have an in-flight event, against well under 0.1 % in a real fleet, so that 30 airframes see enough of each to measure. Precision is therefore also reported at realistic prevalences. Parts in service when the record starts have a random age; a failed part is replaced with a new one. Ground truth lives only in the flights table, never in the telemetry.
+
+### Features (`features.py`)
+
+All causal (trailing windows inside one flight). The useful ones are ratios that cancel load: each motor's command and ESC temperature rise against the other three (`cmd_diff`, `esc_diff`; the same `cmd_diff` scored on the real flights above), and the pack's apparent internal resistance, (OCV(state of charge) − V) / I, which is what ageing changes.
+
+### Detectors (`detectors/`)
+
+- **Fixed limits**: nine autopilot-style checks (vibration, HDOP, EKF test ratio, attitude error, motor saturation, ESC temperature, cell voltage, ...), each with its source in the code; several are typical values rather than a published default. *As set* alarms when any check passes its limit; *rescaled* sets one shared level on the calibration airframes.
+- **Tuned limits**: each check divided by its median per-sortie peak on normal calibration sorties, then one shared level. The GPS test ratio may never be set above 1.0, the EKF's own reject gate.
+- **Isolation Forest** and **autoencoder** on window features.
+- **Normal-behaviour model + CUSUM** (from wind-turbine condition monitoring): one LightGBM per channel predicts what the channel should read from payload, airspeed, climb rate, temperature, total command and phase; each residual is compared with what this airframe did over its last sorties (Theil–Sen projection, so slow wear isn't flagged in flight); robust scaling; a one-sided CUSUM for slow shifts and a Shewhart check on a short EWMA for steps. The worst channel names the part.
+
+### Calibration with a replay review (`pipeline.py`)
+
+Every detector's level is set for a 2 % alarm budget on six calibration airframes. Before the level is frozen, the ten highest-scoring "normal" calibration sorties are replayed and any with an in-flight event is dropped, then the level is set again. That's what a reviewer would do with ten replays; it doesn't need labels for the other sorties.
+
+### Maintenance (`prognostics.py`)
+
+Motor health is the drift of the command and ESC-temperature ratios since the motor was fitted, smoothed with an EWMA and trended with Theil–Sen; a motor is pulled when it crosses an alert level tuned on cost on the training airframes. Packs are retired on the charger's internal-resistance reading, which a charger measures anyway. Every policy is scored by one rule (`score_removals`): a part removed between its installation and its failure flight prevents that failure, and every removal is charged whether the part was bad or not.
+
+### Evaluation (`evaluate.py`)
+
+- Split by airframe (15 train, 6 calibration, 9 test per fleet), never by sortie. Intervals are bootstrap intervals over airframes.
+- A fault counts as caught only if an alarm fires between onset and the moment it ends the flight. An end-of-life failure counts as warned only with at least 10 s of lead.
+- A **normal sortie** has no fault of any kind and no part within 10 sorties of failing.
+- Settings were chosen on six development fleets (seeds 7, 11, 23, 42, 101, 2024). The holdout fleets (2001 to 2006) were simulated once, after the configuration was fixed. An earlier holdout (1001 to 1006) was retired when the simulator changed, because I had already seen it.
+- `tests/test_leakage.py` checks that features don't see the future, flights don't bleed into each other and splits are disjoint; `tests/test_readme.py` checks that every table and quoted number in this README matches `results/`.
 
 ## Limits
 
-- **The fleet data is simulated.** The real-flight check above tests only the motor-ratio signal, on short indoor flights. Public logs with labelled *progressive* faults are rare; datasets like ALFA cover sudden faults on fixed-wing aircraft. The simulator makes the hard parts real (load-dependent signals, airframe spread, changing conditions, slow wear, faults nobody logs), but the numbers say how the methods behave on this simulator, not on a real fleet. Every fault here leaves a signature the simulator put there, and the rules win partly because the simulated GPS and vibration faults show up in exactly the channels the rules watch.
-- Six calibration airframes are too few to set a 2 % level reliably (see above). A real deployment would recalibrate on its own first weeks and review the sorties that set the level.
-- The autoencoder doesn't converge within its iteration cap on some fleets; on one holdout fleet that cost it almost all its recall at the calibrated level.
-- I haven't run the ULog loader below on a real fault; it's tested on synthetic topic tables.
-- Packs fail within a few sorties here; real packs vary by chemistry and duty cycle.
-- After a non-motor crash the airframe's baseline restarts even if a worn motor stays on, which hides some drift. A real maintenance log would say which parts were changed.
+- The fleet numbers are from a simulator. Every fault leaves a signature the simulator put there; the rules do well partly because the simulated GPS and vibration faults show up in exactly the channels the rules watch.
+- The real-flight check is two nano-quadrotors and twelve normal flights. It supports the feature, not a false-alarm rate, and its defects are steps (a cut blade), not slow wear.
+- Six calibration airframes are few for a 2 % level; the replay review helps, but a real deployment would recalibrate on its own first weeks.
+- `io/ulog.py` maps PX4 logs onto the same schema and is tested on a real (ground) CubeOrange log, but I haven't run the pipeline on a real flight with a fault.
 
 ## Running it
 
 ```bash
-pip install -e ".[app,ulog,dev]"
-
-streamlit run app/dashboard.py        # opens on the bundled sample in demo/
-python -m flightline.pipeline         # six holdout fleets, about 30 min on 4 cores
-python -m flightline.pipeline --dev   # the six development fleets
-python scripts/ablations.py           # three development fleets, one piece removed at a time
-python scripts/report_tables.py       # the README tables, from results/metrics.json
-python scripts/make_figures.py        # rebuild reports/figures
-python scripts/make_demo.py           # refresh demo/ from the latest run
+pip install -e ".[app,ulog,dev]"       # or pip install -r requirements.lock for the exact versions
+streamlit run app/dashboard.py         # opens on the bundled sample in demo/
+python -m flightline.pipeline --dev    # six development fleets
+python -m flightline.pipeline          # six holdout fleets
+python scripts/ablations.py            # three development fleets, one piece removed at a time
+python scripts/crazypad.py --from-csv  # real-flight numbers from the saved table
+python scripts/report_tables.py --write
 pytest
 ```
 
-Run the long jobs one at a time. LightGBM and the autoencoder each use every core, and two of them at once slowed one step from 48 s to 20 minutes.
-
-The dashboard has four tabs: fleet status (one row per airframe, worst open item), work orders with the evidence behind each, a sortie replay with the model's and the tuned rules' alarms, and the model comparison. A sidebar toggle overlays the simulator's ground truth.
-
-### Real PX4 logs
-
-`flightline.io.ulog.load_ulog("flight.ulg", airframe_id="X1")` reads a PX4 `.ulg` and maps `battery_status`, `actuator_outputs` or `actuator_motors` (PWM and DShot), `vehicle_gps_position` or `sensor_gps`, `estimator_status`, `sensor_combined` and `esc_status` onto the same 2 Hz schema. Channels a log lacks are left empty and skipped. Real logs don't carry flight phase, payload or ambient temperature; those have to come from the mission plan and a weather feed. The mapping is one table (`TOPIC_MAP`), so ArduPilot DataFlash logs can be added the same way.
+Run the long jobs one at a time: LightGBM and the autoencoder each use every core, and two at once slowed one step from 48 s to 20 minutes.
 
 ## Layout
 
 ```
 src/flightline/
   sim/            vehicle physics, fault models, fleet simulation
-  features.py     causal, load-invariant features and the per-airframe baseline
-  detectors/      default and tuned limits, Isolation Forest, autoencoder, NBM + CUSUM, rules + NBM
-  evaluate.py     airframe split, event-level scoring, airframe bootstrap
-  prognostics.py  health indicators, trend, maintenance policy, cost model
-  pipeline.py     end-to-end run, development or holdout fleets
-  io/ulog.py      PX4 log loader
-scripts/          ablations, figures, demo sample
+  features.py     causal, load-invariant features
+  detectors/      fixed and tuned limits, Isolation Forest, autoencoder, NBM + CUSUM
+  evaluate.py     airframe split, event scoring, bootstrap
+  prognostics.py  health indicators, maintenance policies, cost model
+  pipeline.py     end-to-end run on development or holdout fleets
+  real/           the real-flight check (CrazyPAD)
+  io/             PX4 ULog and Crazyflie log readers
+scripts/          ablations, figures, report tables, demo sample
 app/dashboard.py  Streamlit ops dashboard
-tests/
+results/          metrics the README is generated from
 ```

@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from flightline.evaluate import INFLIGHT_EVENTS
+from flightline.pipeline import HOLDOUT_SEEDS
 from flightline.prognostics import (
     CostModel,
     best_fixed_interval,
@@ -80,8 +81,10 @@ plt.rcParams.update(
 
 
 def seeds() -> list[Path]:
-    runs = [p for p in ART.glob("seed_*") if (p / "metrics.json").exists()]
-    return sorted(runs, key=lambda p: int(p.name.split("_")[1]))
+    # Only the holdout seeds: a directory left over from an older run must not
+    # end up in a figure.
+    runs = [ART / f"seed_{s}" for s in HOLDOUT_SEEDS]
+    return [p for p in runs if (p / "metrics.json").exists()]
 
 
 def dashboard_run() -> Path:
@@ -235,9 +238,7 @@ def spoof_replay():
     plt.close(fig)
 
 
-def motor_health():
-    s = dashboard_run()
-    st = pd.read_csv(s / "maintenance_status.csv")
+def _motor_health_case(s: Path):
     out = pd.read_csv(s / "prognostics_outcomes.csv")
     out = out[out.policy == "condition_based"]
     m = out[out.component.str.startswith("motor") & out.prevented].sort_values("lead_flights")
@@ -249,9 +250,18 @@ def motor_health():
         ]
         return f.failure_kind.isna().all()
 
-    m = m[m.apply(clean, axis=1)]
-    if m.empty:
+    return m[m.apply(clean, axis=1)] if len(m) else m
+
+
+def motor_health():
+    # The first holdout fleet with a motor the policy pulled in time.
+    for s in seeds():
+        m = _motor_health_case(s)
+        if not m.empty:
+            break
+    else:
         return
+    st = pd.read_csv(s / "maintenance_status.csv")
     row = m.iloc[len(m) // 2]  # the median lead, not the best one
     af = row.airframe_id
     g = st[st.airframe_id == af]
