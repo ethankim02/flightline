@@ -140,3 +140,21 @@ def test_as_shipped_limits_skip_calibration(small_features):
     assert (det.scale_ == 1.0).all()
     tuned = ThresholdDetector(tuned=True).calibrate(feat, set(feat.flight_id), budget=0.02)
     assert not (tuned.scale_ == 1.0).all()
+
+
+def test_within_flight_step_names_the_motor_that_moved():
+    import numpy as np
+    import pandas as pd
+
+    from flightline.detectors.nbm import within_flight_cmd_step
+
+    rng = np.random.default_rng(0)
+    n = 600
+    df = pd.DataFrame({"flight_id": "F1"}, index=range(n))
+    for j in range(1, 5):
+        # a per-sortie offset that the step has to ignore, plus noise
+        df[f"cmd_diff{j}"] = 0.03 * (j - 2) + rng.normal(0, 0.005, n)
+    df.loc[400:, "cmd_diff3"] += 0.04  # motor 3 gets weaker at row 400
+    step = within_flight_cmd_step(df)
+    assert step.iloc[:100].isna().all().all()
+    assert step.iloc[450:].idxmax(axis=1).eq("cmd_diff3").all()

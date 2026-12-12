@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 from ..features import MOTORS, PHASES, recent_baseline
+from ..sim.vehicle import DT
 from .base import Detector
 
 PHASE_COLS = [f"phase_{p}" for p in PHASES]
@@ -273,5 +274,49 @@ class NBMCusumDetector(Detector):
         return self.channel_scores(df).max(axis=1).to_numpy()
 
     def explain(self, df: pd.DataFrame) -> pd.Series:
+        """The part behind each row's score.
+
+        Vibration and attitude error say that something in the propulsion is
+        wrong but not which motor; with real flight-to-flight spread in the
+        motor split they usually cross first. When they lead, the motor is the
+        one whose command or ESC-temperature channel stands out most at that
+        moment, the way the real-flight check names a cut propeller.
+        """
+        scores = self.channel_scores(df)
         comp = {c.target: c.component for c in self.channels}
-        return self.channel_scores(df).idxmax(axis=1).map(comp)
+        out = scores.idxmax(axis=1).map(comp)
+        motor_cols = [c.target for c in self.channels if c.component.startswith("motor ")]
+        if motor_cols:
+            best_motor = scores[motor_cols].idxmax(axis=1).map(comp)
+            step = within_flight_cmd_step(df)
+            if step is not None:
+                # A fault that starts mid-flight shows best against the same
+                # flight's earlier minutes: the sortie's own split cancels.
+                ok = step.notna().all(axis=1)
+                by_step = step[ok].idxmax(axis=1).str.replace("cmd_diff", "motor ")
+                best_motor = best_motor.copy()
+                best_motor[ok] = by_step
+            out = out.where(out != "propulsion", best_motor)
+        return out
+
+
+def within_flight_cmd_step(
+    df: pd.DataFrame, recent_s: float = 20.0, gap_s: float = 60.0
+) -> pd.DataFrame | None:
+    """How far each motor's command ratio has moved within the flight so far.
+
+    The last `recent_s` seconds against everything up to `gap_s` seconds ago;
+    NaN in the first `gap_s` seconds. Causal.
+    """
+    cols = [f"cmd_diff{j}" for j in MOTORS]
+    if "flight_id" not in df or not set(cols) <= set(df.columns):
+        return None
+    g = df.groupby("flight_id", sort=False)
+    w_recent = max(round(recent_s / DT), 1)
+    lag = max(round(gap_s / DT), 1)
+    out = {}
+    for c in cols:
+        recent = g[c].rolling(w_recent, min_periods=1).mean().reset_index(level=0, drop=True)
+        before = g[c].transform(lambda s: s.expanding().mean().shift(lag))
+        out[c] = recent - before
+    return pd.DataFrame(out, index=df.index)
