@@ -34,15 +34,15 @@ COLOR = {
     "Tuned limits": "#f47230",
     "Autoencoder": "#00b894",
     "Isolation Forest": "#f2a600",
-    "Default limits, rescaled": "#8c8c8c",
-    "Default limits, as shipped": "#bdbdbd",
+    "Fixed limits, rescaled": "#8c8c8c",
+    "Fixed limits, as set": "#bdbdbd",
 }
 ORDER = [
     "Tuned limits",
     "NBM + CUSUM",
     "Autoencoder",
     "Isolation Forest",
-    "Default limits, rescaled",
+    "Fixed limits, rescaled",
 ]
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 EVENT_LABEL = {
@@ -97,7 +97,7 @@ def operating_curves():
         ls = "--" if name.startswith("Default") else "-"
         # rescaling one shared level doesn't change the ranking, so the two
         # default-limit rows have the same curve
-        label = "Default limits" if name.startswith("Default") else name
+        label = "Fixed limits" if name.startswith("Fixed") else name
         ax.step(m.index * 100, m * 100, where="post", lw=2, ls=ls, color=COLOR[name], label=label)
     ax.axvline(2, color=INK2, lw=1, ls="--")
     ax.text(2.3, 30, "2 % budget", color=INK2, fontsize=9)
@@ -197,7 +197,7 @@ def spoof_replay():
         fontsize=8,
         va="top",
     )
-    ax.axhline(0.8, color=COLOR["Default limits, rescaled"], lw=1, ls=":")
+    ax.axhline(0.8, color=COLOR["Fixed limits, rescaled"], lw=1, ls=":")
     ax.text(d.t_s.iloc[0] + 5, 0.8 * 0.9, "PX4 warning level 0.8", color=INK2, fontsize=8, va="top")
     ax.set_ylabel("GPS innovation\ntest ratio")
     if t_model is None:

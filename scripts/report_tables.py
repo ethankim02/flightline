@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = [
-    "Default limits, as shipped",
-    "Default limits, rescaled",
+    "Fixed limits, as set",
+    "Fixed limits, rescaled",
     "Tuned limits",
     "Isolation Forest",
     "Autoencoder",
@@ -58,12 +58,12 @@ def equal_rate_table(det: dict) -> str:
         "|---|---|---|---|---|",
     ]
     order = sorted(
-        [n for n in MAIN if n != "Default limits, rescaled"],
+        [n for n in MAIN if n != "Fixed limits, rescaled"],
         key=lambda n: -det[n]["recall_at_alarm_rate"]["0.02"]["recall"],
     )
     for name in order:
         r = det[name]["recall_at_alarm_rate"]
-        label = "Default limits (either row)" if name.startswith("Default") else name
+        label = "Fixed limits (either row)" if name.startswith("Fixed") else name
         cells = [pct(r[k]["recall"]) for k in RATES]
         cells[1] += f" {ci(r['0.02']['ci'])}"
         rows.append(f"| {label} | " + " | ".join(cells) + " |")

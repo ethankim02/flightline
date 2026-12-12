@@ -46,7 +46,7 @@ DETECTOR_VARIANTS = {
     "NBM + CUSUM (full)": lambda s: NBMCusumDetector(seed=s),
     "no LightGBM (constant expected value)": lambda s: NBMCusumDetector(use_model=False, seed=s),
     "no airframe baseline": lambda s: NBMCusumDetector(baseline="none", seed=s),
-    "one baseline per flight, not per phase": lambda s: NBMCusumDetector(baseline="flight", seed=s),
+    "one baseline per flight phase": lambda s: NBMCusumDetector(baseline="phase", seed=s),
     "flat baseline (median, no trend)": lambda s: NBMCusumDetector(baseline_method="median", seed=s),
     "no Shewhart (CUSUM only)": lambda s: NBMCusumDetector(shewhart_alpha=None, seed=s),
     "Isolation Forest, no centring": lambda s: IsolationForestDetector(centre=False, seed=s),
@@ -56,7 +56,10 @@ DETECTOR_VARIANTS = {
         tuned=True, ref_quantile=None
     ),
     "tuned limits + NBM, max of the two": lambda s: HybridDetector(seed=s),
+    "NBM + CUSUM, no replay review before calibration": lambda s: NBMCusumDetector(seed=s),
+    "tuned limits, no replay review before calibration": lambda s: ThresholdDetector(tuned=True),
 }
+NO_REVIEW = {name for name in DETECTOR_VARIANTS if "no replay review" in name}
 
 POLICY_VARIANTS = {
     "full policy": {},
@@ -76,7 +79,7 @@ def run(seeds: list[int], log=print) -> dict:
         for name, make in DETECTOR_VARIANTS.items():
             t1 = time.time()
             det = make(seed)
-            out, _ = run_detector(det, feat, flights, sp, seed)
+            out, _ = run_detector(det, feat, flights, sp, seed, review_k=0 if name in NO_REVIEW else None)
             det_rows.append(out.assign(variant=name))
             log(
                 f"  {name:<40} recall {out[out.inflight_event].detected.mean():.2f} ({time.time() - t1:.0f}s)"
@@ -117,7 +120,8 @@ def run(seeds: list[int], log=print) -> dict:
         res["prognostics"][name] = {
             "prevented": int(t.prevented.sum()),
             "failures": int(t.failures.sum()),
-            "false_removals": int(t.false_removals.sum()),
+            "removals": int(t.removals.sum()),
+            "useless_removals": int(t.useless_removals.sum()),
             "cost_per_100_flights": float(100 * t.cost.sum() / t.n_flights.sum()),
             "cost_per_100_flights_ci": cluster_bootstrap(
                 t, lambda x: 100 * x.cost.sum() / x.n_flights.sum(), n_boot=1000
@@ -154,13 +158,13 @@ def to_markdown(res: dict) -> str:
         )
     lines += [
         "",
-        "| Maintenance policy variant | Failures prevented | False removals | Cost per 100 flights |",
+        "| Maintenance policy variant | Failures prevented | Part removals (no use) | Cost per 100 flights |",
         "|---|---|---|---|",
     ]
     for name, p in res["prognostics"].items():
         lo, hi = p["cost_per_100_flights_ci"]
         lines.append(
-            f"| {name} | {p['prevented']}/{p['failures']} | {p['false_removals']} | "
+            f"| {name} | {p['prevented']}/{p['failures']} | {p['removals']} ({p['useless_removals']}) | "
             f"${p['cost_per_100_flights'] / 1000:.1f}k (${lo / 1000:.1f}k–${hi / 1000:.1f}k) |"
         )
     return "\n".join(lines) + "\n"
