@@ -10,7 +10,6 @@ as the main pipeline. Writes results/ablations.json and results/ablations.md
 from __future__ import annotations
 
 import argparse
-import json
 import time
 from pathlib import Path
 
@@ -31,7 +30,7 @@ from flightline.evaluate import (
     recall_at_alarm_rate,
     summarise,
 )
-from flightline.pipeline import prepare, run_detector
+from flightline.pipeline import prepare, run_detector, strict_json
 from flightline.prognostics import (
     CostModel,
     PrognosticsPolicy,
@@ -177,7 +176,7 @@ def main(argv=None):
     res = run(args.seeds)
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
-    (out / "ablations.json").write_text(json.dumps(res, indent=2, default=float))
+    (out / "ablations.json").write_text(strict_json(res))
     (out / "ablations.md").write_text(to_markdown(res))
     print(to_markdown(res))
 
