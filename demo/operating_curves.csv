@@ -1,406 +1,406 @@
 fa_rate,recall,detector
-0.0,0.5454545454545454,"Default limits, as shipped"
-0.001,0.5454545454545454,"Default limits, as shipped"
-0.002,0.5454545454545454,"Default limits, as shipped"
-0.003,0.5454545454545454,"Default limits, as shipped"
-0.004,0.7272727272727273,"Default limits, as shipped"
-0.005,0.7272727272727273,"Default limits, as shipped"
-0.006,0.7272727272727273,"Default limits, as shipped"
-0.007,0.7272727272727273,"Default limits, as shipped"
-0.008,0.7272727272727273,"Default limits, as shipped"
-0.009,0.7272727272727273,"Default limits, as shipped"
-0.01,0.7272727272727273,"Default limits, as shipped"
-0.011,0.7272727272727273,"Default limits, as shipped"
-0.012,0.7272727272727273,"Default limits, as shipped"
-0.013,0.7272727272727273,"Default limits, as shipped"
-0.014,0.7272727272727273,"Default limits, as shipped"
-0.015,0.7272727272727273,"Default limits, as shipped"
-0.016,0.7272727272727273,"Default limits, as shipped"
-0.017,0.7272727272727273,"Default limits, as shipped"
-0.018,0.7272727272727273,"Default limits, as shipped"
-0.019,0.7272727272727273,"Default limits, as shipped"
-0.02,0.7272727272727273,"Default limits, as shipped"
-0.021,0.7272727272727273,"Default limits, as shipped"
-0.022,0.7272727272727273,"Default limits, as shipped"
-0.023,0.7272727272727273,"Default limits, as shipped"
-0.024,0.7272727272727273,"Default limits, as shipped"
-0.025,0.7272727272727273,"Default limits, as shipped"
-0.026,0.7272727272727273,"Default limits, as shipped"
-0.027,0.7272727272727273,"Default limits, as shipped"
-0.028,0.7272727272727273,"Default limits, as shipped"
-0.029,0.7272727272727273,"Default limits, as shipped"
-0.03,0.7272727272727273,"Default limits, as shipped"
-0.031,0.7272727272727273,"Default limits, as shipped"
-0.032,0.7272727272727273,"Default limits, as shipped"
-0.033,0.7272727272727273,"Default limits, as shipped"
-0.034,0.7272727272727273,"Default limits, as shipped"
-0.035,0.7272727272727273,"Default limits, as shipped"
-0.036,0.7272727272727273,"Default limits, as shipped"
-0.037,0.7272727272727273,"Default limits, as shipped"
-0.038,0.7272727272727273,"Default limits, as shipped"
-0.039,0.7272727272727273,"Default limits, as shipped"
-0.04,0.7272727272727273,"Default limits, as shipped"
-0.041,0.7272727272727273,"Default limits, as shipped"
-0.042,0.7272727272727273,"Default limits, as shipped"
-0.043,0.7272727272727273,"Default limits, as shipped"
-0.044,0.7272727272727273,"Default limits, as shipped"
-0.045,0.7272727272727273,"Default limits, as shipped"
-0.046,0.7272727272727273,"Default limits, as shipped"
-0.047,0.7272727272727273,"Default limits, as shipped"
-0.048,0.7272727272727273,"Default limits, as shipped"
-0.049,0.7272727272727273,"Default limits, as shipped"
-0.05,0.7272727272727273,"Default limits, as shipped"
-0.051,0.7272727272727273,"Default limits, as shipped"
-0.052,0.7272727272727273,"Default limits, as shipped"
-0.053,0.7272727272727273,"Default limits, as shipped"
-0.054,0.7272727272727273,"Default limits, as shipped"
-0.055,0.7272727272727273,"Default limits, as shipped"
-0.056,0.7272727272727273,"Default limits, as shipped"
-0.057,0.7272727272727273,"Default limits, as shipped"
-0.058,0.7272727272727273,"Default limits, as shipped"
-0.059,0.7272727272727273,"Default limits, as shipped"
-0.06,0.7272727272727273,"Default limits, as shipped"
-0.061,0.7272727272727273,"Default limits, as shipped"
-0.062,0.7272727272727273,"Default limits, as shipped"
-0.063,0.7272727272727273,"Default limits, as shipped"
-0.064,0.7272727272727273,"Default limits, as shipped"
-0.065,0.7272727272727273,"Default limits, as shipped"
-0.066,0.7272727272727273,"Default limits, as shipped"
-0.067,0.7272727272727273,"Default limits, as shipped"
-0.068,0.7272727272727273,"Default limits, as shipped"
-0.069,0.7272727272727273,"Default limits, as shipped"
-0.07,0.7272727272727273,"Default limits, as shipped"
-0.071,0.7272727272727273,"Default limits, as shipped"
-0.072,0.7272727272727273,"Default limits, as shipped"
-0.073,0.7272727272727273,"Default limits, as shipped"
-0.074,0.7272727272727273,"Default limits, as shipped"
-0.075,0.7272727272727273,"Default limits, as shipped"
-0.076,0.7272727272727273,"Default limits, as shipped"
-0.077,0.7272727272727273,"Default limits, as shipped"
-0.078,0.7272727272727273,"Default limits, as shipped"
-0.079,0.7272727272727273,"Default limits, as shipped"
-0.08,0.7272727272727273,"Default limits, as shipped"
-0.081,0.7272727272727273,"Default limits, as shipped"
-0.082,0.7272727272727273,"Default limits, as shipped"
-0.083,0.7272727272727273,"Default limits, as shipped"
-0.084,0.7272727272727273,"Default limits, as shipped"
-0.085,0.7272727272727273,"Default limits, as shipped"
-0.086,0.7272727272727273,"Default limits, as shipped"
-0.087,0.7272727272727273,"Default limits, as shipped"
-0.088,0.7272727272727273,"Default limits, as shipped"
-0.089,0.7272727272727273,"Default limits, as shipped"
-0.09,0.8181818181818182,"Default limits, as shipped"
-0.091,0.8181818181818182,"Default limits, as shipped"
-0.092,0.8181818181818182,"Default limits, as shipped"
-0.093,0.8181818181818182,"Default limits, as shipped"
-0.094,0.8181818181818182,"Default limits, as shipped"
-0.095,0.8181818181818182,"Default limits, as shipped"
-0.096,0.8181818181818182,"Default limits, as shipped"
-0.097,0.8181818181818182,"Default limits, as shipped"
-0.098,0.8181818181818182,"Default limits, as shipped"
-0.099,0.8181818181818182,"Default limits, as shipped"
-0.1,0.8181818181818182,"Default limits, as shipped"
-0.101,0.8181818181818182,"Default limits, as shipped"
-0.102,0.8181818181818182,"Default limits, as shipped"
-0.103,0.8181818181818182,"Default limits, as shipped"
-0.104,0.8181818181818182,"Default limits, as shipped"
-0.105,0.8181818181818182,"Default limits, as shipped"
-0.106,0.8181818181818182,"Default limits, as shipped"
-0.107,0.8181818181818182,"Default limits, as shipped"
-0.108,0.8181818181818182,"Default limits, as shipped"
-0.109,0.8181818181818182,"Default limits, as shipped"
-0.11,0.8181818181818182,"Default limits, as shipped"
-0.111,0.8181818181818182,"Default limits, as shipped"
-0.112,0.8181818181818182,"Default limits, as shipped"
-0.113,0.8181818181818182,"Default limits, as shipped"
-0.114,0.8181818181818182,"Default limits, as shipped"
-0.115,0.8181818181818182,"Default limits, as shipped"
-0.116,0.8181818181818182,"Default limits, as shipped"
-0.117,0.8181818181818182,"Default limits, as shipped"
-0.118,0.8181818181818182,"Default limits, as shipped"
-0.119,0.8181818181818182,"Default limits, as shipped"
-0.12,0.8181818181818182,"Default limits, as shipped"
-0.121,0.8181818181818182,"Default limits, as shipped"
-0.122,0.8181818181818182,"Default limits, as shipped"
-0.123,0.8181818181818182,"Default limits, as shipped"
-0.124,0.8181818181818182,"Default limits, as shipped"
-0.125,0.8181818181818182,"Default limits, as shipped"
-0.126,0.8181818181818182,"Default limits, as shipped"
-0.127,0.8181818181818182,"Default limits, as shipped"
-0.128,0.8181818181818182,"Default limits, as shipped"
-0.129,0.8181818181818182,"Default limits, as shipped"
-0.13,0.8181818181818182,"Default limits, as shipped"
-0.131,0.8181818181818182,"Default limits, as shipped"
-0.132,0.8181818181818182,"Default limits, as shipped"
-0.133,0.8181818181818182,"Default limits, as shipped"
-0.134,0.8181818181818182,"Default limits, as shipped"
-0.135,0.8181818181818182,"Default limits, as shipped"
-0.136,0.8181818181818182,"Default limits, as shipped"
-0.137,0.8181818181818182,"Default limits, as shipped"
-0.138,0.8181818181818182,"Default limits, as shipped"
-0.139,0.8181818181818182,"Default limits, as shipped"
-0.14,0.8181818181818182,"Default limits, as shipped"
-0.141,0.8181818181818182,"Default limits, as shipped"
-0.142,0.8181818181818182,"Default limits, as shipped"
-0.143,0.8181818181818182,"Default limits, as shipped"
-0.144,0.8181818181818182,"Default limits, as shipped"
-0.145,0.8181818181818182,"Default limits, as shipped"
-0.146,0.8181818181818182,"Default limits, as shipped"
-0.147,0.8181818181818182,"Default limits, as shipped"
-0.148,0.8181818181818182,"Default limits, as shipped"
-0.149,0.8181818181818182,"Default limits, as shipped"
-0.15,0.8181818181818182,"Default limits, as shipped"
-0.151,0.8181818181818182,"Default limits, as shipped"
-0.152,0.8181818181818182,"Default limits, as shipped"
-0.153,0.8181818181818182,"Default limits, as shipped"
-0.154,0.8181818181818182,"Default limits, as shipped"
-0.155,0.8181818181818182,"Default limits, as shipped"
-0.156,0.8181818181818182,"Default limits, as shipped"
-0.157,0.8181818181818182,"Default limits, as shipped"
-0.158,0.8181818181818182,"Default limits, as shipped"
-0.159,0.8181818181818182,"Default limits, as shipped"
-0.16,0.8181818181818182,"Default limits, as shipped"
-0.161,0.8181818181818182,"Default limits, as shipped"
-0.162,0.8181818181818182,"Default limits, as shipped"
-0.163,0.8181818181818182,"Default limits, as shipped"
-0.164,0.8181818181818182,"Default limits, as shipped"
-0.165,0.8181818181818182,"Default limits, as shipped"
-0.166,0.8181818181818182,"Default limits, as shipped"
-0.167,0.8181818181818182,"Default limits, as shipped"
-0.168,0.8181818181818182,"Default limits, as shipped"
-0.169,0.8181818181818182,"Default limits, as shipped"
-0.17,0.8181818181818182,"Default limits, as shipped"
-0.171,0.8181818181818182,"Default limits, as shipped"
-0.172,0.8181818181818182,"Default limits, as shipped"
-0.173,0.8181818181818182,"Default limits, as shipped"
-0.174,0.8181818181818182,"Default limits, as shipped"
-0.175,0.8181818181818182,"Default limits, as shipped"
-0.176,0.8181818181818182,"Default limits, as shipped"
-0.177,0.8181818181818182,"Default limits, as shipped"
-0.178,0.8181818181818182,"Default limits, as shipped"
-0.179,0.8181818181818182,"Default limits, as shipped"
-0.18,0.8181818181818182,"Default limits, as shipped"
-0.181,0.8181818181818182,"Default limits, as shipped"
-0.182,0.8181818181818182,"Default limits, as shipped"
-0.183,0.8181818181818182,"Default limits, as shipped"
-0.184,0.8181818181818182,"Default limits, as shipped"
-0.185,0.8181818181818182,"Default limits, as shipped"
-0.186,0.8181818181818182,"Default limits, as shipped"
-0.187,0.8181818181818182,"Default limits, as shipped"
-0.188,0.8181818181818182,"Default limits, as shipped"
-0.189,0.8181818181818182,"Default limits, as shipped"
-0.19,0.8181818181818182,"Default limits, as shipped"
-0.191,0.8181818181818182,"Default limits, as shipped"
-0.192,0.8181818181818182,"Default limits, as shipped"
-0.193,0.8181818181818182,"Default limits, as shipped"
-0.194,0.8181818181818182,"Default limits, as shipped"
-0.195,0.8181818181818182,"Default limits, as shipped"
-0.196,0.8181818181818182,"Default limits, as shipped"
-0.197,0.8181818181818182,"Default limits, as shipped"
-0.198,0.8181818181818182,"Default limits, as shipped"
-0.199,0.8181818181818182,"Default limits, as shipped"
-0.2,0.8181818181818182,"Default limits, as shipped"
-0.0,0.5454545454545454,"Default limits, rescaled"
-0.001,0.5454545454545454,"Default limits, rescaled"
-0.002,0.5454545454545454,"Default limits, rescaled"
-0.003,0.5454545454545454,"Default limits, rescaled"
-0.004,0.7272727272727273,"Default limits, rescaled"
-0.005,0.7272727272727273,"Default limits, rescaled"
-0.006,0.7272727272727273,"Default limits, rescaled"
-0.007,0.7272727272727273,"Default limits, rescaled"
-0.008,0.7272727272727273,"Default limits, rescaled"
-0.009,0.7272727272727273,"Default limits, rescaled"
-0.01,0.7272727272727273,"Default limits, rescaled"
-0.011,0.7272727272727273,"Default limits, rescaled"
-0.012,0.7272727272727273,"Default limits, rescaled"
-0.013,0.7272727272727273,"Default limits, rescaled"
-0.014,0.7272727272727273,"Default limits, rescaled"
-0.015,0.7272727272727273,"Default limits, rescaled"
-0.016,0.7272727272727273,"Default limits, rescaled"
-0.017,0.7272727272727273,"Default limits, rescaled"
-0.018,0.7272727272727273,"Default limits, rescaled"
-0.019,0.7272727272727273,"Default limits, rescaled"
-0.02,0.7272727272727273,"Default limits, rescaled"
-0.021,0.7272727272727273,"Default limits, rescaled"
-0.022,0.7272727272727273,"Default limits, rescaled"
-0.023,0.7272727272727273,"Default limits, rescaled"
-0.024,0.7272727272727273,"Default limits, rescaled"
-0.025,0.7272727272727273,"Default limits, rescaled"
-0.026,0.7272727272727273,"Default limits, rescaled"
-0.027,0.7272727272727273,"Default limits, rescaled"
-0.028,0.7272727272727273,"Default limits, rescaled"
-0.029,0.7272727272727273,"Default limits, rescaled"
-0.03,0.7272727272727273,"Default limits, rescaled"
-0.031,0.7272727272727273,"Default limits, rescaled"
-0.032,0.7272727272727273,"Default limits, rescaled"
-0.033,0.7272727272727273,"Default limits, rescaled"
-0.034,0.7272727272727273,"Default limits, rescaled"
-0.035,0.7272727272727273,"Default limits, rescaled"
-0.036,0.7272727272727273,"Default limits, rescaled"
-0.037,0.7272727272727273,"Default limits, rescaled"
-0.038,0.7272727272727273,"Default limits, rescaled"
-0.039,0.7272727272727273,"Default limits, rescaled"
-0.04,0.7272727272727273,"Default limits, rescaled"
-0.041,0.7272727272727273,"Default limits, rescaled"
-0.042,0.7272727272727273,"Default limits, rescaled"
-0.043,0.7272727272727273,"Default limits, rescaled"
-0.044,0.7272727272727273,"Default limits, rescaled"
-0.045,0.7272727272727273,"Default limits, rescaled"
-0.046,0.7272727272727273,"Default limits, rescaled"
-0.047,0.7272727272727273,"Default limits, rescaled"
-0.048,0.7272727272727273,"Default limits, rescaled"
-0.049,0.7272727272727273,"Default limits, rescaled"
-0.05,0.7272727272727273,"Default limits, rescaled"
-0.051,0.7272727272727273,"Default limits, rescaled"
-0.052,0.7272727272727273,"Default limits, rescaled"
-0.053,0.7272727272727273,"Default limits, rescaled"
-0.054,0.7272727272727273,"Default limits, rescaled"
-0.055,0.7272727272727273,"Default limits, rescaled"
-0.056,0.7272727272727273,"Default limits, rescaled"
-0.057,0.7272727272727273,"Default limits, rescaled"
-0.058,0.7272727272727273,"Default limits, rescaled"
-0.059,0.7272727272727273,"Default limits, rescaled"
-0.06,0.7272727272727273,"Default limits, rescaled"
-0.061,0.7272727272727273,"Default limits, rescaled"
-0.062,0.7272727272727273,"Default limits, rescaled"
-0.063,0.7272727272727273,"Default limits, rescaled"
-0.064,0.7272727272727273,"Default limits, rescaled"
-0.065,0.7272727272727273,"Default limits, rescaled"
-0.066,0.7272727272727273,"Default limits, rescaled"
-0.067,0.7272727272727273,"Default limits, rescaled"
-0.068,0.7272727272727273,"Default limits, rescaled"
-0.069,0.7272727272727273,"Default limits, rescaled"
-0.07,0.7272727272727273,"Default limits, rescaled"
-0.071,0.7272727272727273,"Default limits, rescaled"
-0.072,0.7272727272727273,"Default limits, rescaled"
-0.073,0.7272727272727273,"Default limits, rescaled"
-0.074,0.7272727272727273,"Default limits, rescaled"
-0.075,0.7272727272727273,"Default limits, rescaled"
-0.076,0.7272727272727273,"Default limits, rescaled"
-0.077,0.7272727272727273,"Default limits, rescaled"
-0.078,0.7272727272727273,"Default limits, rescaled"
-0.079,0.7272727272727273,"Default limits, rescaled"
-0.08,0.7272727272727273,"Default limits, rescaled"
-0.081,0.7272727272727273,"Default limits, rescaled"
-0.082,0.7272727272727273,"Default limits, rescaled"
-0.083,0.7272727272727273,"Default limits, rescaled"
-0.084,0.7272727272727273,"Default limits, rescaled"
-0.085,0.7272727272727273,"Default limits, rescaled"
-0.086,0.7272727272727273,"Default limits, rescaled"
-0.087,0.7272727272727273,"Default limits, rescaled"
-0.088,0.7272727272727273,"Default limits, rescaled"
-0.089,0.7272727272727273,"Default limits, rescaled"
-0.09,0.8181818181818182,"Default limits, rescaled"
-0.091,0.8181818181818182,"Default limits, rescaled"
-0.092,0.8181818181818182,"Default limits, rescaled"
-0.093,0.8181818181818182,"Default limits, rescaled"
-0.094,0.8181818181818182,"Default limits, rescaled"
-0.095,0.8181818181818182,"Default limits, rescaled"
-0.096,0.8181818181818182,"Default limits, rescaled"
-0.097,0.8181818181818182,"Default limits, rescaled"
-0.098,0.8181818181818182,"Default limits, rescaled"
-0.099,0.8181818181818182,"Default limits, rescaled"
-0.1,0.8181818181818182,"Default limits, rescaled"
-0.101,0.8181818181818182,"Default limits, rescaled"
-0.102,0.8181818181818182,"Default limits, rescaled"
-0.103,0.8181818181818182,"Default limits, rescaled"
-0.104,0.8181818181818182,"Default limits, rescaled"
-0.105,0.8181818181818182,"Default limits, rescaled"
-0.106,0.8181818181818182,"Default limits, rescaled"
-0.107,0.8181818181818182,"Default limits, rescaled"
-0.108,0.8181818181818182,"Default limits, rescaled"
-0.109,0.8181818181818182,"Default limits, rescaled"
-0.11,0.8181818181818182,"Default limits, rescaled"
-0.111,0.8181818181818182,"Default limits, rescaled"
-0.112,0.8181818181818182,"Default limits, rescaled"
-0.113,0.8181818181818182,"Default limits, rescaled"
-0.114,0.8181818181818182,"Default limits, rescaled"
-0.115,0.8181818181818182,"Default limits, rescaled"
-0.116,0.8181818181818182,"Default limits, rescaled"
-0.117,0.8181818181818182,"Default limits, rescaled"
-0.118,0.8181818181818182,"Default limits, rescaled"
-0.119,0.8181818181818182,"Default limits, rescaled"
-0.12,0.8181818181818182,"Default limits, rescaled"
-0.121,0.8181818181818182,"Default limits, rescaled"
-0.122,0.8181818181818182,"Default limits, rescaled"
-0.123,0.8181818181818182,"Default limits, rescaled"
-0.124,0.8181818181818182,"Default limits, rescaled"
-0.125,0.8181818181818182,"Default limits, rescaled"
-0.126,0.8181818181818182,"Default limits, rescaled"
-0.127,0.8181818181818182,"Default limits, rescaled"
-0.128,0.8181818181818182,"Default limits, rescaled"
-0.129,0.8181818181818182,"Default limits, rescaled"
-0.13,0.8181818181818182,"Default limits, rescaled"
-0.131,0.8181818181818182,"Default limits, rescaled"
-0.132,0.8181818181818182,"Default limits, rescaled"
-0.133,0.8181818181818182,"Default limits, rescaled"
-0.134,0.8181818181818182,"Default limits, rescaled"
-0.135,0.8181818181818182,"Default limits, rescaled"
-0.136,0.8181818181818182,"Default limits, rescaled"
-0.137,0.8181818181818182,"Default limits, rescaled"
-0.138,0.8181818181818182,"Default limits, rescaled"
-0.139,0.8181818181818182,"Default limits, rescaled"
-0.14,0.8181818181818182,"Default limits, rescaled"
-0.141,0.8181818181818182,"Default limits, rescaled"
-0.142,0.8181818181818182,"Default limits, rescaled"
-0.143,0.8181818181818182,"Default limits, rescaled"
-0.144,0.8181818181818182,"Default limits, rescaled"
-0.145,0.8181818181818182,"Default limits, rescaled"
-0.146,0.8181818181818182,"Default limits, rescaled"
-0.147,0.8181818181818182,"Default limits, rescaled"
-0.148,0.8181818181818182,"Default limits, rescaled"
-0.149,0.8181818181818182,"Default limits, rescaled"
-0.15,0.8181818181818182,"Default limits, rescaled"
-0.151,0.8181818181818182,"Default limits, rescaled"
-0.152,0.8181818181818182,"Default limits, rescaled"
-0.153,0.8181818181818182,"Default limits, rescaled"
-0.154,0.8181818181818182,"Default limits, rescaled"
-0.155,0.8181818181818182,"Default limits, rescaled"
-0.156,0.8181818181818182,"Default limits, rescaled"
-0.157,0.8181818181818182,"Default limits, rescaled"
-0.158,0.8181818181818182,"Default limits, rescaled"
-0.159,0.8181818181818182,"Default limits, rescaled"
-0.16,0.8181818181818182,"Default limits, rescaled"
-0.161,0.8181818181818182,"Default limits, rescaled"
-0.162,0.8181818181818182,"Default limits, rescaled"
-0.163,0.8181818181818182,"Default limits, rescaled"
-0.164,0.8181818181818182,"Default limits, rescaled"
-0.165,0.8181818181818182,"Default limits, rescaled"
-0.166,0.8181818181818182,"Default limits, rescaled"
-0.167,0.8181818181818182,"Default limits, rescaled"
-0.168,0.8181818181818182,"Default limits, rescaled"
-0.169,0.8181818181818182,"Default limits, rescaled"
-0.17,0.8181818181818182,"Default limits, rescaled"
-0.171,0.8181818181818182,"Default limits, rescaled"
-0.172,0.8181818181818182,"Default limits, rescaled"
-0.173,0.8181818181818182,"Default limits, rescaled"
-0.174,0.8181818181818182,"Default limits, rescaled"
-0.175,0.8181818181818182,"Default limits, rescaled"
-0.176,0.8181818181818182,"Default limits, rescaled"
-0.177,0.8181818181818182,"Default limits, rescaled"
-0.178,0.8181818181818182,"Default limits, rescaled"
-0.179,0.8181818181818182,"Default limits, rescaled"
-0.18,0.8181818181818182,"Default limits, rescaled"
-0.181,0.8181818181818182,"Default limits, rescaled"
-0.182,0.8181818181818182,"Default limits, rescaled"
-0.183,0.8181818181818182,"Default limits, rescaled"
-0.184,0.8181818181818182,"Default limits, rescaled"
-0.185,0.8181818181818182,"Default limits, rescaled"
-0.186,0.8181818181818182,"Default limits, rescaled"
-0.187,0.8181818181818182,"Default limits, rescaled"
-0.188,0.8181818181818182,"Default limits, rescaled"
-0.189,0.8181818181818182,"Default limits, rescaled"
-0.19,0.8181818181818182,"Default limits, rescaled"
-0.191,0.8181818181818182,"Default limits, rescaled"
-0.192,0.8181818181818182,"Default limits, rescaled"
-0.193,0.8181818181818182,"Default limits, rescaled"
-0.194,0.8181818181818182,"Default limits, rescaled"
-0.195,0.8181818181818182,"Default limits, rescaled"
-0.196,0.8181818181818182,"Default limits, rescaled"
-0.197,0.8181818181818182,"Default limits, rescaled"
-0.198,0.8181818181818182,"Default limits, rescaled"
-0.199,0.8181818181818182,"Default limits, rescaled"
-0.2,0.8181818181818182,"Default limits, rescaled"
+0.0,0.5714285714285714,"Fixed limits, as set"
+0.001,0.5714285714285714,"Fixed limits, as set"
+0.002,0.5714285714285714,"Fixed limits, as set"
+0.003,0.5714285714285714,"Fixed limits, as set"
+0.004,0.7142857142857143,"Fixed limits, as set"
+0.005,0.7142857142857143,"Fixed limits, as set"
+0.006,0.7142857142857143,"Fixed limits, as set"
+0.007,0.7142857142857143,"Fixed limits, as set"
+0.008,0.7142857142857143,"Fixed limits, as set"
+0.009,0.7142857142857143,"Fixed limits, as set"
+0.01,0.7142857142857143,"Fixed limits, as set"
+0.011,0.7142857142857143,"Fixed limits, as set"
+0.012,0.7142857142857143,"Fixed limits, as set"
+0.013,0.7142857142857143,"Fixed limits, as set"
+0.014,0.7142857142857143,"Fixed limits, as set"
+0.015,0.7142857142857143,"Fixed limits, as set"
+0.016,0.7142857142857143,"Fixed limits, as set"
+0.017,0.7142857142857143,"Fixed limits, as set"
+0.018,0.7142857142857143,"Fixed limits, as set"
+0.019,0.7142857142857143,"Fixed limits, as set"
+0.02,0.7142857142857143,"Fixed limits, as set"
+0.021,0.7142857142857143,"Fixed limits, as set"
+0.022,0.7142857142857143,"Fixed limits, as set"
+0.023,0.7142857142857143,"Fixed limits, as set"
+0.024,0.7142857142857143,"Fixed limits, as set"
+0.025,0.7142857142857143,"Fixed limits, as set"
+0.026,0.7142857142857143,"Fixed limits, as set"
+0.027,0.7142857142857143,"Fixed limits, as set"
+0.028,0.7142857142857143,"Fixed limits, as set"
+0.029,0.7142857142857143,"Fixed limits, as set"
+0.03,0.7142857142857143,"Fixed limits, as set"
+0.031,0.7142857142857143,"Fixed limits, as set"
+0.032,0.7142857142857143,"Fixed limits, as set"
+0.033,0.7142857142857143,"Fixed limits, as set"
+0.034,0.7142857142857143,"Fixed limits, as set"
+0.035,0.7142857142857143,"Fixed limits, as set"
+0.036,0.7142857142857143,"Fixed limits, as set"
+0.037,0.7142857142857143,"Fixed limits, as set"
+0.038,0.7142857142857143,"Fixed limits, as set"
+0.039,0.7142857142857143,"Fixed limits, as set"
+0.04,0.7142857142857143,"Fixed limits, as set"
+0.041,0.7142857142857143,"Fixed limits, as set"
+0.042,0.7142857142857143,"Fixed limits, as set"
+0.043,0.7142857142857143,"Fixed limits, as set"
+0.044,0.7142857142857143,"Fixed limits, as set"
+0.045,0.7142857142857143,"Fixed limits, as set"
+0.046,0.7142857142857143,"Fixed limits, as set"
+0.047,0.7142857142857143,"Fixed limits, as set"
+0.048,0.7142857142857143,"Fixed limits, as set"
+0.049,0.7142857142857143,"Fixed limits, as set"
+0.05,0.7142857142857143,"Fixed limits, as set"
+0.051,0.7142857142857143,"Fixed limits, as set"
+0.052,0.7142857142857143,"Fixed limits, as set"
+0.053,0.7142857142857143,"Fixed limits, as set"
+0.054,0.7142857142857143,"Fixed limits, as set"
+0.055,0.7142857142857143,"Fixed limits, as set"
+0.056,0.7142857142857143,"Fixed limits, as set"
+0.057,0.7142857142857143,"Fixed limits, as set"
+0.058,0.7142857142857143,"Fixed limits, as set"
+0.059,0.7142857142857143,"Fixed limits, as set"
+0.06,0.7142857142857143,"Fixed limits, as set"
+0.061,0.7142857142857143,"Fixed limits, as set"
+0.062,0.7142857142857143,"Fixed limits, as set"
+0.063,0.7142857142857143,"Fixed limits, as set"
+0.064,0.7142857142857143,"Fixed limits, as set"
+0.065,0.7142857142857143,"Fixed limits, as set"
+0.066,0.7142857142857143,"Fixed limits, as set"
+0.067,0.7142857142857143,"Fixed limits, as set"
+0.068,0.7142857142857143,"Fixed limits, as set"
+0.069,0.7142857142857143,"Fixed limits, as set"
+0.07,0.7142857142857143,"Fixed limits, as set"
+0.071,0.7142857142857143,"Fixed limits, as set"
+0.072,0.7142857142857143,"Fixed limits, as set"
+0.073,0.7142857142857143,"Fixed limits, as set"
+0.074,0.7142857142857143,"Fixed limits, as set"
+0.075,0.7142857142857143,"Fixed limits, as set"
+0.076,0.7142857142857143,"Fixed limits, as set"
+0.077,0.7142857142857143,"Fixed limits, as set"
+0.078,0.7142857142857143,"Fixed limits, as set"
+0.079,0.7142857142857143,"Fixed limits, as set"
+0.08,0.7142857142857143,"Fixed limits, as set"
+0.081,0.7142857142857143,"Fixed limits, as set"
+0.082,0.7142857142857143,"Fixed limits, as set"
+0.083,0.7142857142857143,"Fixed limits, as set"
+0.084,0.7142857142857143,"Fixed limits, as set"
+0.085,0.7142857142857143,"Fixed limits, as set"
+0.086,0.7142857142857143,"Fixed limits, as set"
+0.087,0.7142857142857143,"Fixed limits, as set"
+0.088,0.7142857142857143,"Fixed limits, as set"
+0.089,0.7142857142857143,"Fixed limits, as set"
+0.09,0.7142857142857143,"Fixed limits, as set"
+0.091,0.7142857142857143,"Fixed limits, as set"
+0.092,0.7142857142857143,"Fixed limits, as set"
+0.093,0.7142857142857143,"Fixed limits, as set"
+0.094,0.7142857142857143,"Fixed limits, as set"
+0.095,0.7142857142857143,"Fixed limits, as set"
+0.096,0.7142857142857143,"Fixed limits, as set"
+0.097,0.7142857142857143,"Fixed limits, as set"
+0.098,0.7142857142857143,"Fixed limits, as set"
+0.099,0.7142857142857143,"Fixed limits, as set"
+0.1,0.7142857142857143,"Fixed limits, as set"
+0.101,0.7142857142857143,"Fixed limits, as set"
+0.102,0.7142857142857143,"Fixed limits, as set"
+0.103,0.7142857142857143,"Fixed limits, as set"
+0.104,0.7142857142857143,"Fixed limits, as set"
+0.105,0.7142857142857143,"Fixed limits, as set"
+0.106,0.7142857142857143,"Fixed limits, as set"
+0.107,0.7142857142857143,"Fixed limits, as set"
+0.108,0.7142857142857143,"Fixed limits, as set"
+0.109,0.7142857142857143,"Fixed limits, as set"
+0.11,0.7142857142857143,"Fixed limits, as set"
+0.111,0.7142857142857143,"Fixed limits, as set"
+0.112,0.7142857142857143,"Fixed limits, as set"
+0.113,0.7142857142857143,"Fixed limits, as set"
+0.114,0.7142857142857143,"Fixed limits, as set"
+0.115,0.7142857142857143,"Fixed limits, as set"
+0.116,0.7142857142857143,"Fixed limits, as set"
+0.117,0.7142857142857143,"Fixed limits, as set"
+0.118,0.7142857142857143,"Fixed limits, as set"
+0.119,0.7142857142857143,"Fixed limits, as set"
+0.12,0.7142857142857143,"Fixed limits, as set"
+0.121,0.7142857142857143,"Fixed limits, as set"
+0.122,0.7142857142857143,"Fixed limits, as set"
+0.123,0.7142857142857143,"Fixed limits, as set"
+0.124,0.7142857142857143,"Fixed limits, as set"
+0.125,0.7142857142857143,"Fixed limits, as set"
+0.126,0.7142857142857143,"Fixed limits, as set"
+0.127,0.7142857142857143,"Fixed limits, as set"
+0.128,0.7142857142857143,"Fixed limits, as set"
+0.129,0.7142857142857143,"Fixed limits, as set"
+0.13,0.7142857142857143,"Fixed limits, as set"
+0.131,0.7142857142857143,"Fixed limits, as set"
+0.132,0.7142857142857143,"Fixed limits, as set"
+0.133,0.7142857142857143,"Fixed limits, as set"
+0.134,0.7142857142857143,"Fixed limits, as set"
+0.135,0.7142857142857143,"Fixed limits, as set"
+0.136,0.7142857142857143,"Fixed limits, as set"
+0.137,0.7142857142857143,"Fixed limits, as set"
+0.138,0.7142857142857143,"Fixed limits, as set"
+0.139,0.7142857142857143,"Fixed limits, as set"
+0.14,0.7142857142857143,"Fixed limits, as set"
+0.141,0.7142857142857143,"Fixed limits, as set"
+0.142,0.7142857142857143,"Fixed limits, as set"
+0.143,0.7142857142857143,"Fixed limits, as set"
+0.144,0.7142857142857143,"Fixed limits, as set"
+0.145,0.7142857142857143,"Fixed limits, as set"
+0.146,0.7142857142857143,"Fixed limits, as set"
+0.147,0.7142857142857143,"Fixed limits, as set"
+0.148,0.7142857142857143,"Fixed limits, as set"
+0.149,0.7142857142857143,"Fixed limits, as set"
+0.15,0.8571428571428571,"Fixed limits, as set"
+0.151,0.8571428571428571,"Fixed limits, as set"
+0.152,0.8571428571428571,"Fixed limits, as set"
+0.153,0.8571428571428571,"Fixed limits, as set"
+0.154,0.8571428571428571,"Fixed limits, as set"
+0.155,0.8571428571428571,"Fixed limits, as set"
+0.156,0.8571428571428571,"Fixed limits, as set"
+0.157,0.8571428571428571,"Fixed limits, as set"
+0.158,0.8571428571428571,"Fixed limits, as set"
+0.159,0.8571428571428571,"Fixed limits, as set"
+0.16,0.8571428571428571,"Fixed limits, as set"
+0.161,0.8571428571428571,"Fixed limits, as set"
+0.162,0.8571428571428571,"Fixed limits, as set"
+0.163,0.8571428571428571,"Fixed limits, as set"
+0.164,0.8571428571428571,"Fixed limits, as set"
+0.165,0.8571428571428571,"Fixed limits, as set"
+0.166,0.8571428571428571,"Fixed limits, as set"
+0.167,0.8571428571428571,"Fixed limits, as set"
+0.168,0.8571428571428571,"Fixed limits, as set"
+0.169,0.8571428571428571,"Fixed limits, as set"
+0.17,0.8571428571428571,"Fixed limits, as set"
+0.171,0.8571428571428571,"Fixed limits, as set"
+0.172,0.8571428571428571,"Fixed limits, as set"
+0.173,0.8571428571428571,"Fixed limits, as set"
+0.174,0.8571428571428571,"Fixed limits, as set"
+0.175,0.8571428571428571,"Fixed limits, as set"
+0.176,0.8571428571428571,"Fixed limits, as set"
+0.177,0.8571428571428571,"Fixed limits, as set"
+0.178,0.8571428571428571,"Fixed limits, as set"
+0.179,0.8571428571428571,"Fixed limits, as set"
+0.18,0.8571428571428571,"Fixed limits, as set"
+0.181,0.8571428571428571,"Fixed limits, as set"
+0.182,0.8571428571428571,"Fixed limits, as set"
+0.183,0.8571428571428571,"Fixed limits, as set"
+0.184,0.8571428571428571,"Fixed limits, as set"
+0.185,0.8571428571428571,"Fixed limits, as set"
+0.186,0.8571428571428571,"Fixed limits, as set"
+0.187,0.8571428571428571,"Fixed limits, as set"
+0.188,0.8571428571428571,"Fixed limits, as set"
+0.189,0.8571428571428571,"Fixed limits, as set"
+0.19,0.8571428571428571,"Fixed limits, as set"
+0.191,0.8571428571428571,"Fixed limits, as set"
+0.192,0.8571428571428571,"Fixed limits, as set"
+0.193,0.8571428571428571,"Fixed limits, as set"
+0.194,0.8571428571428571,"Fixed limits, as set"
+0.195,0.8571428571428571,"Fixed limits, as set"
+0.196,0.8571428571428571,"Fixed limits, as set"
+0.197,0.8571428571428571,"Fixed limits, as set"
+0.198,0.8571428571428571,"Fixed limits, as set"
+0.199,0.8571428571428571,"Fixed limits, as set"
+0.2,0.8571428571428571,"Fixed limits, as set"
+0.0,0.5714285714285714,"Fixed limits, rescaled"
+0.001,0.5714285714285714,"Fixed limits, rescaled"
+0.002,0.5714285714285714,"Fixed limits, rescaled"
+0.003,0.5714285714285714,"Fixed limits, rescaled"
+0.004,0.7142857142857143,"Fixed limits, rescaled"
+0.005,0.7142857142857143,"Fixed limits, rescaled"
+0.006,0.7142857142857143,"Fixed limits, rescaled"
+0.007,0.7142857142857143,"Fixed limits, rescaled"
+0.008,0.7142857142857143,"Fixed limits, rescaled"
+0.009,0.7142857142857143,"Fixed limits, rescaled"
+0.01,0.7142857142857143,"Fixed limits, rescaled"
+0.011,0.7142857142857143,"Fixed limits, rescaled"
+0.012,0.7142857142857143,"Fixed limits, rescaled"
+0.013,0.7142857142857143,"Fixed limits, rescaled"
+0.014,0.7142857142857143,"Fixed limits, rescaled"
+0.015,0.7142857142857143,"Fixed limits, rescaled"
+0.016,0.7142857142857143,"Fixed limits, rescaled"
+0.017,0.7142857142857143,"Fixed limits, rescaled"
+0.018,0.7142857142857143,"Fixed limits, rescaled"
+0.019,0.7142857142857143,"Fixed limits, rescaled"
+0.02,0.7142857142857143,"Fixed limits, rescaled"
+0.021,0.7142857142857143,"Fixed limits, rescaled"
+0.022,0.7142857142857143,"Fixed limits, rescaled"
+0.023,0.7142857142857143,"Fixed limits, rescaled"
+0.024,0.7142857142857143,"Fixed limits, rescaled"
+0.025,0.7142857142857143,"Fixed limits, rescaled"
+0.026,0.7142857142857143,"Fixed limits, rescaled"
+0.027,0.7142857142857143,"Fixed limits, rescaled"
+0.028,0.7142857142857143,"Fixed limits, rescaled"
+0.029,0.7142857142857143,"Fixed limits, rescaled"
+0.03,0.7142857142857143,"Fixed limits, rescaled"
+0.031,0.7142857142857143,"Fixed limits, rescaled"
+0.032,0.7142857142857143,"Fixed limits, rescaled"
+0.033,0.7142857142857143,"Fixed limits, rescaled"
+0.034,0.7142857142857143,"Fixed limits, rescaled"
+0.035,0.7142857142857143,"Fixed limits, rescaled"
+0.036,0.7142857142857143,"Fixed limits, rescaled"
+0.037,0.7142857142857143,"Fixed limits, rescaled"
+0.038,0.7142857142857143,"Fixed limits, rescaled"
+0.039,0.7142857142857143,"Fixed limits, rescaled"
+0.04,0.7142857142857143,"Fixed limits, rescaled"
+0.041,0.7142857142857143,"Fixed limits, rescaled"
+0.042,0.7142857142857143,"Fixed limits, rescaled"
+0.043,0.7142857142857143,"Fixed limits, rescaled"
+0.044,0.7142857142857143,"Fixed limits, rescaled"
+0.045,0.7142857142857143,"Fixed limits, rescaled"
+0.046,0.7142857142857143,"Fixed limits, rescaled"
+0.047,0.7142857142857143,"Fixed limits, rescaled"
+0.048,0.7142857142857143,"Fixed limits, rescaled"
+0.049,0.7142857142857143,"Fixed limits, rescaled"
+0.05,0.7142857142857143,"Fixed limits, rescaled"
+0.051,0.7142857142857143,"Fixed limits, rescaled"
+0.052,0.7142857142857143,"Fixed limits, rescaled"
+0.053,0.7142857142857143,"Fixed limits, rescaled"
+0.054,0.7142857142857143,"Fixed limits, rescaled"
+0.055,0.7142857142857143,"Fixed limits, rescaled"
+0.056,0.7142857142857143,"Fixed limits, rescaled"
+0.057,0.7142857142857143,"Fixed limits, rescaled"
+0.058,0.7142857142857143,"Fixed limits, rescaled"
+0.059,0.7142857142857143,"Fixed limits, rescaled"
+0.06,0.7142857142857143,"Fixed limits, rescaled"
+0.061,0.7142857142857143,"Fixed limits, rescaled"
+0.062,0.7142857142857143,"Fixed limits, rescaled"
+0.063,0.7142857142857143,"Fixed limits, rescaled"
+0.064,0.7142857142857143,"Fixed limits, rescaled"
+0.065,0.7142857142857143,"Fixed limits, rescaled"
+0.066,0.7142857142857143,"Fixed limits, rescaled"
+0.067,0.7142857142857143,"Fixed limits, rescaled"
+0.068,0.7142857142857143,"Fixed limits, rescaled"
+0.069,0.7142857142857143,"Fixed limits, rescaled"
+0.07,0.7142857142857143,"Fixed limits, rescaled"
+0.071,0.7142857142857143,"Fixed limits, rescaled"
+0.072,0.7142857142857143,"Fixed limits, rescaled"
+0.073,0.7142857142857143,"Fixed limits, rescaled"
+0.074,0.7142857142857143,"Fixed limits, rescaled"
+0.075,0.7142857142857143,"Fixed limits, rescaled"
+0.076,0.7142857142857143,"Fixed limits, rescaled"
+0.077,0.7142857142857143,"Fixed limits, rescaled"
+0.078,0.7142857142857143,"Fixed limits, rescaled"
+0.079,0.7142857142857143,"Fixed limits, rescaled"
+0.08,0.7142857142857143,"Fixed limits, rescaled"
+0.081,0.7142857142857143,"Fixed limits, rescaled"
+0.082,0.7142857142857143,"Fixed limits, rescaled"
+0.083,0.7142857142857143,"Fixed limits, rescaled"
+0.084,0.7142857142857143,"Fixed limits, rescaled"
+0.085,0.7142857142857143,"Fixed limits, rescaled"
+0.086,0.7142857142857143,"Fixed limits, rescaled"
+0.087,0.7142857142857143,"Fixed limits, rescaled"
+0.088,0.7142857142857143,"Fixed limits, rescaled"
+0.089,0.7142857142857143,"Fixed limits, rescaled"
+0.09,0.7142857142857143,"Fixed limits, rescaled"
+0.091,0.7142857142857143,"Fixed limits, rescaled"
+0.092,0.7142857142857143,"Fixed limits, rescaled"
+0.093,0.7142857142857143,"Fixed limits, rescaled"
+0.094,0.7142857142857143,"Fixed limits, rescaled"
+0.095,0.7142857142857143,"Fixed limits, rescaled"
+0.096,0.7142857142857143,"Fixed limits, rescaled"
+0.097,0.7142857142857143,"Fixed limits, rescaled"
+0.098,0.7142857142857143,"Fixed limits, rescaled"
+0.099,0.7142857142857143,"Fixed limits, rescaled"
+0.1,0.7142857142857143,"Fixed limits, rescaled"
+0.101,0.7142857142857143,"Fixed limits, rescaled"
+0.102,0.7142857142857143,"Fixed limits, rescaled"
+0.103,0.7142857142857143,"Fixed limits, rescaled"
+0.104,0.7142857142857143,"Fixed limits, rescaled"
+0.105,0.7142857142857143,"Fixed limits, rescaled"
+0.106,0.7142857142857143,"Fixed limits, rescaled"
+0.107,0.7142857142857143,"Fixed limits, rescaled"
+0.108,0.7142857142857143,"Fixed limits, rescaled"
+0.109,0.7142857142857143,"Fixed limits, rescaled"
+0.11,0.7142857142857143,"Fixed limits, rescaled"
+0.111,0.7142857142857143,"Fixed limits, rescaled"
+0.112,0.7142857142857143,"Fixed limits, rescaled"
+0.113,0.7142857142857143,"Fixed limits, rescaled"
+0.114,0.7142857142857143,"Fixed limits, rescaled"
+0.115,0.7142857142857143,"Fixed limits, rescaled"
+0.116,0.7142857142857143,"Fixed limits, rescaled"
+0.117,0.7142857142857143,"Fixed limits, rescaled"
+0.118,0.7142857142857143,"Fixed limits, rescaled"
+0.119,0.7142857142857143,"Fixed limits, rescaled"
+0.12,0.7142857142857143,"Fixed limits, rescaled"
+0.121,0.7142857142857143,"Fixed limits, rescaled"
+0.122,0.7142857142857143,"Fixed limits, rescaled"
+0.123,0.7142857142857143,"Fixed limits, rescaled"
+0.124,0.7142857142857143,"Fixed limits, rescaled"
+0.125,0.7142857142857143,"Fixed limits, rescaled"
+0.126,0.7142857142857143,"Fixed limits, rescaled"
+0.127,0.7142857142857143,"Fixed limits, rescaled"
+0.128,0.7142857142857143,"Fixed limits, rescaled"
+0.129,0.7142857142857143,"Fixed limits, rescaled"
+0.13,0.7142857142857143,"Fixed limits, rescaled"
+0.131,0.7142857142857143,"Fixed limits, rescaled"
+0.132,0.7142857142857143,"Fixed limits, rescaled"
+0.133,0.7142857142857143,"Fixed limits, rescaled"
+0.134,0.7142857142857143,"Fixed limits, rescaled"
+0.135,0.7142857142857143,"Fixed limits, rescaled"
+0.136,0.7142857142857143,"Fixed limits, rescaled"
+0.137,0.7142857142857143,"Fixed limits, rescaled"
+0.138,0.7142857142857143,"Fixed limits, rescaled"
+0.139,0.7142857142857143,"Fixed limits, rescaled"
+0.14,0.7142857142857143,"Fixed limits, rescaled"
+0.141,0.7142857142857143,"Fixed limits, rescaled"
+0.142,0.7142857142857143,"Fixed limits, rescaled"
+0.143,0.7142857142857143,"Fixed limits, rescaled"
+0.144,0.7142857142857143,"Fixed limits, rescaled"
+0.145,0.7142857142857143,"Fixed limits, rescaled"
+0.146,0.7142857142857143,"Fixed limits, rescaled"
+0.147,0.7142857142857143,"Fixed limits, rescaled"
+0.148,0.7142857142857143,"Fixed limits, rescaled"
+0.149,0.7142857142857143,"Fixed limits, rescaled"
+0.15,0.8571428571428571,"Fixed limits, rescaled"
+0.151,0.8571428571428571,"Fixed limits, rescaled"
+0.152,0.8571428571428571,"Fixed limits, rescaled"
+0.153,0.8571428571428571,"Fixed limits, rescaled"
+0.154,0.8571428571428571,"Fixed limits, rescaled"
+0.155,0.8571428571428571,"Fixed limits, rescaled"
+0.156,0.8571428571428571,"Fixed limits, rescaled"
+0.157,0.8571428571428571,"Fixed limits, rescaled"
+0.158,0.8571428571428571,"Fixed limits, rescaled"
+0.159,0.8571428571428571,"Fixed limits, rescaled"
+0.16,0.8571428571428571,"Fixed limits, rescaled"
+0.161,0.8571428571428571,"Fixed limits, rescaled"
+0.162,0.8571428571428571,"Fixed limits, rescaled"
+0.163,0.8571428571428571,"Fixed limits, rescaled"
+0.164,0.8571428571428571,"Fixed limits, rescaled"
+0.165,0.8571428571428571,"Fixed limits, rescaled"
+0.166,0.8571428571428571,"Fixed limits, rescaled"
+0.167,0.8571428571428571,"Fixed limits, rescaled"
+0.168,0.8571428571428571,"Fixed limits, rescaled"
+0.169,0.8571428571428571,"Fixed limits, rescaled"
+0.17,0.8571428571428571,"Fixed limits, rescaled"
+0.171,0.8571428571428571,"Fixed limits, rescaled"
+0.172,0.8571428571428571,"Fixed limits, rescaled"
+0.173,0.8571428571428571,"Fixed limits, rescaled"
+0.174,0.8571428571428571,"Fixed limits, rescaled"
+0.175,0.8571428571428571,"Fixed limits, rescaled"
+0.176,0.8571428571428571,"Fixed limits, rescaled"
+0.177,0.8571428571428571,"Fixed limits, rescaled"
+0.178,0.8571428571428571,"Fixed limits, rescaled"
+0.179,0.8571428571428571,"Fixed limits, rescaled"
+0.18,0.8571428571428571,"Fixed limits, rescaled"
+0.181,0.8571428571428571,"Fixed limits, rescaled"
+0.182,0.8571428571428571,"Fixed limits, rescaled"
+0.183,0.8571428571428571,"Fixed limits, rescaled"
+0.184,0.8571428571428571,"Fixed limits, rescaled"
+0.185,0.8571428571428571,"Fixed limits, rescaled"
+0.186,0.8571428571428571,"Fixed limits, rescaled"
+0.187,0.8571428571428571,"Fixed limits, rescaled"
+0.188,0.8571428571428571,"Fixed limits, rescaled"
+0.189,0.8571428571428571,"Fixed limits, rescaled"
+0.19,0.8571428571428571,"Fixed limits, rescaled"
+0.191,0.8571428571428571,"Fixed limits, rescaled"
+0.192,0.8571428571428571,"Fixed limits, rescaled"
+0.193,0.8571428571428571,"Fixed limits, rescaled"
+0.194,0.8571428571428571,"Fixed limits, rescaled"
+0.195,0.8571428571428571,"Fixed limits, rescaled"
+0.196,0.8571428571428571,"Fixed limits, rescaled"
+0.197,0.8571428571428571,"Fixed limits, rescaled"
+0.198,0.8571428571428571,"Fixed limits, rescaled"
+0.199,0.8571428571428571,"Fixed limits, rescaled"
+0.2,0.8571428571428571,"Fixed limits, rescaled"
 0.0,1.0,Tuned limits
 0.001,1.0,Tuned limits
 0.002,1.0,Tuned limits
@@ -602,271 +602,271 @@ fa_rate,recall,detector
 0.198,1.0,Tuned limits
 0.199,1.0,Tuned limits
 0.2,1.0,Tuned limits
-0.0,0.0,Isolation Forest
-0.001,0.0,Isolation Forest
-0.002,0.0,Isolation Forest
-0.003,0.0,Isolation Forest
-0.004,0.0,Isolation Forest
-0.005,0.0,Isolation Forest
-0.006,0.0,Isolation Forest
-0.007,0.09090909090909091,Isolation Forest
-0.008,0.09090909090909091,Isolation Forest
-0.009,0.09090909090909091,Isolation Forest
-0.01,0.09090909090909091,Isolation Forest
-0.011,0.09090909090909091,Isolation Forest
-0.012,0.09090909090909091,Isolation Forest
-0.013,0.09090909090909091,Isolation Forest
-0.014,0.09090909090909091,Isolation Forest
-0.015,0.09090909090909091,Isolation Forest
-0.016,0.09090909090909091,Isolation Forest
-0.017,0.09090909090909091,Isolation Forest
-0.018,0.09090909090909091,Isolation Forest
-0.019,0.09090909090909091,Isolation Forest
-0.02,0.09090909090909091,Isolation Forest
-0.021,0.09090909090909091,Isolation Forest
-0.022,0.09090909090909091,Isolation Forest
-0.023,0.09090909090909091,Isolation Forest
-0.024,0.09090909090909091,Isolation Forest
-0.025,0.09090909090909091,Isolation Forest
-0.026,0.09090909090909091,Isolation Forest
-0.027,0.18181818181818182,Isolation Forest
-0.028,0.18181818181818182,Isolation Forest
-0.029,0.18181818181818182,Isolation Forest
-0.03,0.18181818181818182,Isolation Forest
-0.031,0.18181818181818182,Isolation Forest
-0.032,0.18181818181818182,Isolation Forest
-0.033,0.18181818181818182,Isolation Forest
-0.034,0.18181818181818182,Isolation Forest
-0.035,0.18181818181818182,Isolation Forest
-0.036,0.18181818181818182,Isolation Forest
-0.037,0.18181818181818182,Isolation Forest
-0.038,0.18181818181818182,Isolation Forest
-0.039,0.18181818181818182,Isolation Forest
-0.04,0.18181818181818182,Isolation Forest
-0.041,0.18181818181818182,Isolation Forest
-0.042,0.18181818181818182,Isolation Forest
-0.043,0.18181818181818182,Isolation Forest
-0.044,0.18181818181818182,Isolation Forest
-0.045,0.18181818181818182,Isolation Forest
-0.046,0.18181818181818182,Isolation Forest
-0.047,0.18181818181818182,Isolation Forest
-0.048,0.18181818181818182,Isolation Forest
-0.049,0.18181818181818182,Isolation Forest
-0.05,0.18181818181818182,Isolation Forest
-0.051,0.18181818181818182,Isolation Forest
-0.052,0.18181818181818182,Isolation Forest
-0.053,0.18181818181818182,Isolation Forest
-0.054,0.18181818181818182,Isolation Forest
-0.055,0.18181818181818182,Isolation Forest
-0.056,0.18181818181818182,Isolation Forest
-0.057,0.18181818181818182,Isolation Forest
-0.058,0.18181818181818182,Isolation Forest
-0.059,0.18181818181818182,Isolation Forest
-0.06,0.18181818181818182,Isolation Forest
-0.061,0.18181818181818182,Isolation Forest
-0.062,0.18181818181818182,Isolation Forest
-0.063,0.18181818181818182,Isolation Forest
-0.064,0.18181818181818182,Isolation Forest
-0.065,0.18181818181818182,Isolation Forest
-0.066,0.18181818181818182,Isolation Forest
-0.067,0.18181818181818182,Isolation Forest
-0.068,0.18181818181818182,Isolation Forest
-0.069,0.18181818181818182,Isolation Forest
-0.07,0.18181818181818182,Isolation Forest
-0.071,0.18181818181818182,Isolation Forest
-0.072,0.18181818181818182,Isolation Forest
-0.073,0.18181818181818182,Isolation Forest
-0.074,0.18181818181818182,Isolation Forest
-0.075,0.18181818181818182,Isolation Forest
-0.076,0.18181818181818182,Isolation Forest
-0.077,0.18181818181818182,Isolation Forest
-0.078,0.18181818181818182,Isolation Forest
-0.079,0.18181818181818182,Isolation Forest
-0.08,0.18181818181818182,Isolation Forest
-0.081,0.18181818181818182,Isolation Forest
-0.082,0.18181818181818182,Isolation Forest
-0.083,0.18181818181818182,Isolation Forest
-0.084,0.18181818181818182,Isolation Forest
-0.085,0.18181818181818182,Isolation Forest
-0.086,0.18181818181818182,Isolation Forest
-0.087,0.18181818181818182,Isolation Forest
-0.088,0.18181818181818182,Isolation Forest
-0.089,0.18181818181818182,Isolation Forest
-0.09,0.18181818181818182,Isolation Forest
-0.091,0.18181818181818182,Isolation Forest
-0.092,0.18181818181818182,Isolation Forest
-0.093,0.18181818181818182,Isolation Forest
-0.094,0.18181818181818182,Isolation Forest
-0.095,0.18181818181818182,Isolation Forest
-0.096,0.18181818181818182,Isolation Forest
-0.097,0.18181818181818182,Isolation Forest
-0.098,0.18181818181818182,Isolation Forest
-0.099,0.18181818181818182,Isolation Forest
-0.1,0.18181818181818182,Isolation Forest
-0.101,0.18181818181818182,Isolation Forest
-0.102,0.18181818181818182,Isolation Forest
-0.103,0.18181818181818182,Isolation Forest
-0.104,0.18181818181818182,Isolation Forest
-0.105,0.18181818181818182,Isolation Forest
-0.106,0.18181818181818182,Isolation Forest
-0.107,0.18181818181818182,Isolation Forest
-0.108,0.18181818181818182,Isolation Forest
-0.109,0.18181818181818182,Isolation Forest
-0.11,0.18181818181818182,Isolation Forest
-0.111,0.18181818181818182,Isolation Forest
-0.112,0.18181818181818182,Isolation Forest
-0.113,0.18181818181818182,Isolation Forest
-0.114,0.18181818181818182,Isolation Forest
-0.115,0.18181818181818182,Isolation Forest
-0.116,0.18181818181818182,Isolation Forest
-0.117,0.18181818181818182,Isolation Forest
-0.118,0.18181818181818182,Isolation Forest
-0.119,0.18181818181818182,Isolation Forest
-0.12,0.18181818181818182,Isolation Forest
-0.121,0.18181818181818182,Isolation Forest
-0.122,0.18181818181818182,Isolation Forest
-0.123,0.18181818181818182,Isolation Forest
-0.124,0.18181818181818182,Isolation Forest
-0.125,0.18181818181818182,Isolation Forest
-0.126,0.18181818181818182,Isolation Forest
-0.127,0.18181818181818182,Isolation Forest
-0.128,0.18181818181818182,Isolation Forest
-0.129,0.18181818181818182,Isolation Forest
-0.13,0.18181818181818182,Isolation Forest
-0.131,0.18181818181818182,Isolation Forest
-0.132,0.18181818181818182,Isolation Forest
-0.133,0.18181818181818182,Isolation Forest
-0.134,0.18181818181818182,Isolation Forest
-0.135,0.18181818181818182,Isolation Forest
-0.136,0.18181818181818182,Isolation Forest
-0.137,0.18181818181818182,Isolation Forest
-0.138,0.18181818181818182,Isolation Forest
-0.139,0.18181818181818182,Isolation Forest
-0.14,0.18181818181818182,Isolation Forest
-0.141,0.18181818181818182,Isolation Forest
-0.142,0.18181818181818182,Isolation Forest
-0.143,0.18181818181818182,Isolation Forest
-0.144,0.18181818181818182,Isolation Forest
-0.145,0.18181818181818182,Isolation Forest
-0.146,0.18181818181818182,Isolation Forest
-0.147,0.18181818181818182,Isolation Forest
-0.148,0.18181818181818182,Isolation Forest
-0.149,0.18181818181818182,Isolation Forest
-0.15,0.18181818181818182,Isolation Forest
-0.151,0.18181818181818182,Isolation Forest
-0.152,0.18181818181818182,Isolation Forest
-0.153,0.18181818181818182,Isolation Forest
-0.154,0.18181818181818182,Isolation Forest
-0.155,0.18181818181818182,Isolation Forest
-0.156,0.18181818181818182,Isolation Forest
-0.157,0.18181818181818182,Isolation Forest
-0.158,0.18181818181818182,Isolation Forest
-0.159,0.18181818181818182,Isolation Forest
-0.16,0.18181818181818182,Isolation Forest
-0.161,0.18181818181818182,Isolation Forest
-0.162,0.18181818181818182,Isolation Forest
-0.163,0.18181818181818182,Isolation Forest
-0.164,0.18181818181818182,Isolation Forest
-0.165,0.18181818181818182,Isolation Forest
-0.166,0.18181818181818182,Isolation Forest
-0.167,0.2727272727272727,Isolation Forest
-0.168,0.2727272727272727,Isolation Forest
-0.169,0.2727272727272727,Isolation Forest
-0.17,0.2727272727272727,Isolation Forest
-0.171,0.2727272727272727,Isolation Forest
-0.172,0.2727272727272727,Isolation Forest
-0.173,0.2727272727272727,Isolation Forest
-0.174,0.2727272727272727,Isolation Forest
-0.175,0.2727272727272727,Isolation Forest
-0.176,0.2727272727272727,Isolation Forest
-0.177,0.2727272727272727,Isolation Forest
-0.178,0.2727272727272727,Isolation Forest
-0.179,0.2727272727272727,Isolation Forest
-0.18,0.2727272727272727,Isolation Forest
-0.181,0.2727272727272727,Isolation Forest
-0.182,0.2727272727272727,Isolation Forest
-0.183,0.2727272727272727,Isolation Forest
-0.184,0.2727272727272727,Isolation Forest
-0.185,0.2727272727272727,Isolation Forest
-0.186,0.2727272727272727,Isolation Forest
-0.187,0.2727272727272727,Isolation Forest
-0.188,0.2727272727272727,Isolation Forest
-0.189,0.2727272727272727,Isolation Forest
-0.19,0.2727272727272727,Isolation Forest
-0.191,0.2727272727272727,Isolation Forest
-0.192,0.2727272727272727,Isolation Forest
-0.193,0.2727272727272727,Isolation Forest
-0.194,0.2727272727272727,Isolation Forest
-0.195,0.2727272727272727,Isolation Forest
-0.196,0.2727272727272727,Isolation Forest
-0.197,0.2727272727272727,Isolation Forest
-0.198,0.2727272727272727,Isolation Forest
-0.199,0.2727272727272727,Isolation Forest
-0.2,0.2727272727272727,Isolation Forest
-0.0,0.6363636363636364,Autoencoder
-0.001,0.6363636363636364,Autoencoder
-0.002,0.6363636363636364,Autoencoder
-0.003,0.6363636363636364,Autoencoder
-0.004,0.8181818181818182,Autoencoder
-0.005,0.8181818181818182,Autoencoder
-0.006,0.8181818181818182,Autoencoder
-0.007,0.9090909090909091,Autoencoder
-0.008,0.9090909090909091,Autoencoder
-0.009,0.9090909090909091,Autoencoder
-0.01,0.9090909090909091,Autoencoder
-0.011,0.9090909090909091,Autoencoder
-0.012,0.9090909090909091,Autoencoder
-0.013,0.9090909090909091,Autoencoder
-0.014,0.9090909090909091,Autoencoder
-0.015,0.9090909090909091,Autoencoder
-0.016,0.9090909090909091,Autoencoder
-0.017,0.9090909090909091,Autoencoder
-0.018,0.9090909090909091,Autoencoder
-0.019,0.9090909090909091,Autoencoder
-0.02,0.9090909090909091,Autoencoder
-0.021,0.9090909090909091,Autoencoder
-0.022,0.9090909090909091,Autoencoder
-0.023,0.9090909090909091,Autoencoder
-0.024,0.9090909090909091,Autoencoder
-0.025,0.9090909090909091,Autoencoder
-0.026,0.9090909090909091,Autoencoder
-0.027,0.9090909090909091,Autoencoder
-0.028,0.9090909090909091,Autoencoder
-0.029,0.9090909090909091,Autoencoder
-0.03,0.9090909090909091,Autoencoder
-0.031,0.9090909090909091,Autoencoder
-0.032,0.9090909090909091,Autoencoder
-0.033,0.9090909090909091,Autoencoder
-0.034,0.9090909090909091,Autoencoder
-0.035,0.9090909090909091,Autoencoder
-0.036,0.9090909090909091,Autoencoder
-0.037,0.9090909090909091,Autoencoder
-0.038,0.9090909090909091,Autoencoder
-0.039,0.9090909090909091,Autoencoder
-0.04,0.9090909090909091,Autoencoder
-0.041,0.9090909090909091,Autoencoder
-0.042,0.9090909090909091,Autoencoder
-0.043,0.9090909090909091,Autoencoder
-0.044,0.9090909090909091,Autoencoder
-0.045,0.9090909090909091,Autoencoder
-0.046,0.9090909090909091,Autoencoder
-0.047,0.9090909090909091,Autoencoder
-0.048,0.9090909090909091,Autoencoder
-0.049,0.9090909090909091,Autoencoder
-0.05,0.9090909090909091,Autoencoder
-0.051,0.9090909090909091,Autoencoder
-0.052,0.9090909090909091,Autoencoder
-0.053,0.9090909090909091,Autoencoder
-0.054,0.9090909090909091,Autoencoder
-0.055,0.9090909090909091,Autoencoder
-0.056,0.9090909090909091,Autoencoder
-0.057,0.9090909090909091,Autoencoder
-0.058,0.9090909090909091,Autoencoder
-0.059,0.9090909090909091,Autoencoder
-0.06,0.9090909090909091,Autoencoder
-0.061,0.9090909090909091,Autoencoder
-0.062,0.9090909090909091,Autoencoder
-0.063,0.9090909090909091,Autoencoder
+0.0,0.14285714285714285,Isolation Forest
+0.001,0.14285714285714285,Isolation Forest
+0.002,0.14285714285714285,Isolation Forest
+0.003,0.14285714285714285,Isolation Forest
+0.004,0.14285714285714285,Isolation Forest
+0.005,0.14285714285714285,Isolation Forest
+0.006,0.14285714285714285,Isolation Forest
+0.007,0.14285714285714285,Isolation Forest
+0.008,0.14285714285714285,Isolation Forest
+0.009,0.14285714285714285,Isolation Forest
+0.01,0.14285714285714285,Isolation Forest
+0.011,0.2857142857142857,Isolation Forest
+0.012,0.2857142857142857,Isolation Forest
+0.013,0.2857142857142857,Isolation Forest
+0.014,0.2857142857142857,Isolation Forest
+0.015,0.2857142857142857,Isolation Forest
+0.016,0.2857142857142857,Isolation Forest
+0.017,0.2857142857142857,Isolation Forest
+0.018,0.2857142857142857,Isolation Forest
+0.019,0.2857142857142857,Isolation Forest
+0.02,0.2857142857142857,Isolation Forest
+0.021,0.2857142857142857,Isolation Forest
+0.022,0.2857142857142857,Isolation Forest
+0.023,0.2857142857142857,Isolation Forest
+0.024,0.2857142857142857,Isolation Forest
+0.025,0.2857142857142857,Isolation Forest
+0.026,0.2857142857142857,Isolation Forest
+0.027,0.2857142857142857,Isolation Forest
+0.028,0.2857142857142857,Isolation Forest
+0.029,0.2857142857142857,Isolation Forest
+0.03,0.2857142857142857,Isolation Forest
+0.031,0.2857142857142857,Isolation Forest
+0.032,0.2857142857142857,Isolation Forest
+0.033,0.2857142857142857,Isolation Forest
+0.034,0.2857142857142857,Isolation Forest
+0.035,0.2857142857142857,Isolation Forest
+0.036,0.2857142857142857,Isolation Forest
+0.037,0.2857142857142857,Isolation Forest
+0.038,0.2857142857142857,Isolation Forest
+0.039,0.2857142857142857,Isolation Forest
+0.04,0.2857142857142857,Isolation Forest
+0.041,0.2857142857142857,Isolation Forest
+0.042,0.2857142857142857,Isolation Forest
+0.043,0.2857142857142857,Isolation Forest
+0.044,0.2857142857142857,Isolation Forest
+0.045,0.2857142857142857,Isolation Forest
+0.046,0.2857142857142857,Isolation Forest
+0.047,0.2857142857142857,Isolation Forest
+0.048,0.2857142857142857,Isolation Forest
+0.049,0.2857142857142857,Isolation Forest
+0.05,0.2857142857142857,Isolation Forest
+0.051,0.2857142857142857,Isolation Forest
+0.052,0.2857142857142857,Isolation Forest
+0.053,0.2857142857142857,Isolation Forest
+0.054,0.2857142857142857,Isolation Forest
+0.055,0.2857142857142857,Isolation Forest
+0.056,0.2857142857142857,Isolation Forest
+0.057,0.2857142857142857,Isolation Forest
+0.058,0.2857142857142857,Isolation Forest
+0.059,0.2857142857142857,Isolation Forest
+0.06,0.2857142857142857,Isolation Forest
+0.061,0.2857142857142857,Isolation Forest
+0.062,0.2857142857142857,Isolation Forest
+0.063,0.2857142857142857,Isolation Forest
+0.064,0.2857142857142857,Isolation Forest
+0.065,0.2857142857142857,Isolation Forest
+0.066,0.2857142857142857,Isolation Forest
+0.067,0.2857142857142857,Isolation Forest
+0.068,0.2857142857142857,Isolation Forest
+0.069,0.2857142857142857,Isolation Forest
+0.07,0.2857142857142857,Isolation Forest
+0.071,0.2857142857142857,Isolation Forest
+0.072,0.2857142857142857,Isolation Forest
+0.073,0.2857142857142857,Isolation Forest
+0.074,0.2857142857142857,Isolation Forest
+0.075,0.2857142857142857,Isolation Forest
+0.076,0.2857142857142857,Isolation Forest
+0.077,0.2857142857142857,Isolation Forest
+0.078,0.2857142857142857,Isolation Forest
+0.079,0.2857142857142857,Isolation Forest
+0.08,0.2857142857142857,Isolation Forest
+0.081,0.2857142857142857,Isolation Forest
+0.082,0.2857142857142857,Isolation Forest
+0.083,0.2857142857142857,Isolation Forest
+0.084,0.2857142857142857,Isolation Forest
+0.085,0.2857142857142857,Isolation Forest
+0.086,0.2857142857142857,Isolation Forest
+0.087,0.2857142857142857,Isolation Forest
+0.088,0.2857142857142857,Isolation Forest
+0.089,0.2857142857142857,Isolation Forest
+0.09,0.2857142857142857,Isolation Forest
+0.091,0.2857142857142857,Isolation Forest
+0.092,0.2857142857142857,Isolation Forest
+0.093,0.2857142857142857,Isolation Forest
+0.094,0.2857142857142857,Isolation Forest
+0.095,0.2857142857142857,Isolation Forest
+0.096,0.2857142857142857,Isolation Forest
+0.097,0.2857142857142857,Isolation Forest
+0.098,0.2857142857142857,Isolation Forest
+0.099,0.2857142857142857,Isolation Forest
+0.1,0.2857142857142857,Isolation Forest
+0.101,0.2857142857142857,Isolation Forest
+0.102,0.2857142857142857,Isolation Forest
+0.103,0.2857142857142857,Isolation Forest
+0.104,0.2857142857142857,Isolation Forest
+0.105,0.2857142857142857,Isolation Forest
+0.106,0.2857142857142857,Isolation Forest
+0.107,0.2857142857142857,Isolation Forest
+0.108,0.2857142857142857,Isolation Forest
+0.109,0.2857142857142857,Isolation Forest
+0.11,0.2857142857142857,Isolation Forest
+0.111,0.2857142857142857,Isolation Forest
+0.112,0.2857142857142857,Isolation Forest
+0.113,0.2857142857142857,Isolation Forest
+0.114,0.2857142857142857,Isolation Forest
+0.115,0.2857142857142857,Isolation Forest
+0.116,0.2857142857142857,Isolation Forest
+0.117,0.2857142857142857,Isolation Forest
+0.118,0.2857142857142857,Isolation Forest
+0.119,0.2857142857142857,Isolation Forest
+0.12,0.2857142857142857,Isolation Forest
+0.121,0.2857142857142857,Isolation Forest
+0.122,0.2857142857142857,Isolation Forest
+0.123,0.2857142857142857,Isolation Forest
+0.124,0.2857142857142857,Isolation Forest
+0.125,0.2857142857142857,Isolation Forest
+0.126,0.2857142857142857,Isolation Forest
+0.127,0.2857142857142857,Isolation Forest
+0.128,0.2857142857142857,Isolation Forest
+0.129,0.2857142857142857,Isolation Forest
+0.13,0.2857142857142857,Isolation Forest
+0.131,0.2857142857142857,Isolation Forest
+0.132,0.2857142857142857,Isolation Forest
+0.133,0.2857142857142857,Isolation Forest
+0.134,0.2857142857142857,Isolation Forest
+0.135,0.2857142857142857,Isolation Forest
+0.136,0.2857142857142857,Isolation Forest
+0.137,0.2857142857142857,Isolation Forest
+0.138,0.2857142857142857,Isolation Forest
+0.139,0.2857142857142857,Isolation Forest
+0.14,0.2857142857142857,Isolation Forest
+0.141,0.2857142857142857,Isolation Forest
+0.142,0.2857142857142857,Isolation Forest
+0.143,0.2857142857142857,Isolation Forest
+0.144,0.2857142857142857,Isolation Forest
+0.145,0.2857142857142857,Isolation Forest
+0.146,0.2857142857142857,Isolation Forest
+0.147,0.2857142857142857,Isolation Forest
+0.148,0.2857142857142857,Isolation Forest
+0.149,0.2857142857142857,Isolation Forest
+0.15,0.2857142857142857,Isolation Forest
+0.151,0.2857142857142857,Isolation Forest
+0.152,0.2857142857142857,Isolation Forest
+0.153,0.2857142857142857,Isolation Forest
+0.154,0.2857142857142857,Isolation Forest
+0.155,0.2857142857142857,Isolation Forest
+0.156,0.2857142857142857,Isolation Forest
+0.157,0.2857142857142857,Isolation Forest
+0.158,0.2857142857142857,Isolation Forest
+0.159,0.2857142857142857,Isolation Forest
+0.16,0.2857142857142857,Isolation Forest
+0.161,0.2857142857142857,Isolation Forest
+0.162,0.2857142857142857,Isolation Forest
+0.163,0.2857142857142857,Isolation Forest
+0.164,0.2857142857142857,Isolation Forest
+0.165,0.2857142857142857,Isolation Forest
+0.166,0.2857142857142857,Isolation Forest
+0.167,0.2857142857142857,Isolation Forest
+0.168,0.2857142857142857,Isolation Forest
+0.169,0.2857142857142857,Isolation Forest
+0.17,0.2857142857142857,Isolation Forest
+0.171,0.2857142857142857,Isolation Forest
+0.172,0.2857142857142857,Isolation Forest
+0.173,0.2857142857142857,Isolation Forest
+0.174,0.2857142857142857,Isolation Forest
+0.175,0.2857142857142857,Isolation Forest
+0.176,0.2857142857142857,Isolation Forest
+0.177,0.2857142857142857,Isolation Forest
+0.178,0.2857142857142857,Isolation Forest
+0.179,0.2857142857142857,Isolation Forest
+0.18,0.2857142857142857,Isolation Forest
+0.181,0.2857142857142857,Isolation Forest
+0.182,0.2857142857142857,Isolation Forest
+0.183,0.2857142857142857,Isolation Forest
+0.184,0.2857142857142857,Isolation Forest
+0.185,0.2857142857142857,Isolation Forest
+0.186,0.2857142857142857,Isolation Forest
+0.187,0.2857142857142857,Isolation Forest
+0.188,0.2857142857142857,Isolation Forest
+0.189,0.2857142857142857,Isolation Forest
+0.19,0.2857142857142857,Isolation Forest
+0.191,0.2857142857142857,Isolation Forest
+0.192,0.2857142857142857,Isolation Forest
+0.193,0.2857142857142857,Isolation Forest
+0.194,0.2857142857142857,Isolation Forest
+0.195,0.2857142857142857,Isolation Forest
+0.196,0.2857142857142857,Isolation Forest
+0.197,0.2857142857142857,Isolation Forest
+0.198,0.2857142857142857,Isolation Forest
+0.199,0.2857142857142857,Isolation Forest
+0.2,0.2857142857142857,Isolation Forest
+0.0,0.2857142857142857,Autoencoder
+0.001,0.2857142857142857,Autoencoder
+0.002,0.2857142857142857,Autoencoder
+0.003,0.2857142857142857,Autoencoder
+0.004,1.0,Autoencoder
+0.005,1.0,Autoencoder
+0.006,1.0,Autoencoder
+0.007,1.0,Autoencoder
+0.008,1.0,Autoencoder
+0.009,1.0,Autoencoder
+0.01,1.0,Autoencoder
+0.011,1.0,Autoencoder
+0.012,1.0,Autoencoder
+0.013,1.0,Autoencoder
+0.014,1.0,Autoencoder
+0.015,1.0,Autoencoder
+0.016,1.0,Autoencoder
+0.017,1.0,Autoencoder
+0.018,1.0,Autoencoder
+0.019,1.0,Autoencoder
+0.02,1.0,Autoencoder
+0.021,1.0,Autoencoder
+0.022,1.0,Autoencoder
+0.023,1.0,Autoencoder
+0.024,1.0,Autoencoder
+0.025,1.0,Autoencoder
+0.026,1.0,Autoencoder
+0.027,1.0,Autoencoder
+0.028,1.0,Autoencoder
+0.029,1.0,Autoencoder
+0.03,1.0,Autoencoder
+0.031,1.0,Autoencoder
+0.032,1.0,Autoencoder
+0.033,1.0,Autoencoder
+0.034,1.0,Autoencoder
+0.035,1.0,Autoencoder
+0.036,1.0,Autoencoder
+0.037,1.0,Autoencoder
+0.038,1.0,Autoencoder
+0.039,1.0,Autoencoder
+0.04,1.0,Autoencoder
+0.041,1.0,Autoencoder
+0.042,1.0,Autoencoder
+0.043,1.0,Autoencoder
+0.044,1.0,Autoencoder
+0.045,1.0,Autoencoder
+0.046,1.0,Autoencoder
+0.047,1.0,Autoencoder
+0.048,1.0,Autoencoder
+0.049,1.0,Autoencoder
+0.05,1.0,Autoencoder
+0.051,1.0,Autoencoder
+0.052,1.0,Autoencoder
+0.053,1.0,Autoencoder
+0.054,1.0,Autoencoder
+0.055,1.0,Autoencoder
+0.056,1.0,Autoencoder
+0.057,1.0,Autoencoder
+0.058,1.0,Autoencoder
+0.059,1.0,Autoencoder
+0.06,1.0,Autoencoder
+0.061,1.0,Autoencoder
+0.062,1.0,Autoencoder
+0.063,1.0,Autoencoder
 0.064,1.0,Autoencoder
 0.065,1.0,Autoencoder
 0.066,1.0,Autoencoder
@@ -1004,204 +1004,204 @@ fa_rate,recall,detector
 0.198,1.0,Autoencoder
 0.199,1.0,Autoencoder
 0.2,1.0,Autoencoder
-0.0,0.09090909090909091,NBM + CUSUM
-0.001,0.09090909090909091,NBM + CUSUM
-0.002,0.09090909090909091,NBM + CUSUM
-0.003,0.09090909090909091,NBM + CUSUM
-0.004,0.2727272727272727,NBM + CUSUM
-0.005,0.2727272727272727,NBM + CUSUM
-0.006,0.2727272727272727,NBM + CUSUM
-0.007,0.2727272727272727,NBM + CUSUM
-0.008,0.2727272727272727,NBM + CUSUM
-0.009,0.2727272727272727,NBM + CUSUM
-0.01,0.2727272727272727,NBM + CUSUM
-0.011,0.2727272727272727,NBM + CUSUM
-0.012,0.2727272727272727,NBM + CUSUM
-0.013,0.2727272727272727,NBM + CUSUM
-0.014,0.6363636363636364,NBM + CUSUM
-0.015,0.6363636363636364,NBM + CUSUM
-0.016,0.6363636363636364,NBM + CUSUM
-0.017,0.8181818181818182,NBM + CUSUM
-0.018,0.8181818181818182,NBM + CUSUM
-0.019,0.8181818181818182,NBM + CUSUM
-0.02,0.8181818181818182,NBM + CUSUM
-0.021,0.8181818181818182,NBM + CUSUM
-0.022,0.8181818181818182,NBM + CUSUM
-0.023,0.8181818181818182,NBM + CUSUM
-0.024,0.8181818181818182,NBM + CUSUM
-0.025,0.8181818181818182,NBM + CUSUM
-0.026,0.8181818181818182,NBM + CUSUM
-0.027,0.8181818181818182,NBM + CUSUM
-0.028,0.8181818181818182,NBM + CUSUM
-0.029,0.8181818181818182,NBM + CUSUM
-0.03,0.8181818181818182,NBM + CUSUM
-0.031,0.8181818181818182,NBM + CUSUM
-0.032,0.8181818181818182,NBM + CUSUM
-0.033,0.8181818181818182,NBM + CUSUM
-0.034,0.8181818181818182,NBM + CUSUM
-0.035,0.8181818181818182,NBM + CUSUM
-0.036,0.8181818181818182,NBM + CUSUM
-0.037,0.8181818181818182,NBM + CUSUM
-0.038,0.8181818181818182,NBM + CUSUM
-0.039,0.8181818181818182,NBM + CUSUM
-0.04,0.8181818181818182,NBM + CUSUM
-0.041,0.8181818181818182,NBM + CUSUM
-0.042,0.8181818181818182,NBM + CUSUM
-0.043,0.8181818181818182,NBM + CUSUM
-0.044,0.8181818181818182,NBM + CUSUM
-0.045,0.8181818181818182,NBM + CUSUM
-0.046,0.8181818181818182,NBM + CUSUM
-0.047,0.8181818181818182,NBM + CUSUM
-0.048,0.8181818181818182,NBM + CUSUM
-0.049,0.8181818181818182,NBM + CUSUM
-0.05,0.8181818181818182,NBM + CUSUM
-0.051,0.8181818181818182,NBM + CUSUM
-0.052,0.8181818181818182,NBM + CUSUM
-0.053,0.8181818181818182,NBM + CUSUM
-0.054,0.8181818181818182,NBM + CUSUM
-0.055,0.8181818181818182,NBM + CUSUM
-0.056,0.8181818181818182,NBM + CUSUM
-0.057,0.9090909090909091,NBM + CUSUM
-0.058,0.9090909090909091,NBM + CUSUM
-0.059,0.9090909090909091,NBM + CUSUM
-0.06,0.9090909090909091,NBM + CUSUM
-0.061,0.9090909090909091,NBM + CUSUM
-0.062,0.9090909090909091,NBM + CUSUM
-0.063,0.9090909090909091,NBM + CUSUM
-0.064,0.9090909090909091,NBM + CUSUM
-0.065,0.9090909090909091,NBM + CUSUM
-0.066,0.9090909090909091,NBM + CUSUM
-0.067,0.9090909090909091,NBM + CUSUM
-0.068,0.9090909090909091,NBM + CUSUM
-0.069,0.9090909090909091,NBM + CUSUM
-0.07,0.9090909090909091,NBM + CUSUM
-0.071,0.9090909090909091,NBM + CUSUM
-0.072,0.9090909090909091,NBM + CUSUM
-0.073,0.9090909090909091,NBM + CUSUM
-0.074,0.9090909090909091,NBM + CUSUM
-0.075,0.9090909090909091,NBM + CUSUM
-0.076,0.9090909090909091,NBM + CUSUM
-0.077,0.9090909090909091,NBM + CUSUM
-0.078,0.9090909090909091,NBM + CUSUM
-0.079,0.9090909090909091,NBM + CUSUM
-0.08,0.9090909090909091,NBM + CUSUM
-0.081,0.9090909090909091,NBM + CUSUM
-0.082,0.9090909090909091,NBM + CUSUM
-0.083,0.9090909090909091,NBM + CUSUM
-0.084,0.9090909090909091,NBM + CUSUM
-0.085,0.9090909090909091,NBM + CUSUM
-0.086,0.9090909090909091,NBM + CUSUM
-0.087,0.9090909090909091,NBM + CUSUM
-0.088,0.9090909090909091,NBM + CUSUM
-0.089,0.9090909090909091,NBM + CUSUM
-0.09,0.9090909090909091,NBM + CUSUM
-0.091,0.9090909090909091,NBM + CUSUM
-0.092,0.9090909090909091,NBM + CUSUM
-0.093,0.9090909090909091,NBM + CUSUM
-0.094,0.9090909090909091,NBM + CUSUM
-0.095,0.9090909090909091,NBM + CUSUM
-0.096,0.9090909090909091,NBM + CUSUM
-0.097,0.9090909090909091,NBM + CUSUM
-0.098,0.9090909090909091,NBM + CUSUM
-0.099,0.9090909090909091,NBM + CUSUM
-0.1,0.9090909090909091,NBM + CUSUM
-0.101,0.9090909090909091,NBM + CUSUM
-0.102,0.9090909090909091,NBM + CUSUM
-0.103,0.9090909090909091,NBM + CUSUM
-0.104,0.9090909090909091,NBM + CUSUM
-0.105,0.9090909090909091,NBM + CUSUM
-0.106,0.9090909090909091,NBM + CUSUM
-0.107,0.9090909090909091,NBM + CUSUM
-0.108,0.9090909090909091,NBM + CUSUM
-0.109,0.9090909090909091,NBM + CUSUM
-0.11,0.9090909090909091,NBM + CUSUM
-0.111,0.9090909090909091,NBM + CUSUM
-0.112,0.9090909090909091,NBM + CUSUM
-0.113,0.9090909090909091,NBM + CUSUM
-0.114,0.9090909090909091,NBM + CUSUM
-0.115,0.9090909090909091,NBM + CUSUM
-0.116,0.9090909090909091,NBM + CUSUM
-0.117,0.9090909090909091,NBM + CUSUM
-0.118,0.9090909090909091,NBM + CUSUM
-0.119,0.9090909090909091,NBM + CUSUM
-0.12,0.9090909090909091,NBM + CUSUM
-0.121,0.9090909090909091,NBM + CUSUM
-0.122,0.9090909090909091,NBM + CUSUM
-0.123,0.9090909090909091,NBM + CUSUM
-0.124,0.9090909090909091,NBM + CUSUM
-0.125,0.9090909090909091,NBM + CUSUM
-0.126,0.9090909090909091,NBM + CUSUM
-0.127,0.9090909090909091,NBM + CUSUM
-0.128,0.9090909090909091,NBM + CUSUM
-0.129,0.9090909090909091,NBM + CUSUM
-0.13,0.9090909090909091,NBM + CUSUM
-0.131,0.9090909090909091,NBM + CUSUM
-0.132,0.9090909090909091,NBM + CUSUM
-0.133,0.9090909090909091,NBM + CUSUM
-0.134,0.9090909090909091,NBM + CUSUM
-0.135,0.9090909090909091,NBM + CUSUM
-0.136,0.9090909090909091,NBM + CUSUM
-0.137,0.9090909090909091,NBM + CUSUM
-0.138,0.9090909090909091,NBM + CUSUM
-0.139,0.9090909090909091,NBM + CUSUM
-0.14,0.9090909090909091,NBM + CUSUM
-0.141,0.9090909090909091,NBM + CUSUM
-0.142,0.9090909090909091,NBM + CUSUM
-0.143,0.9090909090909091,NBM + CUSUM
-0.144,0.9090909090909091,NBM + CUSUM
-0.145,0.9090909090909091,NBM + CUSUM
-0.146,0.9090909090909091,NBM + CUSUM
-0.147,0.9090909090909091,NBM + CUSUM
-0.148,0.9090909090909091,NBM + CUSUM
-0.149,0.9090909090909091,NBM + CUSUM
-0.15,0.9090909090909091,NBM + CUSUM
-0.151,0.9090909090909091,NBM + CUSUM
-0.152,0.9090909090909091,NBM + CUSUM
-0.153,0.9090909090909091,NBM + CUSUM
-0.154,0.9090909090909091,NBM + CUSUM
-0.155,0.9090909090909091,NBM + CUSUM
-0.156,0.9090909090909091,NBM + CUSUM
-0.157,0.9090909090909091,NBM + CUSUM
-0.158,0.9090909090909091,NBM + CUSUM
-0.159,0.9090909090909091,NBM + CUSUM
-0.16,0.9090909090909091,NBM + CUSUM
-0.161,0.9090909090909091,NBM + CUSUM
-0.162,0.9090909090909091,NBM + CUSUM
-0.163,0.9090909090909091,NBM + CUSUM
-0.164,0.9090909090909091,NBM + CUSUM
-0.165,0.9090909090909091,NBM + CUSUM
-0.166,0.9090909090909091,NBM + CUSUM
-0.167,0.9090909090909091,NBM + CUSUM
-0.168,0.9090909090909091,NBM + CUSUM
-0.169,0.9090909090909091,NBM + CUSUM
-0.17,0.9090909090909091,NBM + CUSUM
-0.171,0.9090909090909091,NBM + CUSUM
-0.172,0.9090909090909091,NBM + CUSUM
-0.173,0.9090909090909091,NBM + CUSUM
-0.174,0.9090909090909091,NBM + CUSUM
-0.175,0.9090909090909091,NBM + CUSUM
-0.176,0.9090909090909091,NBM + CUSUM
-0.177,0.9090909090909091,NBM + CUSUM
-0.178,0.9090909090909091,NBM + CUSUM
-0.179,0.9090909090909091,NBM + CUSUM
-0.18,0.9090909090909091,NBM + CUSUM
-0.181,0.9090909090909091,NBM + CUSUM
-0.182,0.9090909090909091,NBM + CUSUM
-0.183,0.9090909090909091,NBM + CUSUM
-0.184,0.9090909090909091,NBM + CUSUM
-0.185,0.9090909090909091,NBM + CUSUM
-0.186,0.9090909090909091,NBM + CUSUM
-0.187,0.9090909090909091,NBM + CUSUM
-0.188,0.9090909090909091,NBM + CUSUM
-0.189,0.9090909090909091,NBM + CUSUM
-0.19,0.9090909090909091,NBM + CUSUM
-0.191,0.9090909090909091,NBM + CUSUM
-0.192,0.9090909090909091,NBM + CUSUM
-0.193,0.9090909090909091,NBM + CUSUM
-0.194,0.9090909090909091,NBM + CUSUM
-0.195,0.9090909090909091,NBM + CUSUM
-0.196,0.9090909090909091,NBM + CUSUM
-0.197,0.9090909090909091,NBM + CUSUM
-0.198,0.9090909090909091,NBM + CUSUM
-0.199,0.9090909090909091,NBM + CUSUM
-0.2,0.9090909090909091,NBM + CUSUM
+0.0,0.42857142857142855,NBM + CUSUM
+0.001,0.42857142857142855,NBM + CUSUM
+0.002,0.42857142857142855,NBM + CUSUM
+0.003,0.42857142857142855,NBM + CUSUM
+0.004,0.42857142857142855,NBM + CUSUM
+0.005,0.42857142857142855,NBM + CUSUM
+0.006,0.42857142857142855,NBM + CUSUM
+0.007,0.7142857142857143,NBM + CUSUM
+0.008,0.7142857142857143,NBM + CUSUM
+0.009,0.7142857142857143,NBM + CUSUM
+0.01,0.7142857142857143,NBM + CUSUM
+0.011,0.8571428571428571,NBM + CUSUM
+0.012,0.8571428571428571,NBM + CUSUM
+0.013,0.8571428571428571,NBM + CUSUM
+0.014,0.8571428571428571,NBM + CUSUM
+0.015,0.8571428571428571,NBM + CUSUM
+0.016,0.8571428571428571,NBM + CUSUM
+0.017,0.8571428571428571,NBM + CUSUM
+0.018,1.0,NBM + CUSUM
+0.019,1.0,NBM + CUSUM
+0.02,1.0,NBM + CUSUM
+0.021,1.0,NBM + CUSUM
+0.022,1.0,NBM + CUSUM
+0.023,1.0,NBM + CUSUM
+0.024,1.0,NBM + CUSUM
+0.025,1.0,NBM + CUSUM
+0.026,1.0,NBM + CUSUM
+0.027,1.0,NBM + CUSUM
+0.028,1.0,NBM + CUSUM
+0.029,1.0,NBM + CUSUM
+0.03,1.0,NBM + CUSUM
+0.031,1.0,NBM + CUSUM
+0.032,1.0,NBM + CUSUM
+0.033,1.0,NBM + CUSUM
+0.034,1.0,NBM + CUSUM
+0.035,1.0,NBM + CUSUM
+0.036,1.0,NBM + CUSUM
+0.037,1.0,NBM + CUSUM
+0.038,1.0,NBM + CUSUM
+0.039,1.0,NBM + CUSUM
+0.04,1.0,NBM + CUSUM
+0.041,1.0,NBM + CUSUM
+0.042,1.0,NBM + CUSUM
+0.043,1.0,NBM + CUSUM
+0.044,1.0,NBM + CUSUM
+0.045,1.0,NBM + CUSUM
+0.046,1.0,NBM + CUSUM
+0.047,1.0,NBM + CUSUM
+0.048,1.0,NBM + CUSUM
+0.049,1.0,NBM + CUSUM
+0.05,1.0,NBM + CUSUM
+0.051,1.0,NBM + CUSUM
+0.052,1.0,NBM + CUSUM
+0.053,1.0,NBM + CUSUM
+0.054,1.0,NBM + CUSUM
+0.055,1.0,NBM + CUSUM
+0.056,1.0,NBM + CUSUM
+0.057,1.0,NBM + CUSUM
+0.058,1.0,NBM + CUSUM
+0.059,1.0,NBM + CUSUM
+0.06,1.0,NBM + CUSUM
+0.061,1.0,NBM + CUSUM
+0.062,1.0,NBM + CUSUM
+0.063,1.0,NBM + CUSUM
+0.064,1.0,NBM + CUSUM
+0.065,1.0,NBM + CUSUM
+0.066,1.0,NBM + CUSUM
+0.067,1.0,NBM + CUSUM
+0.068,1.0,NBM + CUSUM
+0.069,1.0,NBM + CUSUM
+0.07,1.0,NBM + CUSUM
+0.071,1.0,NBM + CUSUM
+0.072,1.0,NBM + CUSUM
+0.073,1.0,NBM + CUSUM
+0.074,1.0,NBM + CUSUM
+0.075,1.0,NBM + CUSUM
+0.076,1.0,NBM + CUSUM
+0.077,1.0,NBM + CUSUM
+0.078,1.0,NBM + CUSUM
+0.079,1.0,NBM + CUSUM
+0.08,1.0,NBM + CUSUM
+0.081,1.0,NBM + CUSUM
+0.082,1.0,NBM + CUSUM
+0.083,1.0,NBM + CUSUM
+0.084,1.0,NBM + CUSUM
+0.085,1.0,NBM + CUSUM
+0.086,1.0,NBM + CUSUM
+0.087,1.0,NBM + CUSUM
+0.088,1.0,NBM + CUSUM
+0.089,1.0,NBM + CUSUM
+0.09,1.0,NBM + CUSUM
+0.091,1.0,NBM + CUSUM
+0.092,1.0,NBM + CUSUM
+0.093,1.0,NBM + CUSUM
+0.094,1.0,NBM + CUSUM
+0.095,1.0,NBM + CUSUM
+0.096,1.0,NBM + CUSUM
+0.097,1.0,NBM + CUSUM
+0.098,1.0,NBM + CUSUM
+0.099,1.0,NBM + CUSUM
+0.1,1.0,NBM + CUSUM
+0.101,1.0,NBM + CUSUM
+0.102,1.0,NBM + CUSUM
+0.103,1.0,NBM + CUSUM
+0.104,1.0,NBM + CUSUM
+0.105,1.0,NBM + CUSUM
+0.106,1.0,NBM + CUSUM
+0.107,1.0,NBM + CUSUM
+0.108,1.0,NBM + CUSUM
+0.109,1.0,NBM + CUSUM
+0.11,1.0,NBM + CUSUM
+0.111,1.0,NBM + CUSUM
+0.112,1.0,NBM + CUSUM
+0.113,1.0,NBM + CUSUM
+0.114,1.0,NBM + CUSUM
+0.115,1.0,NBM + CUSUM
+0.116,1.0,NBM + CUSUM
+0.117,1.0,NBM + CUSUM
+0.118,1.0,NBM + CUSUM
+0.119,1.0,NBM + CUSUM
+0.12,1.0,NBM + CUSUM
+0.121,1.0,NBM + CUSUM
+0.122,1.0,NBM + CUSUM
+0.123,1.0,NBM + CUSUM
+0.124,1.0,NBM + CUSUM
+0.125,1.0,NBM + CUSUM
+0.126,1.0,NBM + CUSUM
+0.127,1.0,NBM + CUSUM
+0.128,1.0,NBM + CUSUM
+0.129,1.0,NBM + CUSUM
+0.13,1.0,NBM + CUSUM
+0.131,1.0,NBM + CUSUM
+0.132,1.0,NBM + CUSUM
+0.133,1.0,NBM + CUSUM
+0.134,1.0,NBM + CUSUM
+0.135,1.0,NBM + CUSUM
+0.136,1.0,NBM + CUSUM
+0.137,1.0,NBM + CUSUM
+0.138,1.0,NBM + CUSUM
+0.139,1.0,NBM + CUSUM
+0.14,1.0,NBM + CUSUM
+0.141,1.0,NBM + CUSUM
+0.142,1.0,NBM + CUSUM
+0.143,1.0,NBM + CUSUM
+0.144,1.0,NBM + CUSUM
+0.145,1.0,NBM + CUSUM
+0.146,1.0,NBM + CUSUM
+0.147,1.0,NBM + CUSUM
+0.148,1.0,NBM + CUSUM
+0.149,1.0,NBM + CUSUM
+0.15,1.0,NBM + CUSUM
+0.151,1.0,NBM + CUSUM
+0.152,1.0,NBM + CUSUM
+0.153,1.0,NBM + CUSUM
+0.154,1.0,NBM + CUSUM
+0.155,1.0,NBM + CUSUM
+0.156,1.0,NBM + CUSUM
+0.157,1.0,NBM + CUSUM
+0.158,1.0,NBM + CUSUM
+0.159,1.0,NBM + CUSUM
+0.16,1.0,NBM + CUSUM
+0.161,1.0,NBM + CUSUM
+0.162,1.0,NBM + CUSUM
+0.163,1.0,NBM + CUSUM
+0.164,1.0,NBM + CUSUM
+0.165,1.0,NBM + CUSUM
+0.166,1.0,NBM + CUSUM
+0.167,1.0,NBM + CUSUM
+0.168,1.0,NBM + CUSUM
+0.169,1.0,NBM + CUSUM
+0.17,1.0,NBM + CUSUM
+0.171,1.0,NBM + CUSUM
+0.172,1.0,NBM + CUSUM
+0.173,1.0,NBM + CUSUM
+0.174,1.0,NBM + CUSUM
+0.175,1.0,NBM + CUSUM
+0.176,1.0,NBM + CUSUM
+0.177,1.0,NBM + CUSUM
+0.178,1.0,NBM + CUSUM
+0.179,1.0,NBM + CUSUM
+0.18,1.0,NBM + CUSUM
+0.181,1.0,NBM + CUSUM
+0.182,1.0,NBM + CUSUM
+0.183,1.0,NBM + CUSUM
+0.184,1.0,NBM + CUSUM
+0.185,1.0,NBM + CUSUM
+0.186,1.0,NBM + CUSUM
+0.187,1.0,NBM + CUSUM
+0.188,1.0,NBM + CUSUM
+0.189,1.0,NBM + CUSUM
+0.19,1.0,NBM + CUSUM
+0.191,1.0,NBM + CUSUM
+0.192,1.0,NBM + CUSUM
+0.193,1.0,NBM + CUSUM
+0.194,1.0,NBM + CUSUM
+0.195,1.0,NBM + CUSUM
+0.196,1.0,NBM + CUSUM
+0.197,1.0,NBM + CUSUM
+0.198,1.0,NBM + CUSUM
+0.199,1.0,NBM + CUSUM
+0.2,1.0,NBM + CUSUM

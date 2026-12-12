@@ -134,6 +134,35 @@ What the detector rows show is a trade, not a free win:
 
 On the maintenance side the one thing that matters is tuning the alert level on cost; pooling the motors and the trend rule are small. The ablations of the generic models (Isolation Forest without centring, autoencoder with centring) are in the full table; both are worse than the versions in the main table.
 
+### Real flights (CrazyPAD)
+
+The fleet results above are simulated. To check the signal the model leans on against real hardware, `scripts/crazypad.py` runs it on [CrazyPAD](https://github.com/AerialRoboticsUUST/CrazyPAD) (Masalimov et al., *Data* 2024, MIT licence). The dataset holds <!--n:real.flights-->222<!--/n--> short scripted flights of two Crazyflie 2.1 quadrotors (E8, E9) with normal propellers and with known defects. The signal is the motor command ratio: one motor's log command against the mean of the other three, which does not change with load. Each flight is scored against the airframe's normal flights, leaving that flight out. A flight alarms when a motor runs more than 4 normal-flight spreads above its reference. The level was fixed in advance; nothing is trained on the defect flights.
+
+<!-- table:real -->
+| Condition (CrazyPAD, real flights) | Flights | Alarmed at 4 spreads | Separation from normal flights (AUC) |
+|---|---|---|---|
+| Normal propellers | 12 | 0 | |
+| Propeller cut shorter | 171 | 53 | 0.88 |
+| Mass taped next to a motor | 12 | 6 | 0.91 |
+| Mass hung on a 63 cm string | 12 | 0 | 0.62 |
+| Tape stuck on a blade | 15 | 0 | 0.33 |
+<!-- /table -->
+
+- **No false alarms, and the right motor named.** None of the <!--n:real.normal-->12<!--/n--> normal flights alarm; the largest normal deviation is <!--n:real.normal_zmax-->2.5<!--/n--> spreads. Of the alarmed cut-propeller flights, <!--n:real.named-->52 of 53<!--/n--> name the motor that was actually cut.
+- **The ratio grows with the damage, more clearly on one airframe.** On motor 3, rank correlation with millimetres removed is <!--n:real.rho_E8-->0.94<!--/n--> on E8 and <!--n:real.rho_E9-->0.60<!--/n--> on E9. E8 alarms on every flight from <!--n:real.smallest_E8-->3.5 mm<!--/n--> of cut upward. E9 never reaches that point (smallest cut always caught: <!--n:real.smallest_E9-->none<!--/n-->):
+
+<!-- table:real-cuts -->
+| mm removed from motor 3's propeller | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5 | 5.5 | 6 | 6.5 | 7 | 7.5 | 8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8 | 0/3 | 0/6 | 0/3 | 0/6 | 0/3 | 3/6 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| E9 |  | 0/6 | 0/3 | 0/3 | 0/3 | 3/6 | 1/3 | 0/6 |  |  |  |  |  |  |  |  |
+<!-- /table -->
+
+- **Where it misses, and why.** When motors 1 and 2 are both cut, they pull each other's reference along. The one-sided rule alarms on only <!--n:real.pair_alarms-->15<!--/n--> of those <!--n:real.pair_flights-->81<!--/n--> flights, because the intact motors now run *below* their reference. A two-sided version catches <!--n:real.pair_alarms_two_sided-->77<!--/n--> of them, and <!--n:real.two_sided_cut_alarms-->115<!--/n--> cut flights in all, still with <!--n:real.two_sided_normal_alarms-->0<!--/n--> normal alarms. Tape and a hanging mass do not shift the steady-flight command balance, so this signal cannot see them.
+- **The simulator borrows from these flights.** The within-airframe spread of the ratio on normal flights (<!--n:real.sd_range-->2.3 to 3.3 %<!--/n-->) sets the per-sortie spread of the motor split in the simulator.
+
+These are 26-second indoor flights on 27 g airframes, so they test the signal, not the fleet pipeline: there is no wear over time, no payload and no wind. Per-flight scores are in `results/real/crazypad_flights.csv`.
+
 ## How it works
 
 ### 1. Simulated fleet (`src/flightline/sim`)
@@ -219,7 +248,7 @@ Borrowed from wind-turbine condition monitoring: predict what each channel *shou
 
 ## Limits
 
-- **The data is simulated.** Public logs with labelled *progressive* faults are rare; datasets like ALFA cover sudden faults on fixed-wing aircraft. The simulator makes the hard parts real (load-dependent signals, airframe spread, changing conditions, slow wear, faults nobody logs), but the numbers say how the methods behave on this simulator, not on a real fleet. Every fault here leaves a signature the simulator put there, and the rules win partly because the simulated GPS and vibration faults show up in exactly the channels the rules watch.
+- **The fleet data is simulated.** The real-flight check above tests only the motor-ratio signal, on short indoor flights. Public logs with labelled *progressive* faults are rare; datasets like ALFA cover sudden faults on fixed-wing aircraft. The simulator makes the hard parts real (load-dependent signals, airframe spread, changing conditions, slow wear, faults nobody logs), but the numbers say how the methods behave on this simulator, not on a real fleet. Every fault here leaves a signature the simulator put there, and the rules win partly because the simulated GPS and vibration faults show up in exactly the channels the rules watch.
 - Six calibration airframes are too few to set a 2 % level reliably (see above). A real deployment would recalibrate on its own first weeks and review the sorties that set the level.
 - The autoencoder doesn't converge within its iteration cap on some fleets; on one holdout fleet that cost it almost all its recall at the calibrated level.
 - I haven't run the ULog loader below on a real fault; it's tested on synthetic topic tables.

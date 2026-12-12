@@ -314,6 +314,27 @@ def _json(o):
     return str(o)
 
 
+def strict_json(obj) -> str:
+    """JSON that other parsers accept: NaN and infinities become null.
+
+    Python's json writes NaN as a bare token, which is not valid JSON. A
+    missing value here means "undefined" (e.g. no detection, so no delay).
+    """
+
+    def clean(o):
+        if isinstance(o, dict):
+            return {k: clean(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [clean(v) for v in o]
+        if isinstance(o, (np.integer,)):
+            return int(o)
+        if isinstance(o, (float, np.floating)):
+            return float(o) if np.isfinite(o) else None
+        return o
+
+    return json.dumps(clean(obj), indent=2, default=_json, allow_nan=False)
+
+
 def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
     """Pool every seed's test airframes and report 95 % intervals from resampling airframes."""
     det = pd.concat([r["_per_flight"] for r in results], ignore_index=True)
@@ -417,7 +438,7 @@ def main(argv=None):
     per_seed = [{k: v for k, v in r.items() if not k.startswith("_")} for r in results]
     summary = {"aggregate": aggregate(results), "per_seed": per_seed}
     Path(args.results).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.results).write_text(json.dumps(summary, indent=2, default=_json))
+    Path(args.results).write_text(strict_json(summary))
     print(f"wrote {args.results}")
 
 
