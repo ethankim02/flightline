@@ -186,14 +186,29 @@ def test_condition_split_partitions_the_fault_free_sorties():
 
     t = pd.DataFrame(
         {
-            "event": ["none"] * 6 + ["prop_damage"],
-            "condition": ["healthy", "healthy", "degraded", "degraded", "healthy", "degraded", "event"],
-            "ops_normal": [True, True, True, False, False, True, False],
-            "any_alarm": [False, True, True, True, False, False, True],
+            "airframe_id": ["FL-01"] * 7 + ["FL-02"] * 2,
+            "flight_id": [f"FL-01-{i:03d}" for i in range(1, 8)] + ["FL-02-001", "FL-02-002"],
+            "event": ["none"] * 6 + ["motor_failure", "none", "gps_spoof"],
+            "condition": [
+                "healthy",
+                "healthy",
+                "degraded",
+                "degraded",
+                "healthy",
+                "degraded",
+                "event",
+                "healthy",
+                "event",
+            ],
+            "ops_normal": [True, True, True, False, False, False, False, False, False],
+            "any_alarm": [False, True, True, True, False, False, True, True, True],
         }
     )
-    s = _condition_split(normal_sorties(t), t[t.event == "none"])
-    assert s["normal_healthy_sorties"] + s["normal_worn_sorties"] == len(normal_sorties(t)) == 4
-    assert s["pre_failure_sorties"] == 2
-    assert s["normal_healthy_alarm_rate"] == 0.5 and s["normal_worn_alarm_rate"] == 0.5
-    assert s["pre_failure_alarm_rate"] == 0.5
+    no_fault = t[t.event == "none"]
+    s = _condition_split(normal_sorties(t), no_fault, t)
+    assert s["normal_healthy_sorties"] + s["normal_worn_sorties"] == len(normal_sorties(t)) == 3
+    # FL-01's last three fault-free sorties precede its motor failure; FL-02's precedes a GPS loss.
+    assert s["before_part_failure_sorties"] == 3 and s["before_other_incident_sorties"] == 1
+    assert s["normal_healthy_alarm_rate"] == 0.5 and s["normal_worn_alarm_rate"] == 1.0
+    assert abs(s["before_part_failure_alarm_rate"] - 1 / 3) < 1e-12
+    assert s["before_other_incident_alarm_rate"] == 1.0

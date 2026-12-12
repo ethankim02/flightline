@@ -16,11 +16,13 @@
         "healthy_alarm_rate": 0.1445578231292517,
         "degraded_alarm_rate": 0.38461538461538464,
         "normal_healthy_alarm_rate": 0.13758146270818247,
-        "normal_worn_alarm_rate": 0.2740740740740741,
-        "pre_failure_alarm_rate": 0.25842696629213485,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.2740740740740741,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.44155844155844154,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.1188118811881188,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 108.99415150080358,
         "events": 84,
         "recall": 0.7380952380952381,
@@ -99,6 +101,10 @@
         "healthy_alarm_rate_ci": [
           0.12049818328111574,
           0.16954329717163888
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.1935483870967742,
+          0.3615460526315789
         ],
         "recall_strict": 0.7380952380952381,
         "normal_alarm_rate_strict": 0.14973614775725594,
@@ -181,11 +187,13 @@
         "healthy_alarm_rate": 0.031746031746031744,
         "degraded_alarm_rate": 0.17482517482517482,
         "normal_healthy_alarm_rate": 0.027516292541636494,
-        "normal_worn_alarm_rate": 0.13333333333333333,
-        "pre_failure_alarm_rate": 0.09363295880149813,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.13333333333333333,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.18614718614718614,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.0231023102310231,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 26.88842503984582,
         "events": 84,
         "recall": 0.6190476190476191,
@@ -264,6 +272,10 @@
         "healthy_alarm_rate_ci": [
           0.02225963941519189,
           0.042328278956185926
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.058823529411764705,
+          0.2248062015503876
         ],
         "recall_strict": 0.5357142857142857,
         "normal_alarm_rate_strict": 0.015171503957783642,
@@ -346,11 +358,13 @@
         "healthy_alarm_rate": 0.012471655328798186,
         "degraded_alarm_rate": 0.5314685314685315,
         "normal_healthy_alarm_rate": 0.012309920347574221,
-        "normal_worn_alarm_rate": 0.5111111111111111,
-        "pre_failure_alarm_rate": 0.1647940074906367,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.5111111111111111,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.341991341991342,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.0297029702970297,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 41.29293845404894,
         "events": 84,
         "recall": 0.7976190476190477,
@@ -429,6 +443,10 @@
         "healthy_alarm_rate_ci": [
           0.005359382556074992,
           0.021350119706623757
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.3333333333333333,
+          0.6441785957736877
         ],
         "recall_strict": 0.7857142857142857,
         "normal_alarm_rate_strict": 0.0395778364116095,
@@ -511,11 +529,13 @@
         "healthy_alarm_rate": 0.013605442176870748,
         "degraded_alarm_rate": 0.3111888111888112,
         "normal_healthy_alarm_rate": 0.013758146270818247,
-        "normal_worn_alarm_rate": 0.2074074074074074,
-        "pre_failure_alarm_rate": 0.12359550561797752,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.2074074074074074,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.26406926406926406,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.0165016501650165,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 22.567071015584883,
         "events": 84,
         "recall": 0.05952380952380952,
@@ -594,6 +614,10 @@
         "healthy_alarm_rate_ci": [
           0.006860965449644695,
           0.021350627802767363
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.11304347826086956,
+          0.2883465077866918
         ],
         "recall_strict": 0.03571428571428571,
         "normal_alarm_rate_strict": 0.009234828496042216,
@@ -676,11 +700,13 @@
         "healthy_alarm_rate": 0.00963718820861678,
         "degraded_alarm_rate": 0.5629370629370629,
         "normal_healthy_alarm_rate": 0.00941346850108617,
-        "normal_worn_alarm_rate": 0.4666666666666667,
-        "pre_failure_alarm_rate": 0.19101123595505617,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.4666666666666667,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.41125541125541126,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.0231023102310231,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 36.4914339826479,
         "events": 84,
         "recall": 0.7142857142857143,
@@ -759,6 +785,10 @@
         "healthy_alarm_rate_ci": [
           0.004055444007111995,
           0.01713677647896212
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.2991263440860215,
+          0.5979544794540438
         ],
         "recall_strict": 0.5952380952380952,
         "normal_alarm_rate_strict": 0.03891820580474934,
@@ -841,11 +871,13 @@
         "healthy_alarm_rate": 0.04308390022675737,
         "degraded_alarm_rate": 0.22377622377622378,
         "normal_healthy_alarm_rate": 0.04344677769732078,
-        "normal_worn_alarm_rate": 0.16296296296296298,
-        "pre_failure_alarm_rate": 0.10861423220973783,
         "normal_healthy_sorties": 1381,
+        "normal_worn_alarm_rate": 0.16296296296296298,
         "normal_worn_sorties": 135,
-        "pre_failure_sorties": 534,
+        "before_part_failure_alarm_rate": 0.19913419913419914,
+        "before_part_failure_sorties": 231,
+        "before_other_incident_alarm_rate": 0.039603960396039604,
+        "before_other_incident_sorties": 303,
         "alarms_per_100h": 39.37233666548852,
         "events": 84,
         "recall": 0.8690476190476191,
@@ -924,6 +956,10 @@
         "healthy_alarm_rate_ci": [
           0.03301075999034167,
           0.05361324689682899
+        ],
+        "normal_worn_alarm_rate_ci": [
+          0.06866540509333505,
+          0.2575816761363636
         ],
         "recall_strict": 0.6190476190476191,
         "normal_alarm_rate_strict": 0.004617414248021108,

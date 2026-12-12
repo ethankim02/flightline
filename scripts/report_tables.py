@@ -331,7 +331,12 @@ def numbers() -> dict[str, str]:
     for key, d in (("nbm", nbm), ("tuned", tuned)):
         n[f"sim.{key}_healthy"] = pct(d["normal_healthy_alarm_rate"], 1)
         n[f"sim.{key}_worn"] = pct(d["normal_worn_alarm_rate"])
-        n[f"sim.{key}_pre"] = pct(d["pre_failure_alarm_rate"])
+        n[f"sim.{key}_pre_part"] = pct(d["before_part_failure_alarm_rate"])
+        n[f"sim.{key}_pre_other"] = pct(d["before_other_incident_alarm_rate"])
+        lo, hi = d["normal_worn_alarm_rate_ci"]
+        n[f"sim.{key}_worn_ci"] = f"[{100 * lo:.0f}, {100 * hi:.0f}]"
+    n["sim.pre_part_sorties"] = str(nbm["before_part_failure_sorties"])
+    n["sim.pre_other_sorties"] = str(nbm["before_other_incident_sorties"])
     n["sim.worn_sorties"] = str(nbm["normal_worn_sorties"])
     n["sim.all_events_share"] = pct(nbm["events"] / test_sorties(load("results/metrics.json")["per_seed"]), 1)
     four = ["Fixed limits, rescaled", "Tuned limits", "Autoencoder", "NBM + CUSUM"]
@@ -386,6 +391,8 @@ def numbers() -> dict[str, str]:
             "flat": "flat baseline (median, no trend)",
             "combo": "tuned limits + NBM, max of the two",
             "noreview": "NBM + CUSUM, no replay review before calibration",
+            "tuned": "tuned limits (as in the main table)",
+            "tuned_noreview": "tuned limits, no replay review before calibration",
         }
         for key, name in rows.items():
             n[f"abl.{key}_eq2"] = pct(det[name]["recall_at_2pct"])

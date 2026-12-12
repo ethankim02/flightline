@@ -15,7 +15,7 @@ Each sortie is an out-and-back delivery (climb, cruise, descend, hover drop, ret
 | GPS spoofing | 2 % | position walked off at 2.5 to 8 cm/s, slow enough to stay inside the EKF gate for a while |
 | GPS jamming | 1.2 % | satellites drop and HDOP climbs; a deep one loses the fix (under 4 satellites for 5 s) |
 
-These rates are **enriched**: together they come to 5.8 % of sorties, against well under 0.1 % in a real fleet, so that 30 airframes see enough of each to measure. Precision is therefore also reported at realistic prevalences. Fewer happen than are set: an onset is drawn between 90 and 600 s into the sortie and dropped if the sortie has already landed, and a sortie keeps only its first event. On the holdout's <!--n:sim.test_sorties-->2,160<!--/n--> test sorties <!--n:sim.all_events_share-->3.9 %<!--/n--> have an in-flight fault (the README's by-fault table gives each kind), and they lean towards longer sorties. Parts in service when the record starts have a random age; a failed part is replaced with a new one. Ground truth lives only in the flights table, never in the telemetry.
+These rates are **enriched**: the four rates add up to 5.8 % of sorties, against well under 0.1 % in a real fleet, so that 30 airframes see enough of each to measure. Precision is therefore also reported at realistic prevalences. Fewer happen than are set: an onset is drawn between 90 and 600 s into the sortie and dropped if the sortie has already landed, and a sortie keeps only its first event. On the holdout's <!--n:sim.test_sorties-->2,160<!--/n--> test sorties <!--n:sim.all_events_share-->3.9 %<!--/n--> have an in-flight fault (the README's by-fault table gives each kind), and they lean towards longer sorties. Parts in service when the record starts have a random age; a failed part is replaced with a new one. Ground truth lives only in the flights table, never in the telemetry.
 
 ## Features (`features.py`)
 
@@ -40,7 +40,7 @@ Motor health is the drift of the command and ESC-temperature ratios since the mo
 
 - Split by airframe (15 train, 6 calibration, 9 test per fleet), never by sortie. Intervals are bootstrap intervals over airframes.
 - A fault counts as caught only if an alarm fires between onset and the moment it ends the flight. An end-of-life failure counts as warned only with at least 10 s of lead.
-- A **normal sortie** has no fault of any kind and no part within 10 sorties of failing.
+- A **normal sortie** has no fault of any kind and isn't among the 10 sorties before a logged incident on its airframe: a part wearing out, or a fault that ended a flight. An operator's post-incident review would set those aside too.
 - Settings were chosen on six development fleets (seeds 7, 11, 23, 42, 101, 2024). An earlier holdout (1001 to 1006) was retired when the simulator changed, because I had already seen it.
 - The current holdout (2001 to 2006) has been scored twice. The first run, with an older rule for naming the motor, named it in 2 of 28 propeller and ESC faults. I then changed that rule on development fleet 7 and reran the holdout. Detection, delays and costs are the same in both runs; the motor-naming figure is not a clean holdout number.
 - Detection and cost differences between two methods are paired: the same resampled airframes score both, so fleet-to-fleet variation cancels.

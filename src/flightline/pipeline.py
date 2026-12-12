@@ -362,6 +362,10 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
         s["healthy_alarm_rate_ci"] = cluster_bootstrap(
             t[(t.event == "none") & (t.condition == "healthy")], lambda x: x.any_alarm.mean(), n_boot=n_boot
         )
+        normal = normal_sorties(t)
+        s["normal_worn_alarm_rate_ci"] = cluster_bootstrap(
+            normal[normal.condition == "degraded"], lambda x: x.any_alarm.mean(), n_boot=n_boot
+        )
         s["recall_strict"] = float(t[t.inflight_event].detected_strict.mean())
         s["normal_alarm_rate_strict"] = float(normal_sorties(t).any_alarm_strict.mean())
         s["per_seed_normal_alarm_rate"] = [

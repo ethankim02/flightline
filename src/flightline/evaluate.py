@@ -211,19 +211,47 @@ def evaluate_detections(
     return out
 
 
-def _condition_split(normal: pd.DataFrame, no_fault: pd.DataFrame) -> dict:
-    """Alarm rates on normal sorties by part condition, and on the pre-failure rest."""
+def _condition_split(normal: pd.DataFrame, no_fault: pd.DataFrame, out: pd.DataFrame) -> dict:
+    """Alarm rates on normal sorties by part condition, and on the fault-free rest.
+
+    The rest are the sorties `normal_flights` sets aside because a logged
+    incident follows within ten sorties on the same airframe. They are split
+    by what follows: a part wearing out (motor failure, pack brownout), or
+    another incident (a fault that ended a flight).
+    """
     healthy = normal[normal.condition == "healthy"]
     worn = normal[normal.condition == "degraded"]
-    pre = no_fault.drop(normal.index)
-    return {
-        "normal_healthy_alarm_rate": float(healthy.any_alarm.mean()) if len(healthy) else np.nan,
-        "normal_worn_alarm_rate": float(worn.any_alarm.mean()) if len(worn) else np.nan,
-        "pre_failure_alarm_rate": float(pre.any_alarm.mean()) if len(pre) else np.nan,
-        "normal_healthy_sorties": len(healthy),
-        "normal_worn_sorties": len(worn),
-        "pre_failure_sorties": len(pre),
-    }
+    rest = no_fault.drop(normal.index)
+    before_part = _before(rest, out[out.event.isin(END_OF_LIFE)])
+    res = {}
+    for key, t in (
+        ("normal_healthy", healthy),
+        ("normal_worn", worn),
+        ("before_part_failure", rest[before_part]),
+        ("before_other_incident", rest[~before_part]),
+    ):
+        res[f"{key}_alarm_rate"] = float(t.any_alarm.mean()) if len(t) else np.nan
+        res[f"{key}_sorties"] = len(t)
+    return res
+
+
+def _flight_idx(flight_id: pd.Series) -> pd.Series:
+    """Sortie number on its airframe, from ids of the form FL-07-012."""
+    return flight_id.str.rsplit("-", n=1).str[-1].astype(int) - 1
+
+
+def _before(t: pd.DataFrame, failures: pd.DataFrame, lookback: int = 10) -> np.ndarray:
+    """Rows of `t` flown within `lookback` sorties before one of `failures` on the same airframe."""
+    keys = ["seed", "airframe_id"] if "seed" in t and "seed" in failures else ["airframe_id"]
+    hit = np.zeros(len(t), bool)
+    if not len(t) or not len(failures):
+        return hit
+    idx = _flight_idx(t.flight_id).to_numpy()
+    tk = t[keys].astype(str).agg("|".join, axis=1).to_numpy()
+    fk = failures[keys].astype(str).agg("|".join, axis=1).to_numpy()
+    for key, k in zip(fk, _flight_idx(failures.flight_id).to_numpy()):
+        hit |= (tk == key) & (idx >= k - lookback) & (idx < k)
+    return hit
 
 
 def summarise(out: pd.DataFrame, prevalences=(0.001, 0.005, 0.02)) -> dict:
@@ -254,8 +282,8 @@ def summarise(out: pd.DataFrame, prevalences=(0.001, 0.005, 0.02)) -> dict:
         "healthy_alarm_rate": float(no_fault[no_fault.condition == "healthy"].any_alarm.mean()),
         "degraded_alarm_rate": float(no_fault[no_fault.condition == "degraded"].any_alarm.mean()),
         # The same split restricted to normal sorties, plus the fault-free
-        # sorties left out of them because a part fails within 10 sorties.
-        **_condition_split(normal, no_fault),
+        # sorties left out of them because an incident follows within 10.
+        **_condition_split(normal, no_fault, out),
         "alarms_per_100h": float(100 * normal.any_alarm.sum() / normal.duration_h.sum()),
         "events": len(ev),
         "recall": recall,
