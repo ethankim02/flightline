@@ -219,9 +219,15 @@ def simulate_flight(
     for ev in events:
         on = t >= ev.onset_s
         if ev.kind == "prop_damage":
-            # chipped blade: lost efficiency + strong 1x-rev imbalance
+            # chipped blade: lost efficiency + strong 1x-rev imbalance. A bad
+            # chip (magnitude > 1) cracks further and the blade lets go.
             eff[on, ev.motor] *= 1 - 0.10 * ev.magnitude
             vibe_extra[on, ev.motor] += 22.0 * ev.magnitude
+            if ev.magnitude > 1.0:
+                release = ev.onset_s + rng.uniform(60, 300)
+                growing = on & (t < release)
+                vibe_extra[growing, ev.motor] += 15.0 * (t[growing] - ev.onset_s) / (release - ev.onset_s)
+                motor_dead[t >= release, ev.motor] = True
         elif ev.kind == "motor_failure":
             motor_dead[on, ev.motor] = True
         elif ev.kind == "esc_desync":
@@ -307,7 +313,9 @@ def simulate_flight(
     roll_err = np.where(any_dead, roll_err + np.cumsum(any_dead) * 2.5, roll_err)
 
     # --- GPS ----------------------------------------------------------------
-    sats = np.clip(np.round(15 + _ou(n, 1.5, 60, rng) - 9 * jam), 0, 24)
+    sats = np.clip(np.round(15 + _ou(n, 1.5, 60, rng) - 13 * jam), 0, 24)
+    # Receiver's own jamming indicator (u-blox / PX4 SensorGps.jamming_indicator, 0-255).
+    jam_ind = np.clip(35 + 170 * jam + rng.normal(0, 6, n), 0, 255)
     hdop = np.clip(0.6 + 5.5 / np.clip(sats, 3, None) + 2.5 * jam + rng.normal(0, 0.03, n), 0.5, 20)
     eph = 0.9 * hdop + rng.normal(0, 0.05, n)
     multipath = np.abs(_ou(n, 0.35, 8, rng))
@@ -332,6 +340,9 @@ def simulate_flight(
     sustained = pd.Series(ekf_reject).rolling(int(5 / DT), min_periods=int(5 / DT)).sum().to_numpy() >= int(
         5 / DT
     )
+    # A 3D fix needs at least four satellites; losing it for 5 s also ends in the failsafe.
+    no_fix = pd.Series(sats < 4).rolling(int(5 / DT), min_periods=int(5 / DT)).sum().to_numpy() >= int(5 / DT)
+    sustained |= no_fix
     if sustained.any() and (np.isnan(failure_s) or t[np.argmax(sustained)] < failure_s):
         failure_s, failure_kind = float(t[np.argmax(sustained)]), "nav_failure"
 
@@ -354,6 +365,7 @@ def simulate_flight(
             "gps_hdop": hdop,
             "gps_eph_m": eph,
             "gps_innov_ratio": innov_ratio,
+            "gps_jamming": jam_ind,
         }
     )
     for j in range(N_MOTORS):
