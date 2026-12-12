@@ -384,7 +384,7 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
         if pair.detector.nunique() < 2:
             continue
         out = {}
-        for rate in (0.005, 0.02, 0.05):
+        for rate in (0.005, 0.02, 0.05, 0.10):
 
             def diff(x, r=rate, a=a, b=b):
                 return recall_at_alarm_rate(x[x.detector == a], r) - recall_at_alarm_rate(
@@ -427,12 +427,6 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
         for comp in ("motor", "battery"):
             o = leads[(leads.policy == pol) & leads.component.str.startswith(comp)]
             agg["prognostics"][pol][f"prevented_{comp}"] = f"{int(o.prevented.astype(bool).sum())}/{len(o)}"
-        if pol not in ("condition_based", "run_to_failure"):
-            agg["prognostics"][pol]["saving_of_condition_based_per_100_ci"] = cluster_bootstrap(
-                wide,
-                lambda t, p=pol: 100 * (t[p].sum() - t.condition_based.sum()) / t.n_flights.sum(),
-                n_boot=n_boot,
-            )
     agg["prognostics_paired"] = {}
     for a, b in PAIRED_POLICIES:
         if a in wide and b in wide:

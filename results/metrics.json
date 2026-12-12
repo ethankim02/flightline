@@ -15,6 +15,12 @@
         "no_fault_alarm_rate": 0.17804878048780487,
         "healthy_alarm_rate": 0.1445578231292517,
         "degraded_alarm_rate": 0.38461538461538464,
+        "normal_healthy_alarm_rate": 0.13758146270818247,
+        "normal_worn_alarm_rate": 0.2740740740740741,
+        "pre_failure_alarm_rate": 0.25842696629213485,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 108.99415150080358,
         "events": 84,
         "recall": 0.7380952380952381,
@@ -174,6 +180,12 @@
         "no_fault_alarm_rate": 0.05170731707317073,
         "healthy_alarm_rate": 0.031746031746031744,
         "degraded_alarm_rate": 0.17482517482517482,
+        "normal_healthy_alarm_rate": 0.027516292541636494,
+        "normal_worn_alarm_rate": 0.13333333333333333,
+        "pre_failure_alarm_rate": 0.09363295880149813,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 26.88842503984582,
         "events": 84,
         "recall": 0.6190476190476191,
@@ -333,6 +345,12 @@
         "no_fault_alarm_rate": 0.08487804878048781,
         "healthy_alarm_rate": 0.012471655328798186,
         "degraded_alarm_rate": 0.5314685314685315,
+        "normal_healthy_alarm_rate": 0.012309920347574221,
+        "normal_worn_alarm_rate": 0.5111111111111111,
+        "pre_failure_alarm_rate": 0.1647940074906367,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 41.29293845404894,
         "events": 84,
         "recall": 0.7976190476190477,
@@ -492,6 +510,12 @@
         "no_fault_alarm_rate": 0.055121951219512196,
         "healthy_alarm_rate": 0.013605442176870748,
         "degraded_alarm_rate": 0.3111888111888112,
+        "normal_healthy_alarm_rate": 0.013758146270818247,
+        "normal_worn_alarm_rate": 0.2074074074074074,
+        "pre_failure_alarm_rate": 0.12359550561797752,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 22.567071015584883,
         "events": 84,
         "recall": 0.05952380952380952,
@@ -651,6 +675,12 @@
         "no_fault_alarm_rate": 0.08682926829268292,
         "healthy_alarm_rate": 0.00963718820861678,
         "degraded_alarm_rate": 0.5629370629370629,
+        "normal_healthy_alarm_rate": 0.00941346850108617,
+        "normal_worn_alarm_rate": 0.4666666666666667,
+        "pre_failure_alarm_rate": 0.19101123595505617,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 36.4914339826479,
         "events": 84,
         "recall": 0.7142857142857143,
@@ -810,6 +840,12 @@
         "no_fault_alarm_rate": 0.06829268292682927,
         "healthy_alarm_rate": 0.04308390022675737,
         "degraded_alarm_rate": 0.22377622377622378,
+        "normal_healthy_alarm_rate": 0.04344677769732078,
+        "normal_worn_alarm_rate": 0.16296296296296298,
+        "pre_failure_alarm_rate": 0.10861423220973783,
+        "normal_healthy_sorties": 1381,
+        "normal_worn_sorties": 135,
+        "pre_failure_sorties": 534,
         "alarms_per_100h": 39.37233666548852,
         "events": 84,
         "recall": 0.8690476190476191,
@@ -995,11 +1031,7 @@
         "median_lead_flights_motor": 7.0,
         "median_lead_flights_battery": 9.0,
         "prevented_motor": "12/14",
-        "prevented_battery": "10/12",
-        "saving_of_condition_based_per_100_ci": [
-          -5782.407407407408,
-          -726.8518518518518
-        ]
+        "prevented_battery": "10/12"
       },
       "fixed_motors_ir_packs": {
         "failures_total": 26,
@@ -1015,11 +1047,7 @@
         "median_lead_flights_motor": 13.0,
         "median_lead_flights_battery": 9.0,
         "prevented_motor": "10/14",
-        "prevented_battery": "10/12",
-        "saving_of_condition_based_per_100_ci": [
-          -2497.800925925926,
-          5933.333333333331
-        ]
+        "prevented_battery": "10/12"
       },
       "fixed_interval": {
         "failures_total": 26,
@@ -1035,11 +1063,7 @@
         "median_lead_flights_motor": 13.0,
         "median_lead_flights_battery": 19.5,
         "prevented_motor": "10/14",
-        "prevented_battery": "12/12",
-        "saving_of_condition_based_per_100_ci": [
-          -2564.930555555555,
-          5590.335648148148
-        ]
+        "prevented_battery": "12/12"
       },
       "run_to_failure": {
         "failures_total": 26,
@@ -1080,6 +1104,13 @@
             -0.07969907407407414,
             0.11651335159134385
           ]
+        },
+        "0.1": {
+          "difference": -0.009539473684210487,
+          "ci": [
+            -0.06956866804692884,
+            0.04411268556005399
+          ]
         }
       },
       "NBM + CUSUM - Autoencoder": {
@@ -1102,6 +1133,13 @@
           "ci": [
             -0.014174107142857202,
             0.283441742081448
+          ]
+        },
+        "0.1": {
+          "difference": 0.05807748538011692,
+          "ci": [
+            -0.04515500992063495,
+            0.20324669620960997
           ]
         }
       }

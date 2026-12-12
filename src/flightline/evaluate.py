@@ -211,13 +211,29 @@ def evaluate_detections(
     return out
 
 
+def _condition_split(normal: pd.DataFrame, no_fault: pd.DataFrame) -> dict:
+    """Alarm rates on normal sorties by part condition, and on the pre-failure rest."""
+    healthy = normal[normal.condition == "healthy"]
+    worn = normal[normal.condition == "degraded"]
+    pre = no_fault.drop(normal.index)
+    return {
+        "normal_healthy_alarm_rate": float(healthy.any_alarm.mean()) if len(healthy) else np.nan,
+        "normal_worn_alarm_rate": float(worn.any_alarm.mean()) if len(worn) else np.nan,
+        "pre_failure_alarm_rate": float(pre.any_alarm.mean()) if len(pre) else np.nan,
+        "normal_healthy_sorties": len(healthy),
+        "normal_worn_sorties": len(worn),
+        "pre_failure_sorties": len(pre),
+    }
+
+
 def summarise(out: pd.DataFrame, prevalences=(0.001, 0.005, 0.02)) -> dict:
     """Headline numbers from a per-sortie table (one seed or several pooled).
 
     `normal_alarm_rate` is measured on `normal_sorties` (see the module
     docstring). `no_fault_alarm_rate` counts every sortie without an in-flight
     event, including those flown on a part that is about to fail;
-    `healthy_alarm_rate` only those where every part is healthy.
+    `healthy_alarm_rate` only those where every part is healthy. The
+    `normal_*` rates split `normal_sorties` by the state of their parts.
     """
     no_fault = out[out.event == "none"]
     normal = normal_sorties(out)
@@ -237,6 +253,9 @@ def summarise(out: pd.DataFrame, prevalences=(0.001, 0.005, 0.02)) -> dict:
         "no_fault_alarm_rate": float(no_fault.any_alarm.mean()),
         "healthy_alarm_rate": float(no_fault[no_fault.condition == "healthy"].any_alarm.mean()),
         "degraded_alarm_rate": float(no_fault[no_fault.condition == "degraded"].any_alarm.mean()),
+        # The same split restricted to normal sorties, plus the fault-free
+        # sorties left out of them because a part fails within 10 sorties.
+        **_condition_split(normal, no_fault),
         "alarms_per_100h": float(100 * normal.any_alarm.sum() / normal.duration_h.sum()),
         "events": len(ev),
         "recall": recall,

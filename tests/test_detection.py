@@ -158,3 +158,42 @@ def test_within_flight_step_names_the_motor_that_moved():
     step = within_flight_cmd_step(df)
     assert step.iloc[:100].isna().all().all()
     assert step.iloc[450:].idxmax(axis=1).eq("cmd_diff3").all()
+
+
+def test_paired_bootstrap_resamples_both_detectors_together():
+    from flightline.evaluate import cluster_bootstrap
+
+    rng = np.random.default_rng(1)
+    rows = []
+    for af in range(12):
+        base = rng.uniform(0, 1)  # an airframe that is easy or hard for both
+        rows += [
+            {"seed": 1, "airframe_id": af, "detector": "a", "x": base + 0.1},
+            {"seed": 1, "airframe_id": af, "detector": "b", "x": base},
+        ]
+    t = pd.DataFrame(rows)
+
+    def diff(x):
+        return x[x.detector == "a"].x.mean() - x[x.detector == "b"].x.mean()
+
+    lo, hi = cluster_bootstrap(t, diff, n_boot=200)
+    # Both rows of an airframe are drawn together, so the shared part cancels.
+    assert abs(lo - 0.1) < 1e-9 and abs(hi - 0.1) < 1e-9
+
+
+def test_condition_split_partitions_the_fault_free_sorties():
+    from flightline.evaluate import _condition_split, normal_sorties
+
+    t = pd.DataFrame(
+        {
+            "event": ["none"] * 6 + ["prop_damage"],
+            "condition": ["healthy", "healthy", "degraded", "degraded", "healthy", "degraded", "event"],
+            "ops_normal": [True, True, True, False, False, True, False],
+            "any_alarm": [False, True, True, True, False, False, True],
+        }
+    )
+    s = _condition_split(normal_sorties(t), t[t.event == "none"])
+    assert s["normal_healthy_sorties"] + s["normal_worn_sorties"] == len(normal_sorties(t)) == 4
+    assert s["pre_failure_sorties"] == 2
+    assert s["normal_healthy_alarm_rate"] == 0.5 and s["normal_worn_alarm_rate"] == 0.5
+    assert s["pre_failure_alarm_rate"] == 0.5
