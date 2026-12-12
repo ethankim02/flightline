@@ -100,11 +100,10 @@ def operating_curves():
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     for name in ORDER:
         m = c[c.detector == name].groupby("fa_rate").recall.mean()
-        ls = "--" if name.startswith("Default") else "-"
         # rescaling one shared level doesn't change the ranking, so the two
-        # default-limit rows have the same curve
+        # fixed-limit rows have the same curve
         label = "Fixed limits" if name.startswith("Fixed") else name
-        ax.step(m.index * 100, m * 100, where="post", lw=2, ls=ls, color=COLOR[name], label=label)
+        ax.step(m.index * 100, m * 100, where="post", lw=2, color=COLOR[name], label=label)
     ax.axvline(2, color=INK2, lw=1, ls="--")
     ax.text(2.3, 30, "2 % budget", color=INK2, fontsize=9)
     ax.set_xlim(0, 20)

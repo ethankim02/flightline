@@ -1,6 +1,6 @@
 # Ablations
 
-Three development fleets, one piece removed at a time. Run with `python scripts/ablations.py`. Back to the [README](../README.md).
+Three development fleets, one piece removed at a time. Run with `python scripts/ablations.py`. Back to the [README](../README.md). The worn-part column here counts every fault-free sortie on a worn part, including the 10 before a failure; the README's holdout tables count only normal sorties.
 
 <!-- table:ablation-detection -->
 | Variant (development fleets 7, 11, 23) | Caught | Normal sorties with an alarm | Caught at 2 % alarms | Worn-part sorties with an alarm |

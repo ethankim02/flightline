@@ -22,8 +22,9 @@ Sudden (only detectable in flight, the anomaly-detection problem):
     drift, GPS jamming (a deep one loses the fix), ESC desync.
 
 The rates are enriched so that a fleet of 30 airframes sees enough of each
-fault to measure: about 5 % of sorties have an in-flight event, against well
-under 0.1 % in a real delivery fleet.
+fault to measure: 5.8 % of sorties are drawn with an in-flight event (about
+4 % start before the sortie lands), against well under 0.1 % in a real
+delivery fleet.
 """
 
 from __future__ import annotations

@@ -68,7 +68,7 @@ def detection_table(det: dict) -> str:
         rows.append(
             f"| {name} | {pct(d['recall'])} {ci(d['recall_ci'])} | "
             f"{pct(d['normal_alarm_rate'], 1)} {ci(d['normal_alarm_rate_ci'], 1)} | "
-            f"{pct(d['healthy_alarm_rate'], 1)} | {pct(d['degraded_alarm_rate'])} | "
+            f"{pct(d['normal_healthy_alarm_rate'], 1)} | {pct(d['normal_worn_alarm_rate'])} | "
             f"{d['median_delay_s']:.0f} s | {motor} |"
         )
     return "\n".join(rows)
@@ -327,10 +327,23 @@ def numbers() -> dict[str, str]:
     eol = nbm["end_of_life"]["motor_failure"]
     n["sim.nbm_eol_motor"] = f"{eol['warned']} of {eol['n']}"
     n["sim.nbm_eol_late"] = str(eol["alarmed_too_late"])
-    n["sim.nbm_healthy"] = pct(nbm["healthy_alarm_rate"], 1)
-    n["sim.tuned_healthy"] = pct(hold["detection"]["Tuned limits"]["healthy_alarm_rate"], 1)
-    n["sim.nbm_worn"] = pct(nbm["degraded_alarm_rate"])
-    n["sim.tuned_worn"] = pct(hold["detection"]["Tuned limits"]["degraded_alarm_rate"])
+    tuned = hold["detection"]["Tuned limits"]
+    for key, d in (("nbm", nbm), ("tuned", tuned)):
+        n[f"sim.{key}_healthy"] = pct(d["normal_healthy_alarm_rate"], 1)
+        n[f"sim.{key}_worn"] = pct(d["normal_worn_alarm_rate"])
+        n[f"sim.{key}_pre"] = pct(d["pre_failure_alarm_rate"])
+    n["sim.worn_sorties"] = str(nbm["normal_worn_sorties"])
+    n["sim.all_events_share"] = pct(nbm["events"] / test_sorties(load("results/metrics.json")["per_seed"]), 1)
+    four = ["Fixed limits, rescaled", "Tuned limits", "Autoencoder", "NBM + CUSUM"]
+    rates = {name: hold["detection"][name]["per_seed_normal_alarm_rate"] for name in four}
+    worst = max(range(len(hold["seeds"])), key=lambda i: sum(r[i] for r in rates.values()))
+    n["sim.worst_fleet"] = str(hold["seeds"][worst])
+    lo, hi = min(r[worst] for r in rates.values()), max(r[worst] for r in rates.values())
+    n["sim.worst_fleet_range"] = f"{100 * lo:.0f} to {100 * hi:.0f} %"
+    others = [x for i, x in enumerate(rates["NBM + CUSUM"]) if i != worst]
+    n["sim.nbm_over_budget_without_worst"] = f"{sum(x > 0.02 for x in others)} of {len(others)}"
+    n["sim.tuned_recall_cal"] = pct(tuned["recall"])
+    n["sim.tuned_eq5"] = pct(tuned["recall_at_alarm_rate"]["0.05"]["recall"])
     n["sim.nbm_motor_events"] = str(sum(nbm["by_event"][ev]["n"] for ev in ("prop_damage", "esc_desync")))
     over = [x > 0.02 for x in nbm["per_seed_normal_alarm_rate"]]
     n["sim.nbm_over_budget"] = f"{sum(over)} of {len(over)}"
@@ -346,7 +359,7 @@ def numbers() -> dict[str, str]:
         return f"[{100 * c[0]:+.0f}, {100 * c[1]:+.0f}]"
 
     for key, other in (("tuned", "Tuned limits"), ("ae", "Autoencoder")):
-        for tag, rate in (("eq2", "0.02"), ("eq05", "0.005"), ("eq5", "0.05")):
+        for tag, rate in (("eq2", "0.02"), ("eq05", "0.005"), ("eq5", "0.05"), ("eq10", "0.1")):
             for src, agg in (("", hold), ("_dev", dev)):
                 pr_ = agg["detection_paired"][f"NBM + CUSUM - {other}"][rate]
                 n[f"sim.pair_{key}_{tag}{src}"] = f"{pts(pr_['difference'])} {pts_ci(pr_['ci'])}"
