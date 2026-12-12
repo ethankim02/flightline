@@ -335,6 +335,14 @@ def strict_json(obj) -> str:
     return json.dumps(clean(obj), indent=2, default=_json, allow_nan=False)
 
 
+PAIRED_DETECTORS = [("NBM + CUSUM", "Tuned limits"), ("NBM + CUSUM", "Autoencoder")]
+PAIRED_POLICIES = [
+    ("model_motors_ir_packs", "fixed_motors_ir_packs"),
+    ("model_motors_ir_packs", "fixed_interval"),
+    ("model_motors_ir_packs", "run_to_failure"),
+]
+
+
 def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
     """Pool every seed's test airframes and report 95 % intervals from resampling airframes."""
     det = pd.concat([r["_per_flight"] for r in results], ignore_index=True)
@@ -367,6 +375,27 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
                 "per_seed": [recall_at_alarm_rate(g, rate) for _, g in t.groupby("seed")],
             }
         agg["detection"][name] = s
+
+    # Paired comparison: the same resampled airframes score both detectors, so
+    # the shared fleet-to-fleet variation cancels out of the difference.
+    agg["detection_paired"] = {}
+    for a, b in PAIRED_DETECTORS:
+        pair = det[det.detector.isin([a, b])]
+        if pair.detector.nunique() < 2:
+            continue
+        out = {}
+        for rate in (0.005, 0.02, 0.05):
+
+            def diff(x, r=rate, a=a, b=b):
+                return recall_at_alarm_rate(x[x.detector == a], r) - recall_at_alarm_rate(
+                    x[x.detector == b], r
+                )
+
+            out[str(rate)] = {
+                "difference": diff(pair),
+                "ci": cluster_bootstrap(pair, diff, n_boot=n_boot // 4),
+            }
+        agg["detection_paired"][f"{a} - {b}"] = out
 
     cost = pd.concat([r["_per_airframe_cost"] for r in results], ignore_index=True)
     wide = cost.pivot_table(index=["seed", "airframe_id"], columns="policy", values="cost").reset_index()
@@ -404,6 +433,17 @@ def aggregate(results: list[dict], n_boot: int = 2000) -> dict:
                 lambda t, p=pol: 100 * (t[p].sum() - t.condition_based.sum()) / t.n_flights.sum(),
                 n_boot=n_boot,
             )
+    agg["prognostics_paired"] = {}
+    for a, b in PAIRED_POLICIES:
+        if a in wide and b in wide:
+            agg["prognostics_paired"][f"{a} - {b}"] = {
+                "difference_per_100": float(100 * (wide[a].sum() - wide[b].sum()) / wide.n_flights.sum()),
+                "ci": cluster_bootstrap(
+                    wide,
+                    lambda t, a=a, b=b: 100 * (t[a].sum() - t[b].sum()) / t.n_flights.sum(),
+                    n_boot=n_boot,
+                ),
+            }
     leads = leads[leads.policy == "condition_based"]
 
     # Do the two layers miss the same end-of-life failures?
