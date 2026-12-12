@@ -3,7 +3,8 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
-data/
+/data/
 artifacts/
 *.ulg
 .DS_Store
+!tests/data/*.ulg

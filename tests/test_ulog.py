@@ -114,3 +114,21 @@ def test_attitude_error_from_setpoint_quaternion():
     )
     df = topics_to_frame(topics)
     assert df.roll_err_deg.abs().max() < 1e-6
+
+
+def test_real_px4_log_maps_every_topic_it_has():
+    """A real CubeOrange log: every channel whose topic is in the log comes through."""
+    from pathlib import Path
+
+    from flightline.io.ulog import load_ulog
+
+    path = Path(__file__).parent / "data" / "px4_cubeorange_ground.ulg"
+    df = load_ulog(str(path), airframe_id="cubeorange")
+    have = df.notna().any()
+    for col in ["battery_v", "battery_a", "gps_sats", "gps_hdop", "gps_jamming", "gps_innov_ratio"]:
+        assert have[col], col
+    assert have[[f"motor{j}_cmd" for j in range(1, 5)]].all()
+    assert have[["roll_err_deg", "pitch_err_deg", "groundspeed_mps", "climb_mps"]].all()
+    # This log has no esc_status topic, so ESC temperatures are missing rather than made up.
+    assert not have[[f"esc{j}_temp_c" for j in range(1, 5)]].any()
+    assert 22 < df.battery_v.median() < 26  # a 6S pack, sitting on the ground

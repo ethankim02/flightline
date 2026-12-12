@@ -17,7 +17,8 @@ PX4 topics used:
     vehicle_imu_status      accel_vibration_metric (preferred vibration channel)
     sensor_combined         accelerometer_m_s2[0..2] -> vibration, when the
                             log has no vehicle_imu_status
-    vehicle_gps_position    satellites_used, hdop, eph (sensor_gps as fallback)
+    vehicle_gps_position    satellites_used, hdop, eph, jamming_indicator
+                            (sensor_gps as fallback)
     estimator_status        pos_test_ratio (EKF2 horizontal position test ratio)
     estimator_innovation_test_ratios  gps_hpos[0..1], used when estimator_status
                             has no pos_test_ratio (newer firmware)
@@ -52,6 +53,7 @@ TOPIC_MAP = {
     "gps_sats": ("vehicle_gps_position", "satellites_used", None),
     "gps_hdop": ("vehicle_gps_position", "hdop", None),
     "gps_eph_m": ("vehicle_gps_position", "eph", None),
+    "gps_jamming": ("vehicle_gps_position", "jamming_indicator", None),
     "gps_innov_ratio": ("estimator_status", "pos_test_ratio", None),
     **{f"motor{j + 1}_cmd": ("actuator_outputs", f"output[{j}]", "output") for j in range(4)},
     **{f"esc{j + 1}_temp_c": ("esc_status", f"esc[{j}].esc_temperature", None) for j in range(4)},
