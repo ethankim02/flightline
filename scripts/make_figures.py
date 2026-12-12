@@ -110,7 +110,7 @@ def operating_curves():
     ax.set_xlim(0, 20)
     ax.set_ylim(0, 102)
     ax.set_xlabel("Normal sorties with at least one alarm (%)")
-    ax.set_ylabel("In-flight faults caught before the aircraft is lost (%)")
+    ax.set_ylabel("In-flight faults caught in time (%)")
     ax.set_title(f"Detection at equal alarm rates, unseen airframes (mean of {len(seeds())} fleets)")
     ax.legend(loc="lower right")
     fig.savefig(OUT / "operating_curves.png")

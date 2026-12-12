@@ -276,11 +276,14 @@ class NBMCusumDetector(Detector):
     def explain(self, df: pd.DataFrame) -> pd.Series:
         """The part behind each row's score.
 
-        Vibration and attitude error say that something in the propulsion is
-        wrong but not which motor; with real flight-to-flight spread in the
-        motor split they usually cross first. When they lead, the motor is the
-        one whose command or ESC-temperature channel stands out most at that
-        moment, the way the real-flight check names a cut propeller.
+        The component of the highest-scoring channel, except that a motor is
+        named in place of "propulsion". Vibration and attitude error say that
+        something in the propulsion is wrong but not which motor, and they
+        usually cross first. The motor is the one whose command ratio has
+        stepped up most within the same flight (`within_flight_cmd_step`),
+        which cancels the sortie's own motor split; rows without a full step
+        (the first minute of a flight) fall back to the motor channel that
+        scores highest against the airframe's baseline.
         """
         scores = self.channel_scores(df)
         comp = {c.target: c.component for c in self.channels}
