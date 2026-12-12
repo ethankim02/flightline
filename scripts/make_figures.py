@@ -19,7 +19,10 @@ from flightline.evaluate import INFLIGHT_EVENTS
 from flightline.prognostics import (
     CostModel,
     best_fixed_interval,
+    best_ir_level,
     score_fixed_interval,
+    score_fixed_motors_ir_packs,
+    score_model_motors_ir_packs,
     score_policy,
     score_run_to_failure,
 )
@@ -236,6 +239,7 @@ def motor_health():
     s = dashboard_run()
     st = pd.read_csv(s / "maintenance_status.csv")
     out = pd.read_csv(s / "prognostics_outcomes.csv")
+    out = out[out.policy == "condition_based"]
     m = out[out.component.str.startswith("motor") & out.prevented].sort_values("lead_flights")
     flights = pd.read_parquet(s / "flights.parquet")
 
@@ -292,7 +296,13 @@ def motor_health():
 def cost_sensitivity(metrics: dict):
     """Cost per 100 sorties as the price of an unplanned failure changes (all seeds pooled)."""
     prices = [2_000, 5_000, 10_000, 15_000, 25_000, 50_000]
-    names = ["Condition-based (this project)", "Best fixed intervals", "Run to failure"]
+    names = [
+        "Health indicators, charger reading for packs",
+        "Health indicators for both",
+        "Motors by age, charger reading for packs",
+        "Motors by age, packs by cycles",
+        "Run to failure",
+    ]
     totals = {n: np.zeros(len(prices)) for n in names}
     n_flights = 0
     for res in metrics["per_seed"]:
@@ -305,25 +315,36 @@ def cost_sensitivity(metrics: dict):
         for i, p in enumerate(prices):
             cm = CostModel(unplanned_failure=p)
             intervals = best_fixed_interval(train, cm)
+            ir = best_ir_level(train, cm)
             runs = [
+                score_model_motors_ir_packs(st, test, cm, ir),
                 score_policy(st, test, cm),
+                score_fixed_motors_ir_packs(test, cm, intervals[0], ir),
                 score_fixed_interval(test, cm, *intervals),
                 score_run_to_failure(test, cm),
             ]
             for n, r in zip(names, runs):
                 totals[n][i] += r["per_airframe"].cost.sum()
-    colors = [COLOR["NBM + CUSUM"], COLOR["Tuned limits"], "#8c8c8c"]
-    fig, ax = plt.subplots(figsize=(6.8, 4.0))
-    for (name, tot), c in zip(totals.items(), colors):
+    colors = [COLOR["NBM + CUSUM"], "#9cc3f0", COLOR["Tuned limits"], "#f7b48c", "#8c8c8c"]
+    styles = ["-", "--", "-", "--", "-"]
+    fig, ax = plt.subplots(figsize=(6.8, 4.2))
+    for (name, tot), c, ls in zip(totals.items(), colors, styles):
         ax.plot(
-            np.array(prices) / 1000, 100 * tot / n_flights / 1000, marker="o", ms=5, lw=2, color=c, label=name
+            np.array(prices) / 1000,
+            100 * tot / n_flights / 1000,
+            marker="o",
+            ms=4,
+            lw=2,
+            ls=ls,
+            color=c,
+            label=name,
         )
     ax.axvline(15, color=INK2, lw=1, ls="--")
     ax.text(15.5, ax.get_ylim()[1] * 0.62, "default assumption", color=INK2, fontsize=8, va="top")
     ax.set_xlabel("Cost of one unplanned in-flight failure ($k)")
     ax.set_ylabel("Maintenance cost per 100 sorties ($k)")
-    ax.set_title("Maintenance cost vs. the price of a failure (alert level tuned at $15k)")
-    ax.legend(loc="upper left")
+    ax.set_title("Maintenance cost vs. the price of a failure (alert levels tuned at $15k)")
+    ax.legend(loc="upper left", fontsize=8)
     fig.savefig(OUT / "cost_sensitivity.png")
     plt.close(fig)
 

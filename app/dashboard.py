@@ -2,7 +2,7 @@
 
     streamlit run app/dashboard.py
 
-Reads the outputs of `python -m flightline.pipeline` (artifacts/seed_1001/) or,
+Reads the outputs of `python -m flightline.pipeline` (artifacts/seed_2001/) or,
 if those are missing, the small bundled sample in demo/.
 """
 
@@ -17,8 +17,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
+from flightline.prognostics import CostModel, score_policy
+
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = [ROOT / "artifacts" / "seed_1001", ROOT / "demo"]
+CANDIDATES = [ROOT / "artifacts" / "seed_2001", ROOT / "demo"]
 COMPONENT_LABEL = {**{f"motor{j}": f"Motor {j}" for j in range(1, 5)}, "battery": "Battery pack"}
 CHANNEL_COMPONENT = {
     **{f"cmd_diff{j}": f"Motor {j}" for j in range(1, 5)},
@@ -31,6 +33,7 @@ CHANNEL_COMPONENT = {
     "gps_innov_ratio": "GPS / navigation",
     "gps_hdop": "GPS / navigation",
     "gps_sats": "GPS / navigation",
+    "gps_jamming": "GPS / navigation",
 }
 STATUS_ORDER = {"ground": 0, "schedule": 1, "ok": 2}
 STATUS_LABEL = {"ground": "GROUND", "schedule": "SCHEDULE", "ok": "OK"}
@@ -144,10 +147,15 @@ with tab_fleet:
 
 # --------------------------------------------------------------------------------
 with tab_orders:
-    flagged = status[status.status != "ok"].sort_values(["airframe_id", "component", "flight_idx"])
-    # one work order per run of consecutive flags on the same part
-    flagged["gap"] = flagged.groupby(["airframe_id", "component"]).flight_idx.diff().fillna(99) > 2
-    orders = flagged[flagged.gap].copy()
+    # One work order per part removal, counted the same way as in the README:
+    # after a removal, later flags on the same part are not new work orders.
+    removals = score_policy(
+        status, flights[flights.airframe_id.isin(status.airframe_id.unique())], CostModel()
+    )["removals"]
+    orders = status.merge(
+        removals[["airframe_id", "component", "flight_idx", "true"]],
+        on=["airframe_id", "component", "flight_idx"],
+    )
     orders["Priority"] = orders.status.map(
         {"ground": "P1 · ground before next sortie", "schedule": "P2 · within 3 sorties"}
     )
@@ -162,23 +170,7 @@ with tab_orders:
     )
     cols = ["airframe_id", "flight_id", "Part", "Priority", "Action", "Evidence"]
     if show_truth:
-        fl = flights.set_index("flight_id")
-        orders["Was a real defect?"] = orders.apply(
-            lambda r: (
-                "yes"
-                if (
-                    (r.component == "battery" and fl.loc[r.flight_id, "battery_severity"] > 0)
-                    or (
-                        r.component != "battery"
-                        and fl.loc[r.flight_id, "motor_wear"] > 0
-                        and pd.notna(fl.loc[r.flight_id, "worn_motor"])
-                        and f"motor{int(fl.loc[r.flight_id, 'worn_motor']) + 1}" == r.component
-                    )
-                )
-                else "no"
-            ),
-            axis=1,
-        )
+        orders["Was a real defect?"] = np.where(orders["true"], "yes", "no")
         cols.append("Was a real defect?")
     st.write(f"{len(orders)} work orders raised across {orders.airframe_id.nunique()} airframes.")
     st.dataframe(
@@ -283,6 +275,10 @@ with tab_models:
             "each level on the test airframes until 2 % of normal sorties alarm, to compare ranking. "
             "A fault counts only if the alarm comes before the aircraft is lost."
         )
+    st.caption(
+        f"The curves below are one fleet ({data_dir.name.replace('seed_', 'seed ')}); "
+        "the table above pools every fleet."
+    )
     fig = go.Figure()
     for name, grp in curves.groupby("detector"):
         fig.add_trace(go.Scatter(x=grp.fa_rate, y=grp.recall, mode="lines", line_shape="hv", name=name))

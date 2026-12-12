@@ -99,7 +99,10 @@ DASHBOARD_COLS = [
 
 
 DEV_SEEDS = [7, 11, 23, 42, 101, 2024]
-HOLDOUT_SEEDS = [1001, 1002, 1003, 1004, 1005, 1006]
+# Fleets 1001-1006 were the holdout for the first version of the simulator.
+# The simulator changed after they had been seen, so they count as development
+# data now and a fresh set is held out.
+HOLDOUT_SEEDS = [2001, 2002, 2003, 2004, 2005, 2006]
 
 
 def make_detectors(seed: int):
