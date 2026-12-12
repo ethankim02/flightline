@@ -1,10 +1,10 @@
 """The README's result tables, generated from the results files.
 
     python scripts/report_tables.py            # print every table
-    python scripts/report_tables.py --write    # rewrite the tables inside README.md
-    python scripts/report_tables.py --check    # exit 1 if README.md is out of date
+    python scripts/report_tables.py --write    # rewrite the tables in README.md and docs/
+    python scripts/report_tables.py --check    # exit 1 if any of them is out of date
 
-Each table sits in README.md between `<!-- table:NAME -->` and `<!-- /table -->`,
+Each table sits in README.md (or a page under docs/) between `<!-- table:NAME -->` and `<!-- /table -->`,
 and each number quoted in the prose between `<!--n:KEY-->` and `<!--/n-->`.
 The test suite runs --check, so neither can drift from the numbers in results/.
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
+DOCS = [README, ROOT / "docs" / "how-it-works.md", ROOT / "docs" / "ablations.md"]
 MAIN = [
     "Fixed limits, as set",
     "Fixed limits, rescaled",
@@ -55,8 +56,9 @@ def load(name: str) -> dict:
 
 def detection_table(det: dict) -> str:
     rows = [
-        "| Detector | Faults caught | Normal sorties with an alarm | Median time to alarm | Right motor named |",
-        "|---|---|---|---|---|",
+        "| Detector | Faults caught | Normal sorties with an alarm | Alarm rate, all parts healthy | "
+        "Alarm rate, a part worn | Median time to alarm | Right motor named |",
+        "|---|---|---|---|---|---|---|",
     ]
     for name in MAIN:
         d = det[name]
@@ -66,6 +68,7 @@ def detection_table(det: dict) -> str:
         rows.append(
             f"| {name} | {pct(d['recall'])} {ci(d['recall_ci'])} | "
             f"{pct(d['normal_alarm_rate'], 1)} {ci(d['normal_alarm_rate_ci'], 1)} | "
+            f"{pct(d['healthy_alarm_rate'], 1)} | {pct(d['degraded_alarm_rate'])} | "
             f"{d['median_delay_s']:.0f} s | {motor} |"
         )
     return "\n".join(rows)
@@ -104,13 +107,17 @@ def dev_vs_holdout_table(dev: dict, hold: dict) -> str:
     return "\n".join(rows)
 
 
-def by_event_table(det: dict) -> str:
+def test_sorties(per_seed: list[dict], flights_per_airframe: int = 40) -> int:
+    return sum(len(r["split"]["test"]) for r in per_seed) * flights_per_airframe
+
+
+def by_event_table(det: dict, n_test: int) -> str:
     events = ["prop_damage", "esc_desync", "gps_spoof", "gps_jam"]
     names = ["Fixed limits, as set", "Tuned limits", "Autoencoder", "NBM + CUSUM"]
     head = ["Fixed limits", "Tuned limits", "Autoencoder", "NBM + CUSUM"]
     rows = [
-        "| In-flight fault | Sorties (ended in a loss) | " + " | ".join(head) + " |",
-        "|---|---|" + "---|" * len(names),
+        "| In-flight fault | Test sorties (share) | Fault ended the flight | " + " | ".join(head) + " |",
+        "|---|---|---|" + "---|" * len(names),
     ]
     for ev in events:
         e = det[names[0]]["by_event"].get(ev, {})
@@ -122,7 +129,7 @@ def by_event_table(det: dict) -> str:
                 cell += f", {b['median_delay_s']:.0f} s"
             cells.append(cell)
         rows.append(
-            f"| {ev.replace('_', ' ')} | {e.get('n', 0)} ({e.get('n_failed', 0)}) | "
+            f"| {ev.replace('_', ' ')} | {e.get('n', 0)} ({pct(e.get('n', 0) / n_test, 1)}) | {e.get('n_failed', 0)} | "
             + " | ".join(cells)
             + " |"
         )
@@ -242,13 +249,14 @@ def real_cut_table(r: dict) -> str:
 
 
 def tables() -> dict[str, str]:
-    hold = load("results/metrics.json")["aggregate"]
+    metrics = load("results/metrics.json")
+    hold = metrics["aggregate"]
     dev = load("results/dev/metrics.json")["aggregate"]
     out = {
         "detection": detection_table(hold["detection"]),
         "equal-rate": equal_rate_table(hold["detection"]),
         "dev-vs-holdout": dev_vs_holdout_table(dev["detection"], hold["detection"]),
-        "by-event": by_event_table(hold["detection"]),
+        "by-event": by_event_table(hold["detection"], test_sorties(metrics["per_seed"])),
         "end-of-life": end_of_life_table(hold["detection"]),
         "precision": precision_table(hold["detection"]),
         "maintenance": maintenance_table(hold["prognostics"]),
@@ -319,6 +327,33 @@ def numbers() -> dict[str, str]:
     eol = nbm["end_of_life"]["motor_failure"]
     n["sim.nbm_eol_motor"] = f"{eol['warned']} of {eol['n']}"
     n["sim.nbm_eol_late"] = str(eol["alarmed_too_late"])
+    n["sim.nbm_healthy"] = pct(nbm["healthy_alarm_rate"], 1)
+    n["sim.tuned_healthy"] = pct(hold["detection"]["Tuned limits"]["healthy_alarm_rate"], 1)
+    n["sim.nbm_worn"] = pct(nbm["degraded_alarm_rate"])
+    n["sim.tuned_worn"] = pct(hold["detection"]["Tuned limits"]["degraded_alarm_rate"])
+    n["sim.nbm_motor_events"] = str(sum(nbm["by_event"][ev]["n"] for ev in ("prop_damage", "esc_desync")))
+    over = [x > 0.02 for x in nbm["per_seed_normal_alarm_rate"]]
+    n["sim.nbm_over_budget"] = f"{sum(over)} of {len(over)}"
+    over_dev = [x > 0.02 for x in dev["detection"]["NBM + CUSUM"]["per_seed_normal_alarm_rate"]]
+    n["sim.nbm_over_budget_dev"] = f"{sum(over_dev)} of {len(over_dev)}"
+    n["sim.normal_per_fleet"] = str(round(nbm["normal_sorties"] / len(nbm["per_seed_normal_alarm_rate"])))
+    n["sim.test_sorties"] = f"{test_sorties(load('results/metrics.json')['per_seed']):,}"
+
+    def pts(x):
+        return f"{100 * x:+.0f} points"
+
+    def pts_ci(c):
+        return f"[{100 * c[0]:+.0f}, {100 * c[1]:+.0f}]"
+
+    for key, other in (("tuned", "Tuned limits"), ("ae", "Autoencoder")):
+        for tag, rate in (("eq2", "0.02"), ("eq05", "0.005"), ("eq5", "0.05")):
+            for src, agg in (("", hold), ("_dev", dev)):
+                pr_ = agg["detection_paired"][f"NBM + CUSUM - {other}"][rate]
+                n[f"sim.pair_{key}_{tag}{src}"] = f"{pts(pr_['difference'])} {pts_ci(pr_['ci'])}"
+    for key, other in (("age", "fixed_motors_ir_packs"), ("rtf", "run_to_failure")):
+        c = hold["prognostics_paired"][f"model_motors_ir_packs - {other}"]
+        lo, hi = c["ci"]
+        n[f"sim.cost_saving_{key}"] = f"{k(-c['difference_per_100'])} [{-hi / 1000:.1f}, {-lo / 1000:.1f}]"
     pr = hold["prognostics"]
     best, age, rtf = pr["model_motors_ir_packs"], pr["fixed_motors_ir_packs"], pr["run_to_failure"]
     n["sim.cost_best"] = k(best["cost_per_100_flights"])
@@ -385,15 +420,19 @@ def main(argv=None):
         for key, v in quoted.items():
             print(f"{key}: {v}")
         return 0
-    old = README.read_text()
-    new = render(old, tabs, quoted)
-    if args.write:
-        README.write_text(new)
-        return 0
-    if new != old:
-        print("README.md tables differ from results/; run scripts/report_tables.py --write", file=sys.stderr)
-        return 1
-    return 0
+    stale = []
+    for path in DOCS:
+        if not path.exists():
+            continue
+        old = path.read_text()
+        new = render(old, tabs, quoted)
+        if args.write:
+            path.write_text(new)
+        elif new != old:
+            stale.append(path.relative_to(ROOT))
+    for path in stale:
+        print(f"{path} differs from results/; run scripts/report_tables.py --write", file=sys.stderr)
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":
