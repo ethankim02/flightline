@@ -1,22 +1,24 @@
-"""Baseline 0: fixed limits, the way an autopilot's own failsafes work.
+"""Baseline 0: fixed limits, the way an autopilot's own checks work.
 
-Each rule has a limit in physical units, taken from PX4 / ArduPilot defaults
-or common practice. The score is the worst ratio of value to limit across
-rules, so score >= 1 means at least one limit is broken.
+Each rule has a limit in physical units. Only some come from autopilot
+parameters; the rest are the kind of number a field team writes down (the
+source of each is next to it below), so the rows are called "fixed limits"
+rather than "autopilot defaults". The score is the worst ratio of value to
+limit across rules, so score >= 1 means at least one limit is broken.
 
 Three variants:
-  * "Default limits, as shipped": the defaults, alarm when any ratio passes 1.
-    No calibration at all, so it is the only row whose alarm rate is not set
-    by the 2 % budget.
-  * "Default limits, rescaled": the same ratios, but with one shared alarm
-    level chosen on the calibration airframes like every other detector. The
-    level usually lands between 1.0 and 1.35, so this is no longer what the
-    autopilot ships.
+  * "Fixed limits, as set": alarm when any ratio passes 1. No calibration at
+    all, so it is the only row whose alarm rate is not set by the 2 % budget.
+  * "Fixed limits, rescaled": the same ratios, but with one shared alarm level
+    chosen on the calibration airframes like every other detector.
   * "Tuned limits": each rule is first divided by its own reference, the
     median over normal calibration sorties of that rule's per-flight peak, so
     every rule sits on the same footing; then the shared level is chosen as
     above. This is what a careful ops team would do with a spreadsheet and a
-    month of logs, and it is the fair rule-based baseline.
+    month of logs, and it is the fair rule-based baseline. A tuned level is
+    never allowed past a hard gate: the GPS rule always fires once the EKF's
+    test ratio reaches 1.0, because past that point the EKF is already
+    rejecting GPS and a warning is too late to be useful.
 
 The reference quantile was picked on the development seeds only. 0.5 and 0.9
 gave the same recall there; 0.99 was clearly worse, and so was splitting the
@@ -32,18 +34,25 @@ import pandas as pd
 from ..sim.vehicle import DT
 from .base import Detector
 
-# (column, limit, direction) ; direction +1 means "too high is bad"
+# (column, limit, direction); direction +1 means "too high is bad"
 DEFAULT_LIMITS = [
-    ("vibe_x", 30.0, +1),  # m/s^2, ArduPilot VIBE "bad" level
+    # ArduPilot's vibration guidance: below 30 m/s^2 is "normally acceptable".
+    ("vibe_x", 30.0, +1),
     ("vibe_y", 30.0, +1),
     ("vibe_z", 30.0, +1),
+    # PX4 EKF2_REQ_HDOP: a pre-arm requirement, used here as an in-flight limit.
     ("gps_hdop", 2.5, +1),
-    ("gps_innov_ratio", 0.8, +1),  # EKF test ratio warning level (reject at 1.0)
-    ("att_err_deg", 8.0, +1),
-    ("cmd_max", 0.95, +1),  # motor saturation
-    ("esc_max_c", 85.0, +1),
-    ("cell_v", 3.40, -1),  # V per cell under load
+    # EKF2 rejects GPS at a test ratio of 1.0; 0.8 is my margin.
+    ("gps_innov_ratio", 0.8, +1),
+    # Field-practice numbers, not autopilot parameters:
+    ("att_err_deg", 8.0, +1),  # about twice the tracking error on a gusty day
+    ("cmd_max", 0.95, +1),  # a motor near full output has no control margin left
+    ("esc_max_c", 85.0, +1),  # below the usual 100-110 C ESC thermal cut-back
+    ("cell_v", 3.40, -1),  # V per cell under load, a common low-voltage warning
 ]
+
+# Raw values at which a rule must fire whatever the tuning says.
+HARD_GATES = {"gps_innov_ratio": 1.0}
 
 
 class ThresholdDetector(Detector):
@@ -63,12 +72,13 @@ class ThresholdDetector(Detector):
         self.ref_quantile = ref_quantile
         self.persist_s = persist_s
         self.scale_ = pd.Series(1.0, index=[c for c, _, _ in self.limits])
+        self.level_ = None  # the shared alarm level, once chosen (tuned variant)
 
     @property
     def name(self) -> str:
         if self.tuned:
             return "Tuned limits"
-        return "Default limits, as shipped" if self.as_shipped else "Default limits, rescaled"
+        return "Fixed limits, as set" if self.as_shipped else "Fixed limits, rescaled"
 
     def fit(self, df: pd.DataFrame) -> ThresholdDetector:
         return self
@@ -112,11 +122,25 @@ class ThresholdDetector(Detector):
             r[col] = x[col] / lim if sign > 0 else lim / x[col].clip(lower=1e-3)
         return r / self.scale_ if scaled else r
 
+    def set_level(self, level: float) -> ThresholdDetector:
+        """Tell a tuned detector its alarm level, so the hard gates can be enforced."""
+        self.level_ = level
+        return self
+
+    def _gated(self, df: pd.DataFrame) -> pd.DataFrame:
+        r = self.ratios(df)
+        if self.tuned and self.level_ is not None:
+            x = self._channels(df)
+            for col, gate in HARD_GATES.items():
+                if col in r:
+                    r[col] = np.maximum(r[col], x[col] / gate * self.level_)
+        return r
+
     def score(self, df: pd.DataFrame) -> np.ndarray:
-        return self.ratios(df).max(axis=1).to_numpy()
+        return self._gated(df).max(axis=1).to_numpy()
 
     def explain(self, df: pd.DataFrame) -> pd.Series:
-        return self.ratios(df).idxmax(axis=1).map(_rule_component)
+        return self._gated(df).idxmax(axis=1).map(_rule_component)
 
 
 def _rule_component(rule: str) -> str:

@@ -74,9 +74,9 @@ class IsolationForestDetector(_CentredWindows, Detector):
 class AutoencoderDetector(_CentredWindows, Detector):
     """Dense autoencoder on window features; score = reconstruction error.
 
-    Same idea as the convolutional autoencoder used for machine-sound anomaly
-    detection (MIMII): learn to reconstruct normal operation, flag what it
-    cannot reconstruct. scikit-learn keeps the dependency footprint small.
+    Learn to reconstruct normal operation through a narrow middle layer, flag
+    what it cannot reconstruct. Trained until the held-out loss stops
+    improving. scikit-learn keeps the dependency footprint small.
     """
 
     name = "Autoencoder"
@@ -95,8 +95,9 @@ class AutoencoderDetector(_CentredWindows, Detector):
             activation="relu",
             alpha=1e-4,
             learning_rate_init=1e-3,
-            max_iter=60,
+            max_iter=400,
             early_stopping=True,
+            n_iter_no_change=10,
             random_state=seed,
         )
         self.scaler = StandardScaler()

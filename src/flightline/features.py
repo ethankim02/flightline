@@ -102,6 +102,7 @@ WINDOW_CHANNELS = [
     "gps_hdop",
     "gps_sats",
     "gps_innov_ratio",
+    "gps_jamming",
     "cmd_mean",
     *[f"cmd_diff{j}" for j in MOTORS],
     *[f"esc_diff{j}" for j in MOTORS],

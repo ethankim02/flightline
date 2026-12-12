@@ -8,9 +8,11 @@ part is healthy no matter how hard the vehicle is working. A fault shows up as
 a persistent shift in one residual, and *which* residual shifts tells you
 which component to inspect (isolation, the "I" in FDIR).
 
-Residuals are turned into alarms with a one-sided CUSUM per channel, which is
-the optimal sequential test for a mean shift and accumulates small persistent
-evidence that a fixed threshold never sees. CUSUM is slow on a large sudden
+Residuals are turned into alarms with a one-sided CUSUM per channel. CUSUM is
+the optimal test for a mean shift in independent noise; these residuals are
+autocorrelated, so here it is simply a good accumulator of small persistent
+evidence that a fixed threshold never sees, with its alarm level set on data
+rather than from theory. CUSUM is slow on a large sudden
 jump (it has to climb from zero), so each channel also gets a Shewhart-style
 check on a short EWMA of the residual. That is the classic combined
 CUSUM-Shewhart scheme: CUSUM for small drifts, Shewhart for big steps.
@@ -61,6 +63,7 @@ def default_channels() -> list[Channel]:
     ch.append(Channel("gps_innov_ratio", gps_ctx, +1, "gps"))
     ch.append(Channel("gps_hdop", ("gps_sats", "t_in_flight_s"), +1, "gps"))
     ch.append(Channel("gps_sats", ("t_in_flight_s",), -1, "gps"))
+    ch.append(Channel("gps_jamming", ("t_in_flight_s",), +1, "gps"))
     return ch
 
 
@@ -122,13 +125,13 @@ class NBMCusumDetector(Detector):
         k: float = 0.5,
         shewhart_alpha: float | None = 0.3,
         baseline_flights: int = 5,
-        baseline: str = "phase",
+        baseline: str = "flight",
         baseline_method: str = "trend",
         ref_quantile: float = 0.99,
         use_model: bool = True,
         seed: int = 0,
     ):
-        """`baseline`: "phase" (default), "flight" or "none". `baseline_method`:
+        """`baseline`: "flight" (default), "phase" or "none". `baseline_method`:
         "trend" (default) projects the airframe's last few flights one step ahead
         with a Theil-Sen line, so slow wear is absorbed into the expected value
         instead of piling up in the CUSUM; "median" holds it flat. `shewhart_alpha=None`
@@ -195,7 +198,7 @@ class NBMCusumDetector(Detector):
             self.shewhart_ref_ = shw.groupby(fid).max().quantile(self.ref_quantile).clip(lower=1.0)
         return self
 
-    def _raw_residuals(self, df: pd.DataFrame) -> pd.DataFrame:
+    def raw_residuals(self, df: pd.DataFrame) -> pd.DataFrame:
         r = {}
         for ch in self.channels:
             if self.use_model:
@@ -214,12 +217,13 @@ class NBMCusumDetector(Detector):
         tracked separately by the prognostics module. Only earlier flights are
         used, and a logged repair starts the baseline over.
 
-        The baseline is kept per flight phase: an off-centre CG loads one motor
-        harder in the climb than in the hover, and the ESCs are still warming up
-        during the climb, so one number per flight leaves a phase-shaped
-        residual that the CUSUM would slowly add up.
+        By default there is one baseline per channel across the whole flight.
+        A baseline per flight phase sounds better (an off-centre CG loads one
+        motor harder in the climb than in the hover), but each phase then
+        rests on a few minutes of data and the noisier baseline cost more false
+        alarms on the development fleets than the phase shape did.
         """
-        raw = self._raw_residuals(df) if raw is None else raw
+        raw = self.raw_residuals(df) if raw is None else raw
         if self.baseline == "none":
             return pd.DataFrame(0.0, index=df.index, columns=raw.columns)
         base = recent_baseline(
@@ -228,18 +232,10 @@ class NBMCusumDetector(Detector):
         return base.fillna(0.0)
 
     def _centred_residuals(self, df: pd.DataFrame) -> pd.DataFrame:
-        raw = self._raw_residuals(df)
+        raw = self.raw_residuals(df)
         return raw - self.flight_baselines(df, raw)
 
     # -- scoring -----------------------------------------------------------------
-    def residuals(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Standardised residuals, sign-adjusted so that positive = worse."""
-        res = self._centred_residuals(df) / self.scale_
-        for ch in self.channels:
-            if ch.sign < 0:
-                res[ch.target] = -res[ch.target]
-        return res
-
     def _cusums(self, df: pd.DataFrame, res: pd.DataFrame) -> pd.DataFrame:
         fid = df.flight_id.to_numpy()
         out = {}

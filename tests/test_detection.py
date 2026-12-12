@@ -135,7 +135,7 @@ def test_recall_at_alarm_rate_is_an_achievable_step():
 def test_as_shipped_limits_skip_calibration(small_features):
     feat, _ = small_features
     det = ThresholdDetector(as_shipped=True)
-    assert det.name == "Default limits, as shipped"
+    assert det.name == "Fixed limits, as set"
     det.calibrate(feat, set(feat.flight_id), budget=0.02)
     assert (det.scale_ == 1.0).all()
     tuned = ThresholdDetector(tuned=True).calibrate(feat, set(feat.flight_id), budget=0.02)

@@ -4,11 +4,15 @@ Conventions used for every number in the README:
 
 * Split by airframe. Train airframes fit the models (early sorties only), calib
   airframes set each detector's alarm threshold, test airframes are scored.
-* "Normal" sorties are the ones an operator would call normal from their own
-  records: no incident logged, and not in the ten sorties before a logged hard
-  failure on that airframe (a post-incident review would quarantine those).
-  Thresholds are set on normal calib sorties. Simulator labels (`condition`,
-  `event`) are used only to score.
+* Thresholds are set on calibration sorties an operator would call normal
+  from their own records: no incident logged, and not among the ten sorties
+  before any logged incident on that airframe (a post-incident review would
+  quarantine those), after an analyst has replayed the ten highest-scoring of
+  them (`review_top_sorties`). Unlogged faults can still be in that set.
+* False alarm rates are scored on test sorties that are normal by the same
+  operator rule *and* have no in-flight event in the simulator's record
+  (`normal_sorties`). `no_fault_alarm_rate` adds the sorties flown on a part
+  that is about to fail. Simulator labels are used only to score.
 * A detection counts only if the alarm comes after the event starts and before
   the aircraft is lost (`failure_s`). An alarm after the failure is reported
   separately and is not a detection.
@@ -17,8 +21,10 @@ Conventions used for every number in the README:
   moment is the end of that, not the start. They belong to prognostics. Here
   they get their own line: did any alarm fire in the failure sortie before
   the failure?
-* False alarms are counted on every sortie with no in-flight event, including
-  sorties flown on a slowly degrading part, because that is what ops sees.
+* An alarm before the event starts is not a detection. It is reported as
+  `alarm_before_onset_rate`, the share of event sorties where that happened.
+* An end-of-life failure counts as warned only if the alarm came at least
+  `MIN_WARNING_S` before the failure; a second's notice changes nothing.
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ EVENT_COMPONENT = {
 }
 INFLIGHT_EVENTS = ["prop_damage", "esc_desync", "gps_spoof", "gps_jam"]
 END_OF_LIFE = ["motor_failure", "battery_brownout"]
+MIN_WARNING_S = 10.0
 
 
 @dataclass
@@ -101,6 +108,26 @@ def calibrate_threshold(pscore: np.ndarray, flight_ids: pd.Series, normal_ids, t
     per_flight = pd.Series(pscore, index=flight_ids.index).groupby(flight_ids.to_numpy()).max()
     per_flight = per_flight[per_flight.index.isin(set(normal_ids))].fillna(-np.inf)
     return float(np.quantile(per_flight, 1 - target_fa, method="higher"))
+
+
+def review_top_sorties(
+    pscore: np.ndarray, flight_ids: pd.Series, normal_ids, flights: pd.DataFrame, k: int
+) -> pd.Series:
+    """Normal ids after an analyst replays the `k` highest-scoring "normal" sorties.
+
+    The calibration set is what ops can call normal from its own records, so
+    it holds faults nobody logged (a nicked prop, a GPS spoof that did no
+    harm). Those are exactly the sorties that set the alarm level. Replaying
+    the top few, the way a reliability engineer would before signing off a
+    threshold, finds them; the sorties found to carry an in-flight event are
+    dropped. Quiet part wear is not something a replay shows, so it stays.
+    """
+    normal = set(normal_ids)
+    per_flight = pd.Series(pscore, index=flight_ids.index).groupby(flight_ids.to_numpy()).max()
+    top = per_flight[per_flight.index.isin(normal)].sort_values(ascending=False).head(k).index
+    events = set(flights.loc[flights.event != "none", "flight_id"])
+    found = {f for f in top if f in events}
+    return pd.Series([f for f in normal_ids if f not in found], dtype=object)
 
 
 def _motor_of(component) -> float:
@@ -184,14 +211,13 @@ def evaluate_detections(
     return out
 
 
-def summarise(out: pd.DataFrame, prevalences=(0.005, 0.02)) -> dict:
+def summarise(out: pd.DataFrame, prevalences=(0.001, 0.005, 0.02)) -> dict:
     """Headline numbers from a per-sortie table (one seed or several pooled).
 
-    Alarm rates are measured on normal sorties: no in-flight event and no part
-    within the lookback of failing (`ops_normal`), the same definition the
-    thresholds are calibrated on. `no_fault_alarm_rate` also counts sorties
-    flown on a part that is about to fail; `healthy_alarm_rate` counts only
-    those where every part is healthy.
+    `normal_alarm_rate` is measured on `normal_sorties` (see the module
+    docstring). `no_fault_alarm_rate` counts every sortie without an in-flight
+    event, including those flown on a part that is about to fail;
+    `healthy_alarm_rate` only those where every part is healthy.
     """
     no_fault = out[out.event == "none"]
     normal = normal_sorties(out)
@@ -221,17 +247,26 @@ def summarise(out: pd.DataFrame, prevalences=(0.005, 0.02)) -> dict:
         "median_lead_s": float(ev_fail.lead_s.median()) if ev_fail.detected.any() else np.nan,
         "subsystem_accuracy": float(np.mean(iso_ok)) if len(iso) else np.nan,
         "motor_accuracy": float((mot.motor_pred == mot.event_motor).mean()) if len(mot) else np.nan,
-        "end_of_life_failures": len(eol),
-        "end_of_life_warned": float(eol.detected.mean()) if len(eol) else np.nan,
-        "end_of_life_median_lead_s": float(eol.lead_s.median()) if eol.detected.any() else np.nan,
+        "motor_isolation_n": len(mot),
+        "alarm_before_onset_rate": float(ev.alarm_before_onset.mean()) if len(ev) else np.nan,
+        "end_of_life": {},
         "precision_at_prevalence": {str(p): precision_at(recall, fa, p) for p in prevalences},
         "by_event": {},
     }
     for name, grp in ev.groupby("event"):
         res["by_event"][name] = {
             "n": len(grp),
+            "n_failed": int(grp.failure_s.notna().sum()),
             "recall": float(grp.detected.mean()),
             "median_delay_s": float(grp.delay_s.median()) if grp.detected.any() else np.nan,
+        }
+    for name, grp in eol.groupby("event"):
+        warned = grp.detected & (grp.lead_s >= MIN_WARNING_S)
+        res["end_of_life"][name] = {
+            "n": len(grp),
+            "warned": int(warned.sum()),
+            "alarmed_too_late": int((grp.detected & ~warned).sum()),
+            "median_lead_s": float(grp.lead_s[warned].median()) if warned.any() else np.nan,
         }
     return res
 
