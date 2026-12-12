@@ -6,452 +6,582 @@
   ],
   "detection": {
     "NBM + CUSUM (full)": {
-      "recall": 0.7708333333333334,
+      "recall": 0.925,
       "recall_ci": [
-        0.6595623791102514,
-        0.8868448637316562
+        0.8461538461538461,
+        1.0
       ],
-      "normal_alarm_rate": 0.016795865633074936,
+      "normal_alarm_rate": 0.027285129604365622,
       "normal_alarm_rate_ci": [
-        0.007452494836812567,
-        0.02846433733646477
+        0.01404357839547447,
+        0.04277880864021315
       ],
-      "recall_at_2pct": 0.8064963359081005,
-      "degraded_alarm_rate": 0.28703703703703703,
-      "median_delay_s": 36.22616280262628,
+      "recall_at_2pct": 0.9277777777777777,
+      "degraded_alarm_rate": 0.10810810810810811,
+      "median_delay_s": 4.933032434418976,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 121.45683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 153.93659701178103
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.6666666666666666,
-          "median_delay_s": 53.59247316322592
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.41470596135764
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.8,
-          "median_delay_s": 40.17388749544833
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 38.054853230303365
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 1.8819067469851234
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 2.2745154963624827
         }
       }
     },
     "no LightGBM (constant expected value)": {
-      "recall": 0.7291666666666666,
+      "recall": 0.925,
       "recall_ci": [
-        0.6296031746031746,
-        0.8372093023255814
+        0.8461538461538461,
+        1.0
       ],
-      "normal_alarm_rate": 0.03488372093023256,
+      "normal_alarm_rate": 0.036834924965893585,
       "normal_alarm_rate_ci": [
-        0.01895392675138404,
-        0.05563480741797432
+        0.02486167652095247,
+        0.05111402359108781
       ],
-      "recall_at_2pct": 0.7544068132303426,
-      "degraded_alarm_rate": 0.5,
-      "median_delay_s": 37.74382522225652,
+      "recall_at_2pct": 0.9277777777777777,
+      "degraded_alarm_rate": 0.1891891891891892,
+      "median_delay_s": 7.781967341618497,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 24.67464448713804
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 15.436597011781032
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.5555555555555556,
-          "median_delay_s": 12.588653634971422
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 6.91470596135764
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.75,
-          "median_delay_s": 42.93262508762575
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 32.23170906867006
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 2.1121159402973575
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 2.321836704726209
         }
       }
     },
     "no airframe baseline": {
-      "recall": 0.8125,
+      "recall": 0.825,
       "recall_ci": [
-        0.7111111111111111,
-        0.9318560606060605
+        0.6764338235294118,
+        0.9473684210526315
       ],
-      "normal_alarm_rate": 0.03875968992248062,
+      "normal_alarm_rate": 0.09140518417462483,
       "normal_alarm_rate_ci": [
-        0.012381384919240271,
-        0.07270640296348424
+        0.041460841789789156,
+        0.1450941816179507
       ],
-      "recall_at_2pct": 0.8609625668449198,
-      "degraded_alarm_rate": 0.75,
-      "median_delay_s": 37.68226498101387,
+      "recall_at_2pct": 0.7666666666666666,
+      "degraded_alarm_rate": 0.5743243243243243,
+      "median_delay_s": 19.54021626440033,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 121.45683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 31.436597011781032
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.7777777777777778,
-          "median_delay_s": 76.95878352382556
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.433032434418976
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.8,
-          "median_delay_s": 39.94264061555711
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 25.13330678970729
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8666666666666667,
-          "median_delay_s": 2.2548743510519387
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.6153846153846154,
+          "median_delay_s": 3.2220293474318
         }
       }
     },
-    "one baseline per flight, not per phase": {
-      "recall": 0.7708333333333334,
+    "one baseline per flight phase": {
+      "recall": 0.925,
       "recall_ci": [
-        0.6595623791102514,
-        0.8868448637316562
+        0.8461538461538461,
+        1.0
       ],
-      "normal_alarm_rate": 0.012919896640826873,
+      "normal_alarm_rate": 0.03137789904502047,
       "normal_alarm_rate_ci": [
-        0.005056253925848182,
-        0.022849826287799385
+        0.01815772634669402,
+        0.0462390540522137
       ],
-      "recall_at_2pct": 0.8239255298078828,
-      "degraded_alarm_rate": 0.14814814814814814,
-      "median_delay_s": 38.22616280262628,
+      "recall_at_2pct": 0.9277777777777777,
+      "degraded_alarm_rate": 0.14864864864864866,
+      "median_delay_s": 5.160281350376067,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 121.45683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 153.93659701178103
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.6666666666666666,
-          "median_delay_s": 58.09247316322592
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.91470596135764
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.8,
-          "median_delay_s": 40.265310132361975
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 40.65964734944163
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 2.1121159402973575
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 2.321836704726209
         }
       }
     },
     "flat baseline (median, no trend)": {
-      "recall": 0.8125,
+      "recall": 0.925,
       "recall_ci": [
-        0.7076470588235294,
-        0.9189459459459459
+        0.8181354359925789,
+        1.0
       ],
-      "normal_alarm_rate": 0.00904392764857881,
+      "normal_alarm_rate": 0.054570259208731244,
       "normal_alarm_rate_ci": [
-        0.0,
-        0.024146766209851424
+        0.03718493939785806,
+        0.07668044608250622
       ],
-      "recall_at_2pct": 0.8805704099821746,
-      "degraded_alarm_rate": 0.7314814814814815,
-      "median_delay_s": 36.22616280262628,
+      "recall_at_2pct": 0.85,
+      "degraded_alarm_rate": 0.43243243243243246,
+      "median_delay_s": 19.54021626440033,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 111.95683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 153.93659701178103
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.7777777777777778,
-          "median_delay_s": 66.27766248138227
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.433032434418976
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.85,
-          "median_delay_s": 40.249779813798455
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 30.731709068670057
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 2.2133222174248175
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 2.5408081768831323
         }
       }
     },
     "no Shewhart (CUSUM only)": {
-      "recall": 0.7291666666666666,
+      "recall": 0.9,
       "recall_ci": [
-        0.5918367346938775,
-        0.875
+        0.8,
+        0.9777898550724637
       ],
-      "normal_alarm_rate": 0.016795865633074936,
+      "normal_alarm_rate": 0.027285129604365622,
       "normal_alarm_rate_ci": [
-        0.007452494836812567,
-        0.02846433733646477
+        0.01404357839547447,
+        0.04277880864021315
       ],
-      "recall_at_2pct": 0.7672806496335909,
-      "degraded_alarm_rate": 0.17592592592592593,
-      "median_delay_s": 46.43262508762575,
+      "recall_at_2pct": 0.9055555555555556,
+      "degraded_alarm_rate": 0.10135135135135136,
+      "median_delay_s": 43.92324920601858,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.25,
-          "median_delay_s": 83.17464448713804
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.0,
+          "median_delay_s": null
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.6666666666666666,
-          "median_delay_s": 54.09247316322592
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.660281350376067
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.8,
-          "median_delay_s": 45.63786965476631
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 38.23170906867006
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 51.907966411264724
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 80.70353446080789
         }
       }
     },
     "Isolation Forest, no centring": {
-      "recall": 0.0625,
+      "recall": 0.025,
       "recall_ci": [
         0.0,
-        0.16279069767441862
+        0.09090909090909091
       ],
-      "normal_alarm_rate": 0.05555555555555555,
+      "normal_alarm_rate": 0.020463847203274217,
       "normal_alarm_rate_ci": [
-        0.028065390749601276,
-        0.0862801634415234
+        0.005322609577558075,
+        0.04005014612725186
       ],
-      "recall_at_2pct": 0.05436720142602495,
-      "degraded_alarm_rate": 0.6388888888888888,
-      "median_delay_s": 112.10344791800708,
+      "recall_at_2pct": 0.044444444444444446,
+      "degraded_alarm_rate": 0.31756756756756754,
+      "median_delay_s": 38.43659701178103,
       "by_event": {
         "esc_desync": {
-          "n": 4,
+          "n": 2,
+          "n_failed": 0,
           "recall": 0.5,
-          "median_delay_s": 115.53014146921096
+          "median_delay_s": 38.43659701178103
         },
         "gps_jam": {
-          "n": 9,
+          "n": 8,
+          "n_failed": 4,
           "recall": 0.0,
-          "median_delay_s": NaN
+          "median_delay_s": null
         },
         "gps_spoof": {
-          "n": 20,
+          "n": 17,
+          "n_failed": 17,
           "recall": 0.0,
-          "median_delay_s": NaN
+          "median_delay_s": null
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.06666666666666667,
-          "median_delay_s": 24.779030207051818
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.0,
+          "median_delay_s": null
         }
       }
     },
     "Autoencoder, centred": {
-      "recall": 0.4791666666666667,
+      "recall": 0.65,
       "recall_ci": [
-        0.358974358974359,
-        0.5952380952380952
+        0.5249702380952381,
+        0.75
       ],
-      "normal_alarm_rate": 0.007751937984496124,
+      "normal_alarm_rate": 0.010914051841746248,
       "normal_alarm_rate_ci": [
-        0.0012297870231449569,
-        0.016754896117838366
+        0.0013788411916490734,
+        0.023110278532405885
       ],
-      "recall_at_2pct": 0.6869677163794812,
-      "degraded_alarm_rate": 0.5555555555555556,
-      "median_delay_s": 5.381610850817992,
+      "recall_at_2pct": 0.7606837606837606,
+      "degraded_alarm_rate": 0.27702702702702703,
+      "median_delay_s": 10.125244834879169,
       "by_event": {
         "esc_desync": {
-          "n": 4,
+          "n": 2,
+          "n_failed": 0,
           "recall": 1.0,
-          "median_delay_s": 7.389046202572558
+          "median_delay_s": 9.163234425174522
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.4444444444444444,
-          "median_delay_s": 24.16928660342475
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.75,
+          "median_delay_s": 10.73835666650794
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.1,
-          "median_delay_s": 88.79505997596746
+          "n": 17,
+          "n_failed": 17,
+          "recall": 0.4117647058823529,
+          "median_delay_s": 57.054853230303365
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8666666666666667,
-          "median_delay_s": 2.7548743510519387
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.8461538461538461,
+          "median_delay_s": 3.9005874706227814
         }
       }
     },
     "tuned limits (as in the main table)": {
-      "recall": 0.7083333333333334,
+      "recall": 0.825,
       "recall_ci": [
-        0.5961538461538461,
-        0.8387646627565982
+        0.6944444444444444,
+        0.9318181818181818
       ],
-      "normal_alarm_rate": 0.0,
+      "normal_alarm_rate": 0.023192360163710776,
       "normal_alarm_rate_ci": [
-        0.0,
-        0.0
+        0.004265051230866326,
+        0.0482972580246235
       ],
-      "recall_at_2pct": 0.9153297682709448,
-      "degraded_alarm_rate": 0.3333333333333333,
-      "median_delay_s": 45.84127232975192,
+      "recall_at_2pct": 0.9222222222222222,
+      "degraded_alarm_rate": 0.3918918918918919,
+      "median_delay_s": 21.054853230303365,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 120.95683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.0,
+          "median_delay_s": null
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.4444444444444444,
-          "median_delay_s": 43.22601646581439
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.75,
+          "median_delay_s": 25.262081098502904
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.75,
-          "median_delay_s": 53.19635124856438
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 45.13456717052803
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8,
-          "median_delay_s": 1.6527919470642018
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.7692307692307693,
+          "median_delay_s": 1.7790783967555512
         }
       }
     },
     "tuned limits, budget split evenly across rules": {
-      "recall": 0.7708333333333334,
+      "recall": 0.8,
       "recall_ci": [
-        0.6457986111111111,
-        0.9117966751918158
+        0.6521739130434783,
+        0.930272198731501
       ],
-      "normal_alarm_rate": 0.01808785529715762,
+      "normal_alarm_rate": 0.0286493860845839,
       "normal_alarm_rate_ci": [
-        0.007765454875589306,
-        0.03038184256853047
+        0.009387848832123175,
+        0.05095703886650202
       ],
-      "recall_at_2pct": 0.7936224995048523,
-      "degraded_alarm_rate": 0.5648148148148148,
-      "median_delay_s": 21.932625087625752,
+      "recall_at_2pct": 0.8166666666666668,
+      "degraded_alarm_rate": 0.2972972972972973,
+      "median_delay_s": 18.727341318576293,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 120.95683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 87.93659701178103
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.4444444444444444,
-          "median_delay_s": 25.73804118725218
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.75,
+          "median_delay_s": 5.10148313973059
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.85,
-          "median_delay_s": 25.135501417315766
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 30.3234565017718
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8666666666666667,
-          "median_delay_s": 1.7548743510519387
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.6153846153846154,
+          "median_delay_s": 1.9259865066028965
         }
       }
     },
     "tuned limits + NBM, max of the two": {
-      "recall": 0.7916666666666666,
+      "recall": 0.9,
       "recall_ci": [
-        0.6923076923076923,
-        0.9074074074074074
+        0.8,
+        0.9777898550724637
       ],
-      "normal_alarm_rate": 0.00904392764857881,
+      "normal_alarm_rate": 0.03137789904502047,
       "normal_alarm_rate_ci": [
-        0.002468681917211329,
-        0.01747311827956989
+        0.01076583830032686,
+        0.05857157800358637
       ],
-      "recall_at_2pct": 0.8782927312339077,
-      "degraded_alarm_rate": 0.37037037037037035,
-      "median_delay_s": 37.8474035091472,
+      "recall_at_2pct": 0.9499999999999998,
+      "degraded_alarm_rate": 0.36486486486486486,
+      "median_delay_s": 11.179459275772473,
       "by_event": {
         "esc_desync": {
-          "n": 4,
-          "recall": 0.75,
-          "median_delay_s": 141.45683502041484
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.0,
+          "median_delay_s": null
         },
         "gps_jam": {
-          "n": 9,
-          "recall": 0.6666666666666666,
-          "median_delay_s": 58.34247316322592
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.91470596135764
         },
         "gps_spoof": {
-          "n": 20,
-          "recall": 0.8,
-          "median_delay_s": 45.44508816431724
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 44.73170906867006
         },
         "prop_damage": {
-          "n": 15,
-          "recall": 0.8666666666666667,
-          "median_delay_s": 1.6829079869082761
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.9230769230769231,
+          "median_delay_s": 1.9259865066028965
+        }
+      }
+    },
+    "NBM + CUSUM, no replay review before calibration": {
+      "recall": 0.9,
+      "recall_ci": [
+        0.7998979591836736,
+        1.0
+      ],
+      "normal_alarm_rate": 0.010914051841746248,
+      "normal_alarm_rate_ci": [
+        0.002596900522158254,
+        0.022944605431632858
+      ],
+      "recall_at_2pct": 0.9277777777777777,
+      "degraded_alarm_rate": 0.05405405405405406,
+      "median_delay_s": 21.61503282218346,
+      "by_event": {
+        "esc_desync": {
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.5,
+          "median_delay_s": 153.93659701178103
+        },
+        "gps_jam": {
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.875,
+          "median_delay_s": 4.781967341618497
+        },
+        "gps_spoof": {
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 45.23170906867006
+        },
+        "prop_damage": {
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.8461538461538461,
+          "median_delay_s": 3.492673152280588
+        }
+      }
+    },
+    "tuned limits, no replay review before calibration": {
+      "recall": 0.825,
+      "recall_ci": [
+        0.6944444444444444,
+        0.9318181818181818
+      ],
+      "normal_alarm_rate": 0.010914051841746248,
+      "normal_alarm_rate_ci": [
+        0.0,
+        0.0251408961062719
+      ],
+      "recall_at_2pct": 0.9222222222222222,
+      "degraded_alarm_rate": 0.3108108108108108,
+      "median_delay_s": 33.86388084662974,
+      "by_event": {
+        "esc_desync": {
+          "n": 2,
+          "n_failed": 0,
+          "recall": 0.0,
+          "median_delay_s": null
+        },
+        "gps_jam": {
+          "n": 8,
+          "n_failed": 4,
+          "recall": 0.75,
+          "median_delay_s": 29.07292409412412
+        },
+        "gps_spoof": {
+          "n": 17,
+          "n_failed": 17,
+          "recall": 1.0,
+          "median_delay_s": 57.23170906867006
+        },
+        "prop_damage": {
+          "n": 13,
+          "n_failed": 3,
+          "recall": 0.7692307692307693,
+          "median_delay_s": 1.9259865066028965
         }
       }
     }
   },
   "prognostics": {
     "full policy": {
-      "prevented": 13,
+      "prevented": 10,
       "failures": 15,
-      "false_removals": 1,
-      "cost_per_100_flights": 3476.8518518518517,
+      "removals": 24,
+      "useless_removals": 10,
+      "cost_per_100_flights": 8291.666666666666,
       "cost_per_100_flights_ci": [
-        615.7407407407408,
-        7597.3379629629635
+        2733.9120370370374,
+        15361.805555555555
       ]
     },
     "one level per motor position": {
-      "prevented": 13,
+      "prevented": 10,
       "failures": 15,
-      "false_removals": 1,
-      "cost_per_100_flights": 3476.8518518518517,
+      "removals": 28,
+      "useless_removals": 15,
+      "cost_per_100_flights": 8458.333333333334,
       "cost_per_100_flights_ci": [
-        615.7407407407408,
-        7597.3379629629635
+        2773.0324074074074,
+        15533.449074074073
       ]
     },
     "no trend (level crossing only)": {
-      "prevented": 13,
+      "prevented": 10,
       "failures": 15,
-      "false_removals": 3,
-      "cost_per_100_flights": 3606.4814814814813,
+      "removals": 18,
+      "useless_removals": 5,
+      "cost_per_100_flights": 7925.925925925926,
       "cost_per_100_flights_ci": [
-        680.5555555555555,
-        7814.930555555556
+        2323.0324074074074,
+        15023.49537037037
       ]
     },
     "no cost tuning (99.5th pct level)": {
-      "prevented": 13,
+      "prevented": 11,
       "failures": 15,
-      "false_removals": 63,
-      "cost_per_100_flights": 6777.777777777777,
+      "removals": 35,
+      "useless_removals": 17,
+      "cost_per_100_flights": 7523.148148148148,
       "cost_per_100_flights_ci": [
-        3467.5925925925926,
-        11366.550925925925
+        3314.814814814815,
+        13107.060185185184
       ]
     }
   }
