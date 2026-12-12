@@ -217,7 +217,8 @@ def _condition_split(normal: pd.DataFrame, no_fault: pd.DataFrame, out: pd.DataF
     The rest are the sorties `normal_flights` sets aside because a logged
     incident follows within ten sorties on the same airframe. They are split
     by what follows: a part wearing out (motor failure, pack brownout), or
-    another incident (a fault that ended a flight).
+    another incident (a fault that ended a flight). A sortie that comes
+    before both is counted with the part failures.
     """
     healthy = normal[normal.condition == "healthy"]
     worn = normal[normal.condition == "degraded"]

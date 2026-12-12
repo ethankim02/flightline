@@ -40,7 +40,7 @@ Motor health is the drift of the command and ESC-temperature ratios since the mo
 
 - Split by airframe (15 train, 6 calibration, 9 test per fleet), never by sortie. Intervals are bootstrap intervals over airframes.
 - A fault counts as caught only if an alarm fires between onset and the moment it ends the flight. An end-of-life failure counts as warned only with at least 10 s of lead.
-- A **normal sortie** has no fault of any kind and isn't among the 10 sorties before a logged incident on its airframe: a part wearing out, or a fault that ended a flight. An operator's post-incident review would set those aside too.
+- A **normal sortie** has no fault of any kind and isn't among the 10 sorties before a logged incident on its airframe: a part failing (a motor failure or a pack brownout), or a fault that ended a flight. An operator's post-incident review would set those aside too.
 - Settings were chosen on six development fleets (seeds 7, 11, 23, 42, 101, 2024). An earlier holdout (1001 to 1006) was retired when the simulator changed, because I had already seen it.
 - The current holdout (2001 to 2006) has been scored twice. The first run, with an older rule for naming the motor, named it in 2 of 28 propeller and ESC faults. I then changed that rule on development fleet 7 and reran the holdout. Detection, delays and costs are the same in both runs; the motor-naming figure is not a clean holdout number.
 - Detection and cost differences between two methods are paired: the same resampled airframes score both, so fleet-to-fleet variation cancels.
