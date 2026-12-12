@@ -4,9 +4,9 @@
     python scripts/report_tables.py --write    # rewrite the tables inside README.md
     python scripts/report_tables.py --check    # exit 1 if README.md is out of date
 
-Each table sits in README.md between `<!-- table:NAME -->` and `<!-- /table -->`.
-The test suite runs --check, so a table in the README cannot drift from the
-numbers in results/.
+Each table sits in README.md between `<!-- table:NAME -->` and `<!-- /table -->`,
+and each number quoted in the prose between `<!--n:KEY-->` and `<!--/n-->`.
+The test suite runs --check, so neither can drift from the numbers in results/.
 """
 
 from __future__ import annotations
@@ -206,6 +206,41 @@ def policy_ablation_table(abl: dict) -> str:
     return "\n".join(rows)
 
 
+FAMILY_NAMES = {
+    "cut": "Propeller cut shorter",
+    "added_mass": "Mass taped next to a motor",
+    "string_mass": "Mass hung on a 63 cm string",
+    "tape": "Tape stuck on a blade",
+}
+
+
+def real_table(r: dict) -> str:
+    rows = [
+        f"| Condition (CrazyPAD, real flights) | Flights | Alarmed at {r['z_alarm']:g} spreads | "
+        "Separation from normal flights (AUC) |",
+        "|---|---|---|---|",
+        f"| Normal propellers | {r['normal_flights']} | {r['normal_alarms']} | |",
+    ]
+    for key, label in FAMILY_NAMES.items():
+        f = r["by_family"][key]
+        rows.append(f"| {label} | {f['flights']} | {f['alarms']} | {f['auc_vs_normal']:.2f} |")
+    return "\n".join(rows)
+
+
+def real_cut_table(r: dict) -> str:
+    """Single cut propeller on motor 3: alarms by millimetres removed, per airframe."""
+    by = [x for x in r["cut_by_size"] if x["motors"] == "3"]
+    sizes = sorted({x["cut_mm"] for x in by})
+    rows = [
+        "| mm removed from motor 3's propeller | " + " | ".join(f"{s:g}" for s in sizes) + " |",
+        "|---|" + "---|" * len(sizes),
+    ]
+    for af in sorted({x["airframe"] for x in by}):
+        cell = {x["cut_mm"]: f"{x['alarms']}/{x['flights']}" for x in by if x["airframe"] == af}
+        rows.append(f"| {af} | " + " | ".join(cell.get(s, "") for s in sizes) + " |")
+    return "\n".join(rows)
+
+
 def tables() -> dict[str, str]:
     hold = load("results/metrics.json")["aggregate"]
     dev = load("results/dev/metrics.json")["aggregate"]
@@ -218,6 +253,9 @@ def tables() -> dict[str, str]:
         "precision": precision_table(hold["detection"]),
         "maintenance": maintenance_table(hold["prognostics"]),
     }
+    real = load("results/real/crazypad.json")
+    out["real"] = real_table(real)
+    out["real-cuts"] = real_cut_table(real)
     abl_path = ROOT / "results/ablations.json"
     if abl_path.exists():
         abl = json.loads(abl_path.read_text())
@@ -226,17 +264,56 @@ def tables() -> dict[str, str]:
     return out
 
 
+def numbers() -> dict[str, str]:
+    """Every number the README prose quotes, keyed by the name used in the README."""
+    real = load("results/real/crazypad.json")
+    n: dict[str, str] = {}
+    n["real.flights"] = str(real["flights"])
+    n["real.normal"] = str(real["normal_flights"])
+    n["real.normal_alarms"] = str(real["normal_alarms"])
+    n["real.normal_zmax"] = f"{real['normal_z_max_max']:.1f}"
+    cut = real["by_family"]["cut"]
+    n["real.cut_flights"] = str(cut["flights"])
+    n["real.cut_alarms"] = str(cut["alarms"])
+    n["real.cut_auc"] = f"{cut['auc_vs_normal']:.2f}"
+    n["real.named"] = f"{real['cut_alarms_named_right']} of {real['cut_alarmed']}"
+    for af, d in real["m3_dose"].items():
+        n[f"real.rho_{af}"] = f"{d['spearman_rho']:.2f}"
+        n[f"real.slope_{af}"] = f"{100 * d['slope_per_mm']:.1f} %"
+    for af, mm in real["smallest_cut_always_caught_mm"].items():
+        n[f"real.smallest_{af}"] = "none" if mm is None else f"{mm:g} mm"
+    for col, auc in real["contrast_auc_cut_vs_normal"].items():
+        n[f"real.auc_{col}"] = f"{auc:.2f}"
+    two = real["two_sided"]
+    n["real.two_sided_normal_alarms"] = str(two["normal_alarms"])
+    n["real.two_sided_cut_alarms"] = str(two["by_family"]["cut"]["alarms"])
+    pair = [x for x in real["cut_by_size"] if x["motors"] == "12"]
+    n["real.pair_flights"] = str(sum(x["flights"] for x in pair))
+    n["real.pair_alarms"] = str(sum(x["alarms"] for x in pair))
+    n["real.pair_alarms_two_sided"] = str(sum(x["alarms_two_sided"] for x in pair))
+    sd = real["normal_within_airframe_sd"]
+    n["real.sd_range"] = f"{100 * min(sd.values()):.1f} to {100 * max(sd.values()):.1f} %"
+    return n
+
+
 BLOCK = re.compile(r"(<!-- table:([\w-]+) -->\n)(.*?)(\n<!-- /table -->)", re.S)
+NUM = re.compile(r"(<!--n:([\w.-]+)-->)(.*?)(<!--/n-->)")
 
 
-def render(readme: str, tabs: dict[str, str]) -> str:
+def render(readme: str, tabs: dict[str, str], nums: dict[str, str] | None = None) -> str:
     def sub(m):
         name = m.group(2)
         if name not in tabs:
             raise KeyError(f"README has a block for unknown table {name!r}")
         return m.group(1) + tabs[name] + m.group(4)
 
-    return BLOCK.sub(sub, readme)
+    def sub_num(m):
+        key = m.group(2)
+        if key not in (nums or {}):
+            raise KeyError(f"README quotes unknown number {key!r}")
+        return m.group(1) + nums[key] + m.group(4)
+
+    return NUM.sub(sub_num, BLOCK.sub(sub, readme))
 
 
 def main(argv=None):
@@ -246,12 +323,15 @@ def main(argv=None):
     g.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     tabs = tables()
+    quoted = numbers()
     if not (args.write or args.check):
         for name, t in tabs.items():
             print(f"<!-- table:{name} -->\n{t}\n<!-- /table -->\n")
+        for key, v in quoted.items():
+            print(f"{key}: {v}")
         return 0
     old = README.read_text()
-    new = render(old, tabs)
+    new = render(old, tabs, quoted)
     if args.write:
         README.write_text(new)
         return 0
