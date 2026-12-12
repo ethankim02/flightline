@@ -51,6 +51,7 @@ DETECTOR_VARIANTS = {
     "no Shewhart (CUSUM only)": lambda s: NBMCusumDetector(shewhart_alpha=None, seed=s),
     "Isolation Forest, no centring": lambda s: IsolationForestDetector(centre=False, seed=s),
     "Autoencoder, centred": lambda s: AutoencoderDetector(centre=True, seed=s),
+    "tuned limits (as in the main table)": lambda s: ThresholdDetector(tuned=True),
     "tuned limits, budget split evenly across rules": lambda s: ThresholdDetector(
         tuned=True, ref_quantile=None
     ),
@@ -108,6 +109,7 @@ def run(seeds: list[int], log=print) -> dict:
             "normal_alarm_rate": s["normal_alarm_rate"],
             "normal_alarm_rate_ci": cluster_bootstrap(t, DETECTION_STATS["normal_alarm_rate"], n_boot=1000),
             "recall_at_2pct": recall_at_alarm_rate(t, 0.02),
+            "degraded_alarm_rate": s["degraded_alarm_rate"],
             "median_delay_s": s["median_delay_s"],
             "by_event": s["by_event"],
         }
@@ -137,8 +139,8 @@ def to_markdown(res: dict) -> str:
         "so every row alarms on exactly 2 % of them; it compares how well each variant ranks "
         "sorties, not how well its calibration carries over.",
         "",
-        "| Detector variant | Recall | Alarms on normal sorties | Recall at 2 % alarms | Median delay | Prop damage recall |",
-        "|---|---|---|---|---|---|",
+        "| Detector variant | Recall | Alarms on normal sorties | Recall at 2 % alarms | Alarms on worn-part sorties | Median delay | Prop damage recall |",
+        "|---|---|---|---|---|---|---|",
     ]
     for name, d in res["detection"].items():
         lo, hi = d["recall_ci"]
@@ -147,6 +149,7 @@ def to_markdown(res: dict) -> str:
         lines.append(
             f"| {name} | {pct(d['recall'])} ({pct(lo)}–{pct(hi)}) | "
             f"{pct(d['normal_alarm_rate'])} ({pct(flo)}–{pct(fhi)}) | {pct(d['recall_at_2pct'])} | "
+            f"{pct(d['degraded_alarm_rate'])} | "
             f"{d['median_delay_s']:.0f} s | {pct(prop)} |"
         )
     lines += [
