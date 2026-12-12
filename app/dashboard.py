@@ -269,7 +269,8 @@ with tab_models:
                 "Detector": name,
                 "In-flight faults caught": f"{m['recall']:.0%}",
                 "Normal sorties with an alarm": f"{m['normal_alarm_rate']:.1%}",
-                "…with condition-based maintenance": f"{m['normal_alarm_rate_with_maintenance']:.1%}",
+                "Caught at 2 % alarms (equal rate)": f"{m['recall_at_alarm_rate']['0.02']['recall']:.0%}",
+                "Worn-part sorties with an alarm": f"{m['degraded_alarm_rate']:.0%}",
                 "Median delay (s)": f"{m['median_delay_s']:.0f}",
             }
             for name, m in agg.items()
@@ -278,12 +279,13 @@ with tab_models:
         n_fleets = len(json.loads(metrics_path.read_text())["aggregate"]["seeds"])
         st.caption(
             f"Test airframes of {n_fleets} simulated fleets pooled. Every detector's alarm level is set "
-            "to a 2 % budget on separate calibration airframes. A fault counts only if the alarm "
-            "comes before the aircraft is lost."
+            "to a 2 % budget on separate calibration airframes. The equal-rate column instead moves "
+            "each level on the test airframes until 2 % of normal sorties alarm, to compare ranking. "
+            "A fault counts only if the alarm comes before the aircraft is lost."
         )
     fig = go.Figure()
     for name, grp in curves.groupby("detector"):
-        fig.add_trace(go.Scatter(x=grp.fa_rate, y=grp.recall, mode="lines", name=name))
+        fig.add_trace(go.Scatter(x=grp.fa_rate, y=grp.recall, mode="lines", line_shape="hv", name=name))
     fig.add_vline(x=0.02, line_dash="dash", annotation_text="2 % budget")
     fig.update_layout(
         height=420,
