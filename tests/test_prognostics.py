@@ -6,8 +6,10 @@ from flightline.prognostics import (
     NEVER,
     CostModel,
     PrognosticsPolicy,
+    charger_ir_removals,
     score_fixed_interval,
     score_policy,
+    score_removals,
     score_run_to_failure,
 )
 
@@ -45,57 +47,33 @@ def test_status_is_causal():
     pd.testing.assert_frame_equal(a, b)
 
 
-def _flights():
-    n = 30
+def _flights(n=30, start_age=20):
+    """One airframe: motor 2 starts wearing at flight 11 and fails on flight 25."""
+    wear = np.clip((np.arange(n) - 10) / 15, 0, 1)
+    age = start_age + np.arange(n)
+    age2 = np.where(np.arange(n) <= 25, age, np.arange(n) - 26)  # replaced after the failure
     return pd.DataFrame(
         {
             "flight_id": [f"A-{i:03d}" for i in range(n)],
             "airframe_id": "A",
             "flight_idx": np.arange(n),
-            "motor_wear": np.clip((np.arange(n) - 10) / 15, 0, 1),
+            "motor_wear": np.where(np.arange(n) <= 25, wear, 0.0),
             "worn_motor": 1.0,
+            "motor1_wear": 0.0,
+            "motor2_wear": np.where(np.arange(n) <= 25, wear, 0.0),
+            "motor3_wear": 0.0,
+            "motor4_wear": 0.0,
+            "motor1_age": age,
+            "motor2_age": age2,
+            "motor3_age": age,
+            "motor4_age": age,
+            "pack_age": age,
+            "pack_ir_mohm": 25.0,
             "battery_severity": 0.0,
             "event": ["none"] * 25 + ["motor_failure"] + ["none"] * 4,
             "event_motor": [None] * 25 + [1] + [None] * 4,
         }
     )
-
-
-def test_policy_scoring_prevented_and_costs():
-    fl = _flights()
-    st = pd.DataFrame(
-        {
-            "flight_id": ["A-018"],
-            "airframe_id": "A",
-            "flight_idx": [18],
-            "component": ["motor2"],
-            "status": ["schedule"],
-        }
-    )
-    cost = CostModel()
-    r = score_policy(st, fl, cost)
-    assert r["prevented"] == 1 and r["false_removals"] == 0 and r["median_lead_flights"] == 7
-    assert r["cost_per_100_flights"] == 100 * cost.planned_motor / 30
-    rtf = score_run_to_failure(fl, cost)
-    assert rtf["cost_per_100_flights"] == 100 * cost.unplanned_failure / 30
-    fixed = score_fixed_interval(fl, cost, 10, NEVER)
-    assert fixed["prevented"] == 1  # swap at flight 20 lands inside the defect (11..25)
-    assert score_fixed_interval(fl, cost, 30, NEVER)["prevented"] == 0
-
-
-def test_flag_on_healthy_part_is_false_removal():
-    fl = _flights()
-    st = pd.DataFrame(
-        {
-            "flight_id": ["A-003"],
-            "airframe_id": "A",
-            "flight_idx": [3],
-            "component": ["motor4"],
-            "status": ["ground"],
-        }
-    )
-    r = score_policy(st, fl, CostModel())
-    assert r["false_removals"] == 1 and r["prevented"] == 0
 
 
 def _flags(rows):
@@ -113,18 +91,64 @@ def _flags(rows):
     )
 
 
-def test_every_false_removal_is_charged_at_its_part_price():
+def test_policy_scoring_prevented_and_costs():
     fl = _flights()
     cost = CostModel()
-    # battery flag on a healthy pack, then motor4 flagged twice: inside and after the cooldown
+    r = score_policy(_flags([(18, "motor2")]), fl, cost)
+    assert r["prevented"] == 1 and r["useless_removals"] == 0 and r["median_lead_flights"] == 7
+    assert r["defective_removals"] == 1
+    assert r["cost_per_100_flights"] == 100 * cost.planned_motor / 30
+    rtf = score_run_to_failure(fl, cost)
+    assert rtf["cost_per_100_flights"] == 100 * cost.unplanned_failure / 30
+
+
+def test_flag_on_a_healthy_part_that_never_fails_is_useless():
+    r = score_policy(_flags([(3, "motor4")]), _flights(), CostModel())
+    assert r["useless_removals"] == 1 and r["prevented"] == 0
+
+
+def test_early_removal_of_the_part_that_later_fails_prevents_it():
+    """Swapping motor 2 before its defect starts still removes that motor."""
+    r = score_policy(_flags([(5, "motor2")]), _flights(), CostModel())
+    assert r["prevented"] == 1 and r["defective_removals"] == 0 and r["useless_removals"] == 0
+
+
+def test_flag_after_the_failure_does_not_prevent_it():
+    r = score_policy(_flags([(25, "motor2")]), _flights(), CostModel())
+    assert r["prevented"] == 0
+
+
+def test_every_useless_removal_is_charged_at_its_part_price():
+    fl = _flights()
+    cost = CostModel()
+    # battery flag on a healthy pack, then motor4 flagged three times: two inside the cooldown
     st = _flags([(1, "battery"), (2, "motor4"), (4, "motor4"), (9, "motor4")])
-    r = score_policy(st, fl, cost, cooldown=6)
-    assert r["false_removals"] == 3
+    r = score_policy(st, fl, cost)
+    assert r["useless_removals"] == 3
     expected = cost.planned_battery + 2 * cost.planned_motor + cost.unplanned_failure
     assert r["cost_per_100_flights"] == 100 * expected / 30
 
 
-def test_repeat_flags_on_a_removed_defect_are_not_new_removals():
+def test_repeat_flags_on_a_removed_part_are_not_new_removals():
+    r = score_policy(_flags([(15, "motor2"), (21, "motor2"), (24, "motor2")]), _flights(), CostModel())
+    assert r["removals_total"] == 1 and r["prevented"] == 1
+
+
+def test_fixed_interval_swaps_by_part_age():
+    fl = _flights(start_age=20)
+    cost = CostModel()
+    # interval 30: every motor reaches age 30 before flight 10, which is before motor 2 fails
+    fixed = score_fixed_interval(fl, cost, 30, NEVER)
+    assert fixed["prevented"] == 1 and fixed["removals_total"] == 4
+    assert fixed["cost_per_100_flights"] == 100 * 4 * cost.planned_motor / 30
+    # interval 60: nothing is due inside the record
+    assert score_fixed_interval(fl, cost, 60, NEVER)["prevented"] == 0
+
+
+def test_charger_ir_retires_a_high_resistance_pack():
     fl = _flights()
-    r = score_policy(_flags([(15, "motor2"), (21, "motor2"), (24, "motor2")]), fl, CostModel())
-    assert r["true_removals"] == 1 and r["false_removals"] == 0 and r["prevented"] == 1
+    fl.loc[fl.flight_idx >= 12, "pack_ir_mohm"] = 40.0
+    rem = charger_ir_removals(fl, 35.0)
+    r = score_removals(rem, fl, CostModel(), {"battery": "part"})
+    # flagged before flight 12 and then ignored while the same pack stays in the data
+    assert r["removals_total"] == 1 and rem.flight_idx.min() == 11
