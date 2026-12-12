@@ -1,0 +1,400 @@
+{
+  "z_alarm": 4.0,
+  "flights": 222,
+  "flights_by_airframe": {
+    "E8": 85,
+    "E9": 137
+  },
+  "normal_flights": 12,
+  "normal_alarms": 0,
+  "normal_z_max_max": 2.4787583813328142,
+  "by_family": {
+    "added_mass": {
+      "flights": 12,
+      "alarms": 6,
+      "auc_vs_normal": 0.9097222222222222
+    },
+    "cut": {
+      "flights": 171,
+      "alarms": 53,
+      "auc_vs_normal": 0.8806042884990255
+    },
+    "string_mass": {
+      "flights": 12,
+      "alarms": 0,
+      "auc_vs_normal": 0.625
+    },
+    "tape": {
+      "flights": 15,
+      "alarms": 0,
+      "auc_vs_normal": 0.3277777777777778
+    }
+  },
+  "two_sided": {
+    "normal_alarms": 0,
+    "by_family": {
+      "added_mass": {
+        "flights": 12,
+        "alarms": 6
+      },
+      "cut": {
+        "flights": 171,
+        "alarms": 115
+      },
+      "string_mass": {
+        "flights": 12,
+        "alarms": 0
+      },
+      "tape": {
+        "flights": 15,
+        "alarms": 0
+      }
+    }
+  },
+  "cut_alarms_named_right": 52,
+  "cut_alarmed": 53,
+  "cut_by_size": [
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 0.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 1.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 1.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 2.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 2.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 3.0,
+      "flights": 6,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 3.5,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 4.0,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 4.5,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 5.0,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 5.5,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 6.0,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 6.5,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 7.0,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 7.5,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E8",
+      "motors": "3",
+      "cut_mm": 8.0,
+      "flights": 3,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 0.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 1.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 1.5,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 2.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 2.5,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 3.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 5
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 3.5,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 4.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 4.5,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 5.0,
+      "flights": 6,
+      "alarms": 1,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 5.5,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 6.0,
+      "flights": 6,
+      "alarms": 5,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 6.5,
+      "flights": 6,
+      "alarms": 6,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "12",
+      "cut_mm": 7.0,
+      "flights": 6,
+      "alarms": 3,
+      "alarms_two_sided": 6
+    },
+    {
+      "airframe": "E9",
+      "motors": "2",
+      "cut_mm": 0.5,
+      "flights": 3,
+      "alarms": 1,
+      "alarms_two_sided": 1
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 1.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 1.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 2.0,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 2.5,
+      "flights": 3,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 3.0,
+      "flights": 6,
+      "alarms": 3,
+      "alarms_two_sided": 3
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 3.5,
+      "flights": 3,
+      "alarms": 1,
+      "alarms_two_sided": 1
+    },
+    {
+      "airframe": "E9",
+      "motors": "3",
+      "cut_mm": 4.0,
+      "flights": 6,
+      "alarms": 0,
+      "alarms_two_sided": 0
+    }
+  ],
+  "m3_dose": {
+    "E8": {
+      "flights": 48,
+      "spearman_rho": 0.9375829763284731,
+      "slope_per_mm": 0.041142980392156865
+    },
+    "E9": {
+      "flights": 24,
+      "spearman_rho": 0.6012399155120102,
+      "slope_per_mm": 0.018210917537746785
+    }
+  },
+  "smallest_cut_always_caught_mm": {
+    "E8": 3.5,
+    "E9": null
+  },
+  "contrast_auc_cut_vs_normal": {
+    "roll_sd_deg": 0.7655945419103314,
+    "acc_z_sd_g": 0.6325536062378166,
+    "z_max": 0.8806042884990255
+  },
+  "normal_within_airframe_sd": {
+    "cmd_diff1": 0.03146786361386453,
+    "cmd_diff2": 0.03269829126708325,
+    "cmd_diff3": 0.02254120111113132,
+    "cmd_diff4": 0.023153262828042524
+  },
+  "source": {
+    "dataset": "CrazyPAD, Masalimov et al., Data 2024, doi:10.3390/data9060079",
+    "repository": "https://github.com/AerialRoboticsUUST/CrazyPAD",
+    "commit": "5448265fa1bbb3ce983a73a9336cc6e887886360",
+    "licence": "MIT"
+  },
+  "skipped_files": [
+    "cut_propeller_M3_2mm/E9_log00",
+    "cut_propeller_M3_2mm/E9_log01",
+    "cut_propeller_M3_2mm/E9_log02"
+  ]
+}
